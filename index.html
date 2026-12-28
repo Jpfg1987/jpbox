@@ -787,6 +787,12 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
       <label class="chk-inline"><input id="pan" type="checkbox">Mover</label>
       <label class="chk-inline"><input id="showDim" type="checkbox" checked>Cotas 3D</label>
     </div>
+    <div class="zm">
+      <span>Texto cotas</span>
+      <input id="dimT" type="range" min="60" max="250" step="5" value="100" aria-label="Tamaño del texto de las cotas">
+      <span>Distancia</span>
+      <input id="dimD" type="range" min="50" max="250" step="5" value="100" aria-label="Distancia de las cotas">
+    </div>
   </section>
 
   <!-- Plano 2D SVG -->
@@ -899,6 +905,10 @@ const ico = key => {
 };
 
 const RG = {
+  manD: [2, 20, 0.5],
+  manS: [16, 600, 1],
+  manX: [-600, 600, 1],
+  manY: [-300, 300, 1],
   W: [2, 152, 0.1],
   D: [2, 244, 0.1],
   H: [2, 60, 0.1],
@@ -1017,6 +1027,17 @@ function buildUI() {
         <h4 class="sub full">Acabado</h4>
         ${numField(d + 'm', 'Margen en extremos', 0)}
         ${numField(d + 'ch', 'Chaflán de punta', 0)}
+        ${d === 'x' ? `
+        <h4 class="sub full">Manilla</h4>
+        <div class="fila-manilla"><label class="chk-inline sw-tapa" style="text-transform:none;letter-spacing:0"><em><strong>Perf. para manilla</strong></em><input id="manSi" type="checkbox" checked></label><label class="chk-inline sw-tapa" style="text-transform:none;letter-spacing:0"><em><strong>Ver manilla en 3D</strong></em><input id="manVer" type="checkbox" checked></label></div>
+        <div class="man-campos" id="man-campos" hidden>
+          <div class="fld full"><div class="fld-head"><span class="lb"><span>Ubicar en</span></span></div>
+            <select id="manCara"><option value="frente">Frente</option><option value="trasera">Trasera</option><option value="ambas">Frente y trasera</option></select></div>
+          ${numField('manD', 'Diámetro perforación (mm)', 4)}
+          ${numField('manS', 'Dist. entre perforaciones (mm)', 160)}
+          ${numField('manX', 'Centrado ancho (mm, 0 = centro)', 0)}
+          ${numField('manY', 'Centrado alto (mm, 0 = centro)', 0)}
+        </div>` : ''}
       </div>
     </details>
   `).join('');
@@ -1403,6 +1424,7 @@ function comun(P, W, D, H, t, lid) {
     const g = f || ((u, q) => [x + u, y + q]);
     const n = puesta++;
     for (const [hx, hy, hw, hh] of huecos[i] || []) dueno.push(n), ranuras.push([g(hx, hy), g(hx + hw, hy), g(hx + hw, hy + hh), g(hx, hy + hh)]);
+    for (const [cx, cy, r] of agujeros[i] || []) dueno.push(n), ranuras.push(Array.from({ length: 48 }, (_, j) => g(cx + r * Math.cos(j * Math.PI / 24), cy + r * Math.sin(j * Math.PI / 24))));
     return P[i].pts.map(([u, q]) => g(u, q));
   };
   const S = [];
@@ -1477,7 +1499,7 @@ function comun(P, W, D, H, t, lid) {
   }).join('')}</svg>`;
 }
 
-let huecos = [];
+let huecos = [], agujeros = [];
 // Tramos [inicio, fin] de los dedos a lo alto del separador
 function dedosSeparador(h, id) {
   const pre = id.slice(0, 4), num = x => parseFloat(String(v(x)).replace(',', '.'));
@@ -1542,7 +1564,7 @@ function contornoSeparador(len, h, largo, k, id, cruces = [], fila = true, ancho
 
 
 // Cada medida puede verse en mm o cm; el valor interno conserva su unidad original
-const ES_MEDIDA = /^(W|D|H|tc|k|c|divTc|[xyz](s|m|ch|o|q)|div[XY](d|o|s|h|q|bs|bo|bq|as|ao|aq))$/;
+const ES_MEDIDA = /^(W|D|H|tc|k|c|divTc|man[DSXY]|[xyz](s|m|ch|o|q)|div[XY](d|o|s|h|q|bs|bo|bq|as|ao|aq))$/;
 const NATIVA_CM = /^(W|D|H|div[XY](d|o))$/;
 const unidades = {};
 const nativa = id => NATIVA_CM.test(id) ? 'cm' : 'mm';
@@ -1748,6 +1770,24 @@ function draw() {
     for (let i = 0; i < cX; i++) pieza(innerD, posY, false);
   }
 
+  // Perforaciones de la manilla en frente (1) y/o trasera (2); 0 = centro de la cara
+  agujeros = [];
+  $('man-campos').hidden = !$('manSi').checked;
+  if (!errs.size && $('manSi').checked) {
+    const d = n('manD'), sep = n('manS'), r = (d - k) / 2, cara = v('manCara');
+    for (const i of cara === 'ambas' ? [1, 2] : cara === 'trasera' ? [2] : [1]) {
+      const cx = W / 2 + (i === 2 ? -1 : 1) * n('manX'), cy = H / 2 - n('manY');
+      const centros = [cx - sep / 2, cx + sep / 2];
+      if (!(d > 0) || sep <= d) errs.add('Manilla: la distancia entre perforaciones debe ser mayor que el diámetro.');
+      else if (centros[0] - d / 2 < t + 1 || centros[1] + d / 2 > W - t - 1 || cy - d / 2 < t + 1 || cy + d / 2 > H - t - 1) errs.add('Manilla: las perforaciones quedan fuera de la cara o sobre las uniones.');
+      else if (centros.some(x => (huecos[i] || []).some(([hx, hy, hw, hh]) => Math.hypot(x - Math.max(hx, Math.min(x, hx + hw)), cy - Math.max(hy, Math.min(cy, hy + hh))) < d / 2 + 1))) errs.add('Manilla: una perforación coincide con la ranura de un separador.');
+      else {
+        agujeros[i] = centros.map(x => [x, cy, d / 2]);
+        for (const x of centros) P2[i].d += `M${+(x - r).toFixed(3)} ${+cy.toFixed(3)}a${r} ${r} 0 1 0 ${+(2 * r).toFixed(3)} 0a${r} ${r} 0 1 0 ${+(-2 * r).toFixed(3)} 0Z`;
+      }
+    }
+  }
+
   const nombres = ['Base', 'Frente', 'Trasera', 'Lateral izquierdo', 'Lateral derecho', ...(lid ? ['Tapa'] : [])];
   P2.forEach((o, i) => { o.nom = nombres[i] || (i - nombres.length < cY ? `Separador horizontal ${i - nombres.length + 1}` : `Separador vertical ${i - nombres.length - cY + 1}`); });
   const it = P2.map(o => ({ ...o, w: o.w + k, h: o.h + k }));
@@ -1897,6 +1937,8 @@ function materiales(k = v('mat')) {
   return [M(THREE.MeshLambertMaterial, { map: madera() }), M(THREE.MeshLambertMaterial, { map: madera(), color: 0x8a5a35 })];
 }
 
+const factorCota = id => (+(document.getElementById(id)?.value) || 100) / 100;
+
 function makeDimLabel(text, worldHeight, viewH) {
   const c = document.createElement('canvas');
   c.width = 512;
@@ -1914,7 +1956,7 @@ function makeDimLabel(text, worldHeight, viewH) {
   const sp = new THREE.Sprite(mat);
   sp.renderOrder = 110;
   const pxPerWorld = (viewH || 320) / (worldHeight || 200);
-  const h = 26 / pxPerWorld;
+  const h = 26 / pxPerWorld * factorCota('dimT');
   sp.scale.set(h * 4, h, 1);
   return sp;
 }
@@ -1944,10 +1986,10 @@ function addDimLine(p1, p2, ext1, ext2, label, tickDir, scaleUnit, worldHeight, 
 }
 
 function cotasPorPieza(worldHeight, viewH) {
-  const maxDim = Math.max(n('W'), n('D'), n('H'), 10), o = maxDim * 0.05;
+  const maxDim = Math.max(n('W'), n('D'), n('H'), 10), o = maxDim * 0.05 * factorCota('dimD');
   const giro = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, 0, 'XYZ')).invert();
   const piezas = [];
-  box.traverse(m => { if (m.isMesh) piezas.push(m); });
+  box.traverse(m => { if (m.isMesh && !m.userData.manilla) piezas.push(m); });
   piezas.forEach(m => {
     m.geometry.computeBoundingBox();
     const b = m.geometry.boundingBox, z = (b.min.z + b.max.z) / 2;
@@ -1965,11 +2007,11 @@ function updateCotas3D(worldHeight, viewH) {
   if (!dimGroup || !ren) return;
   dimGroup.children.slice().forEach(o => { disposeObject(o); dimGroup.remove(o); });
   if (!$('showDim').checked || !svg) return;
-  if (despiece().s > 0) { cotasPorPieza(worldHeight, viewH); return; }
+  if (despiece().s > 0) { cotasPorPieza(worldHeight, viewH); cotasManilla(worldHeight, viewH); return; }
 
   const W = n('W'), D = n('D'), H = n('H');
   const maxDim = Math.max(W, D, H, 10);
-  const off = Math.max(14, maxDim * 0.16);
+  const off = Math.max(14, maxDim * 0.16) * factorCota('dimD');
   const ex = +v('exp') * maxDim / 200;
   const hw = W / 2 + ex, hh = H / 2 + ex, hd = D / 2 + ex;
 
@@ -1995,22 +2037,16 @@ function updateCotas3D(worldHeight, viewH) {
     fmtCm(D / 10), [0, 1, 0], maxDim, worldHeight, viewH
   );
 
-  // Alto (H): arista vertical trasera más despejada por fuera de la caja
-  const corners = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([sx, sz]) => {
-    const p = rot(sx * hw, 0, sz * hd);
-    return { sx, sz, px: p.x, pz: p.z, score: (p.z <= 0.01 ? 1000 : 0) + Math.abs(p.x) };
-  });
-  corners.sort((a, b) => b.score - a.score);
-  const best = corners[0];
-  const outSign = best.px >= 0 ? 1 : -1;
-  const shift = new THREE.Vector3(outSign * off, 0, 0).applyEuler(euler.clone().set(-rx, -ry, 0, 'ZYX'));
-  const hx = best.sx * hw, hz = best.sz * hd;
+  // Alto (H): parte justo en el extremo de la cota del fondo, para que ambas se unan
+  const ends = [-1, 1].map(sz => {
+    const p = rot(frontX * hw, 0, sz * hd);
+    return { sz, score: (p.z <= 0.01 ? 1000 : 0) + Math.abs(p.x) };
+  }).sort((a, b) => b.score - a.score);
+  const hx = frontX * hw, hz = ends[0].sz * hd;
   addDimLine(
-    [hx + shift.x, -hh + shift.y, hz + shift.z],
-    [hx + shift.x,  hh + shift.y, hz + shift.z],
-    [hx, -hh, hz],
-    [hx,  hh, hz],
-    fmtCm(H / 10), [shift.x, 0, shift.z], maxDim, worldHeight, viewH
+    [dx, -hh, hz], [dx, hh, hz],
+    [hx, -hh, hz], [hx, hh, hz],
+    fmtCm(H / 10), [1, 0, 0], maxDim, worldHeight, viewH
   );
 
   // Separadores: espacio libre entre paredes y separadores
@@ -2037,6 +2073,20 @@ function updateCotas3D(worldHeight, viewH) {
 
   dimGroup.children.forEach(o => { o.position.y -= despiece().centro; });
   dimGroup.rotation.set(rx, ry, 0);
+}
+
+// Distancia entre centros de las perforaciones de la manilla, sobre su cara (solo con piezas separadas)
+function cotasManilla(worldHeight, viewH) {
+  const W = n('W'), D = n('D'), H = n('H'), maxDim = Math.max(W, D, H, 10);
+  const fuera = D / 2 + +v('exp') * maxDim / 200 + 1;
+  [1, 2].forEach(i => {
+    if (!agujeros[i]) return;
+    const [[x1, cy, r], [x2]] = agujeros[i];
+    const z = i === 1 ? fuera : -fuera, y = H / 2 - cy - despiece().centro;
+    const abajo = y - r - Math.max(8, H * 0.14) * factorCota('dimD');
+    addDimLine([x1 - W / 2, abajo, z], [x2 - W / 2, abajo, z], [x1 - W / 2, y, z], [x2 - W / 2, y, z],
+      fmtCm(+((x2 - x1) / 10).toFixed(2)), [0, 1, 0], maxDim, worldHeight, viewH);
+  });
 }
 
 function aristas(forma, prof) {
@@ -2088,6 +2138,7 @@ function view3d() {
         const forma = new THREE.Shape(q.map(p => new THREE.Vector2(p[0], p[1])));
         (huecos[i] || []).forEach(([hx, hy, hw, hh]) => forma.holes.push(new THREE.Path(
           [[hx, hy], [hx + hw, hy], [hx + hw, hy + hh], [hx, hy + hh]].map(p => new THREE.Vector2(p[0], p[1])))));
+        (agujeros[i] || []).forEach(([cx, cy, r]) => { const p = new THREE.Path(); p.absarc(cx, cy, r, 0, Math.PI * 2, true); forma.holes.push(p); });
         const g = new THREE.ExtrudeGeometry(forma, { depth: t, bevelEnabled: false });
         const M = [
           [1, 0, 0, 0,   0, 0, 1, -x,    0, 1, 0, 0],
@@ -2105,6 +2156,7 @@ function view3d() {
         c.position.set(-W / 2, -H / 2 - centro, -D / 2);
         c.add(m);
         const piv = new THREE.Group();
+        if (agujeros[i] && $('manVer').checked) c.add(manilla3d(agujeros[i], H, i === 1 ? D + 2 * x : -2 * x, i === 1 ? 1 : -1));
         piv.add(c);
         box.add(piv);
       });
@@ -2167,6 +2219,45 @@ function view3d() {
   } catch (e) {
     console.error('Error en view3d:', e);
   }
+}
+
+// Manilla tipo puente: dos apoyos en las perforaciones y la barra
+// Reflejos de estudio para que la manilla se vea cromada
+let reflejosManilla = null;
+function metalManilla() {
+  try {
+    if (!reflejosManilla) {
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+      const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+      [[0, '#ffffff'], [0.3, '#aeb6c2'], [0.47, '#ffffff'], [0.53, '#1d2025'], [0.74, '#8d8a84'], [1, '#141517']].forEach(p => g.addColorStop(...p));
+      x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+      // Luces y franjas oscuras: dibujan el brillo alargado sobre el tubo
+      for (const [px0, ancho, tono] of [[40, 120, '255,255,255'], [215, 60, '10,12,16'], [300, 36, '255,255,255'], [430, 130, '18,22,28'], [590, 90, '255,255,255'], [730, 70, '12,14,18'], [850, 130, '255,255,255']]) {
+        const f = x.createLinearGradient(px0, 0, px0 + ancho, 0);
+        f.addColorStop(0, `rgba(${tono},0)`); f.addColorStop(0.5, `rgba(${tono},1)`); f.addColorStop(1, `rgba(${tono},0)`);
+        x.fillStyle = f; x.fillRect(px0, 20, ancho, 420);
+      }
+      const tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping;
+      const gen = new THREE.PMREMGenerator(ren);
+      reflejosManilla = gen.fromEquirectangular(tex).texture;
+      gen.dispose(); tex.dispose();
+    }
+    return new THREE.MeshStandardMaterial({ color: 0xdde1e6, metalness: 1, roughness: 0.16, envMap: reflejosManilla, envMapIntensity: 1.35 });
+  } catch (e) {
+    return new THREE.MeshPhongMaterial({ color: 0xaab0b8, specular: 0xffffff, shininess: 160 });
+  }
+}
+
+function manilla3d([[x1, cy, r], [x2]], H, cara, sentido) {
+  const g = new THREE.Group(), radio = Math.max(3.5, r * 1.4), fondo = radio * 6, y = H - cy;
+  const metal = metalManilla();
+  const poner = (geo, x, z) => { const m = new THREE.Mesh(geo, metal.clone()); m.position.set(x, y, z); m.userData.manilla = true; g.add(m); return m; };
+  for (const x of [x1, x2]) {
+    poner(new THREE.CylinderGeometry(radio * 0.8, radio * 0.8, fondo, 48), x, cara + sentido * fondo / 2).rotation.x = Math.PI / 2;
+    poner(new THREE.SphereGeometry(radio, 48, 32), x, cara + sentido * fondo);
+  }
+  poner(new THREE.CylinderGeometry(radio, radio, x2 - x1, 48), (x1 + x2) / 2, cara + sentido * fondo).rotation.z = Math.PI / 2;
+  return g;
 }
 
 let marco = null;
@@ -2365,7 +2456,7 @@ function wireEvents() {
     if (t.id === 'sep2') { separarPlano(); return; }
     if (t.id === 'z3') { if (+t.value === 1) { px = 0; py = 0; } spin(); return; }
     if (t.id === 'pan' || t.id === 'showDim') { spin(); return; }
-    if (t.id === 'exp' || t.id === 'mat' || t.id === 'matDiv') { view3d(); return; }
+    if (t.id === 'exp' || t.id === 'mat' || t.id === 'matDiv' || t.id === 'dimT' || t.id === 'dimD') { view3d(); return; }
 
     if (t.type === 'range' && t.dataset.for) {
       const targetId = t.dataset.for;
@@ -2601,6 +2692,10 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
 </style>
 <section id="bastidor" aria-label="Bastidores">
   <div id="b-form">
+    <details class="panel" open><summary>Informe</summary><div class="b-g">
+      <label>Proyecto<input data-b="proy" type="text" maxlength="40" value="Bastidor DHL ATACAMA"></label>
+      <label>Cliente<input data-b="cli" type="text" maxlength="40" value="DHL Supply Chain"></label>
+    </div></details>
     <details class="panel" open><summary>Medidas</summary><div class="b-g">
       <label>Largo (cm)<input data-b="w" type="number" min="1" step="0.1" value="500"></label>
       <label>Alto (cm)<input data-b="h" type="number" min="1" step="0.1" value="230"></label>
@@ -2608,9 +2703,11 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
     <details class="panel" open><summary>Perfil</summary><div class="b-g">
       <label>Tipo<select data-b="tipo"><option value="cuadrado">Perfil cuadrado</option><option value="rectangular">Perfil rectangular</option><option value="redondo">Tubo redondo</option><option value="angulo">Ángulo</option><option value="canal">Canal</option></select></label>
       <label>Material<select data-b="mat"><option value="acero">Acero al carbono</option><option value="inox">Acero inoxidable</option><option value="alu">Aluminio</option></select></label>
-      <label>Cara visible (mm)<input data-b="a" type="number" min="5" step="1" value="20"></label>
-      <label>Fondo / ala (mm)<input data-b="b" type="number" min="5" step="1" value="20"></label>
+      <label>Ancho perfil (mm)<input data-b="a" type="number" min="5" step="1" value="20"></label>
+      <label>Profundidad perfil (mm)<input data-b="b" type="number" min="5" step="1" value="20"></label>
       <label>Espesor (mm)<input data-b="e" type="number" min="0.5" step="0.1" value="1.5"></label>
+      <label>Largo del perfil (cm)<input data-b="largo" type="number" min="100" step="10" value="600"></label>
+      <input data-b="custom" type="hidden" value="0">
     </div></details>
     <details class="panel" open><summary>Estructura</summary><div class="b-g">
       <label>Columnas extra<input data-b="col" type="number" min="0" max="20" step="1" value="2"></label>
@@ -2621,19 +2718,18 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       <label>Esquinas<select data-b="union"><option value="45">Inglete 45°</option><option value="90" selected>Rectas a tope</option></select></label>
       <label>Ancho del disco de corte (mm)<input data-b="kerf" type="number" min="0" step="0.5" value="3"></label>
     </div></details>
-    <details class="panel" open><summary>Informe</summary><div class="b-g">
-      <label>Proyecto<input data-b="proy" type="text" maxlength="40" value="Bastidor DHL ATACAMA"></label>
-      <label>Cliente<input data-b="cli" type="text" maxlength="40" value="DHL Supply Chain"></label>
-    </div></details>
   </div>
   <div id="b-vista" class="panel">
     <div id="b-3d">
+      <button id="b-x" type="button" aria-label="Cerrar pantalla completa">✕</button>
       <canvas role="img" aria-label="Vista 3D del bastidor"></canvas>
       <div class="b-ctl">
         <label>Separar piezas<input data-v="exp" type="range" min="0" max="60" value="0"></label>
         <label>Zoom<input data-v="zoom" type="range" min="0.5" max="6" step="0.1" value="1"></label>
         <label><input data-v="mover" type="checkbox"> Mover</label>
         <label><input data-v="cotas" type="checkbox" checked> Cotas</label>
+        <label>Texto cotas<input data-v="dimT" type="range" min="60" max="250" step="5" value="100"></label>
+        <label>Distancia cotas<input data-v="dimD" type="range" min="50" max="250" step="5" value="100"></label>
         <button data-v="frente" type="button">Frente</button><button data-v="full" type="button">Pantalla completa</button><button data-v="png" type="button">PNG</button>
       </div>
     </div>
@@ -2646,7 +2742,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
 <script>
 (() => {
   const sec = document.getElementById('bastidor'), el = k => sec.querySelector(`[data-b="${k}"]`);
-  const MAT = { acero: ['Acero al carbono', 6000, 7850], inox: ['Acero inoxidable', 3000, 7930], alu: ['Aluminio', 3000, 2700] };
+  const MAT = { acero: ['Acero al carbono', 6000, 7850], inox: ['Acero inoxidable', 6000, 7930], alu: ['Aluminio', 3000, 2700] };
   const TIPO = { cuadrado: 'Perfil cuadrado', rectangular: 'Perfil rectangular', redondo: 'Tubo redondo', angulo: 'Ángulo', canal: 'Canal' };
   const r1 = n => +n.toFixed(1);
   let dato = null;
@@ -2655,8 +2751,8 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
     const num = k => parseFloat(el(k).value) || 0, entero = k => Math.max(0, Math.min(20, Math.round(num(k))));
     const w = num('w') * 10, h = num('h') * 10, L = Math.max(w, h), A = Math.min(w, h);
     const tipoSel = el('tipo').value, a = num('a'), b = tipoSel === 'cuadrado' || tipoSel === 'redondo' ? a : num('b'), e = num('e'), nc = entero('col'), nf = entero('fil'), inglete = el('union').value === '45';
-    const tipo = el('tipo').value, [material, barra, densidad] = MAT[el('mat').value];
-    el('b').closest('.fld, label').hidden = b === a && (tipoSel === 'cuadrado' || tipoSel === 'redondo');
+    const tipo = el('tipo').value, [material, comercial, densidad] = MAT[el('mat').value];
+    const barra = el('custom').value === '1' && num('largo') > 0 ? num('largo') * 10 : comercial;
     // Separaciones libres entre piezas; con 0 se reparte el espacio por igual
     const ubicar = (n, total, sepCm) => {
       const hueco = sepCm > 0 ? sepCm * 10 : (total - 2 * a - n * a) / (n + 1);
@@ -2716,12 +2812,12 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
     if (!sec.querySelector('#b-svg').hidden) cont.style.display = 'none';
     const cortes = d.tiras.reduce((n, t) => n + t.cortes.length - (d.barra - (t.usado - d.kerf) < 0.5 ? 1 : 0), 0);
     sec.querySelector('#b-res').innerHTML = [['Piezas', d.piezas.length], [`Tiras totales (${d.barra / 1000} m)`, d.tiras.length], ['Cantidad de cortes', cortes],
-      ['Peso total aprox.', `${d.kg.toFixed(2)} kg`], ['Material neto', `${(d.total / 1000).toFixed(2)} m`]].map(([n, v]) => `<span class="it"><span>${n}</span><strong>${v}</strong></span>`).join('');
+      ['Peso total aprox.', `${d.kg.toFixed(2)} kg`], ['Metros lineales de perfil', `${(d.total / 1000).toFixed(2)} m`]].map(([n, v]) => `<span class="it"><span>${n}</span><strong>${v}</strong></span>`).join('');
   }
 
   // Visor 3D: perfiles con su sección real, giro, desplazamiento, zoom y despiece
   const cont = sec.querySelector('#b-3d'), lienzo = cont.querySelector('canvas');
-  let ren, escena, camara, grupo, rx = 0, ry = 0, px = 0, py = 0, radio = 1;
+  let ren, escena, camara, grupo, rx = 0, ry = 0, px = 0, py = 0, radioX = 1, radioY = 1;
   const ctl = k => sec.querySelector(`[data-v="${k}"]`);
   function seccion(d) {
     const { a, b, e } = d, s = new THREE.Shape(), poli = (o, p) => p.forEach(([u, v], i) => o[i ? 'lineTo' : 'moveTo'](u, v));
@@ -2748,10 +2844,13 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
   function entorno(motor) {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
     const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
-    [[0, '#ffffff'], [0.3, '#b9c0ca'], [0.48, '#eef0f3'], [0.56, '#4a4e55'], [0.8, '#8d8a85'], [1, '#2c2d30']].forEach(p => g.addColorStop(...p));
+    [[0, '#ffffff'], [0.28, '#c3cad4'], [0.47, '#ffffff'], [0.53, '#3a3e45'], [0.72, '#9a968f'], [1, '#1f2023']].forEach(p => g.addColorStop(...p));
     x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
-    for (const [px0, ancho, tono] of [[60, 90, '#fff'], [300, 26, '#fff'], [430, 110, '#30343a'], [640, 60, '#fff'], [820, 30, '#2a2d33'], [900, 70, '#fff']]) {
-      x.fillStyle = tono; x.globalAlpha = 0.85; x.fillRect(px0, 40, ancho, 340);
+    // Ventanas de luz con bordes suaves y franjas oscuras: dan el brillo alargado del metal
+    for (const [px0, ancho, tono] of [[40, 120, '255,255,255'], [215, 40, '20,22,26'], [300, 30, '255,255,255'], [430, 120, '34,38,44'], [590, 90, '255,255,255'], [740, 50, '24,26,30'], [850, 130, '255,255,255']]) {
+      const f = x.createLinearGradient(px0, 0, px0 + ancho, 0);
+      f.addColorStop(0, `rgba(${tono},0)`); f.addColorStop(0.5, `rgba(${tono},0.95)`); f.addColorStop(1, `rgba(${tono},0)`);
+      x.fillStyle = f; x.fillRect(px0, 30, ancho, 400);
     }
     const tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping;
     const gen = new THREE.PMREMGenerator(motor), mapa = gen.fromEquirectangular(tex).texture;
@@ -2761,7 +2860,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
   function pintar() {
     if (!ren || !lienzo.clientWidth) return;
     const w = lienzo.clientWidth, h = lienzo.clientHeight, z = +ctl('zoom').value, asp = w / h;
-    const medio = Math.max(radio / asp, radio * 0.7) / z;
+    const medio = Math.max(radioX / asp, radioY) / z;
     ren.setSize(w, h, false);
     Object.assign(camara, { left: -medio * asp, right: medio * asp, top: medio, bottom: -medio });
     camara.updateProjectionMatrix();
@@ -2780,7 +2879,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
     lineas.renderOrder = 100;
     const texto = makeDimLabel(fmtCm(+(mm / 10).toFixed(2)), 200, 320);
     texto.position.copy(V(p1).add(V(p2)).multiplyScalar(0.5));
-    texto.userData.px = px;
+    texto.userData.px = px * +ctl('dimT').value / 100;
     grupo.add(lineas, texto);
   }
   function armar(d) {
@@ -2812,7 +2911,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
           pos.setXYZ(i, X - d.L / 2, d.A / 2 - Y, d.b / 2 - v);
         }
         geo.computeVertexNormals();
-        const malla = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, metalness: 0.92, roughness: { acero: 0.36, inox: 0.2, alu: 0.42 }[el('mat').value], envMapIntensity: 1.15 }));
+        const malla = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, metalness: el('mat').value === 'acero' ? 0.88 : 1, roughness: { acero: 0.34, inox: 0.16, alu: 0.3 }[el('mat').value], envMapIntensity: 1.3 }));
         malla.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x23262c, transparent: true, opacity: 0.35 })));
         malla.position.set(((x1 + x2) / 2 - d.L / 2) * sep, (d.A / 2 - (y1 + y2) / 2) * sep, 0);
         grupo.add(malla);
@@ -2820,7 +2919,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         const esMarco = p.nom.startsWith('Marco');
         if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal))) {
           const dx = malla.position.x - d.L / 2, dy = malla.position.y + d.A / 2, z = d.b / 2;
-          const o = Math.max(d.a * 0.8, d.L * 0.035);
+          const o = Math.max(d.a * 0.8, d.L * 0.035) * +ctl('dimD').value / 100;
           if (horizontal) {
             const borde = dy - (lejos ? y2 : y1), y = borde + (lejos ? -o : o);
             cota3d([x1 + dx, y, z], [x2 + dx, y, z], [x1 + dx, borde, z], [x2 + dx, borde, z], p.largo, [0, 1, 0], d.L * 0.5, 19);
@@ -2831,11 +2930,13 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         }
       }
       if (ctl('cotas').checked && !sep) {
-        const X = d.L / 2, Y = d.A / 2, o = d.L * 0.09, z = d.b / 2;
+        const X = d.L / 2, Y = d.A / 2, o = d.L * 0.09 * +ctl('dimD').value / 100, z = d.b / 2;
         cota3d([-X, Y + o, z], [X, Y + o, z], [-X, Y, z], [X, Y, z], d.L, [0, 1, 0], d.L, 26);
         cota3d([X + o, -Y, z], [X + o, Y, z], [X, -Y, z], [X, Y, z], d.A, [1, 0, 0], d.L, 26);
       }
-      radio = d.L * (0.62 + sep / 2);
+      const margen = d.L * (ctl('cotas').checked ? 0.09 * +ctl('dimD').value / 100 + 0.035 * +ctl('dimT').value / 100 : 0.02);
+      radioX = (d.L / 2 + margen) * (1 + sep);
+      radioY = (d.A / 2 + margen) * (1 + sep);
       pintar();
       return true;
     } catch (err) { console.error('Visor de bastidores:', err); return false; }
@@ -2861,7 +2962,10 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
   ['pointerup', 'pointercancel'].forEach(n => lienzo.addEventListener(n, e => { dedos.delete(e.pointerId); pinza = 0; }));
   lienzo.addEventListener('wheel', e => { e.preventDefault(); zoomA(+ctl('zoom').value * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
   ctl('frente').onclick = () => { rx = ry = px = py = 0; ctl('zoom').value = 1; pintar(); };
-  ctl('full').onclick = () => { cont.classList.toggle('full'); pintar(); };
+  ctl('full').onclick = sec.querySelector('#b-x').onclick = () => { cont.classList.toggle('full'); requestAnimationFrame(pintar); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cont.classList.contains('full')) ctl('full').click(); });
+  // Al entrar a Bastidores la vista siempre parte plana y de frente
+  document.addEventListener('click', e => { if (e.target.closest('[data-modo="bastidor"]')) setTimeout(() => ctl('frente').click(), 0); });
   ctl('png').onclick = () => { pintar(); const a = document.createElement('a'); a.href = lienzo.toDataURL('image/png'); a.download = 'bastidor-3d.png'; a.click(); };
   window.addEventListener('resize', () => pintar());
 
@@ -2933,8 +3037,10 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       ...d.grupos.map(g => [g.letra, g.n, r1(g.largo), g.corte, g.usos.slice(0, 7).join(', ') + (g.usos.length > 7 ? ' y otras' : '')])], al);
     let y = 560 - al * (d.grupos.length + 1) - 16;
     txt(40, y, 'ESPECIFICACIONES', 9, 2);
+    const sobra = d.tiras.reduce((t, q) => t + Math.max(0, d.barra - q.usado), 0);
     for (const s of [`Sección: ${TIPO[d.tipo]} ${d.a}${d.tipo === 'redondo' ? '' : ' x ' + d.b} x ${d.e} mm. Material: ${d.material}.`,
-      `Suministro: ${d.tiras.length} tira(s) de ${d.barra / 1000} m. Largo neto ${(d.total / 1000).toFixed(2)} m. Peso teórico ${d.kg.toFixed(2)} kg.`,
+      `Suministro: ${d.tiras.length} tira(s) de ${d.barra / 10} cm. Metros lineales de perfil: ${(d.total / 1000).toFixed(2)} m. Peso teórico ${d.kg.toFixed(2)} kg.`,
+      `Material utilizado: ${r1(d.total / 10)} cm. Material sobrante: ${r1(sobra / 10)} cm. Pérdida por disco de corte: ${r1(Math.max(0, d.tiras.length * d.barra - d.total - sobra) / 10)} cm.`,
       'Con inglete, el largo indicado es la medida por el lado exterior. Verificar medidas en obra antes de cortar.', ...(d.tipo === 'redondo' ? ['Tubo redondo: los travesaños requieren destaje curvo (boca de pez) en sus extremos.'] : [])]) txt(40, y -= 11, s, 8);
 
     // Plan de corte en la misma lámina: las tiras idénticas se agrupan
@@ -2945,7 +3051,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       iguales.get(clave).nums.push(i + 1);
     });
     y -= 20;
-    txt(40, y, `PLAN DE CORTE (${d.tiras.length} tiras de ${d.barra / 1000} m, disco ${d.kerf} mm)`, 9, 2);
+    txt(40, y, `PLAN DE CORTE (${d.tiras.length} tiras de ${d.barra / 10} cm, disco ${d.kerf} mm)`, 9, 2);
     const lista = [...iguales.values()], alto = y - 108;
     const columnas = Math.max(1, Math.ceil(lista.length * 24 / alto)), porCol = Math.ceil(lista.length / columnas);
     const paso = Math.min(34, alto / porCol), ancho = (760 - (columnas - 1) * 14) / columnas, h = Math.max(5, Math.min(15, paso - 11));
@@ -2953,7 +3059,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       let x = 40 + Math.floor(i / porCol) * (ancho + 14);
       const yy = y - 4 - (i % porCol + 1) * paso, e2 = ancho / d.barra;
       const cuales = nums.length > 6 ? `${nums.slice(0, 5).join(', ')}... (x${nums.length})` : nums.join(', ') + (nums.length > 1 ? ` (x${nums.length})` : '');
-      txt(x, yy + h + 2, `Tira ${cuales} - sobrante ${r1(Math.max(0, d.barra - t.usado))} mm`, 7, 2);
+      txt(x, yy + h + 2, `Tira ${cuales} - usado ${r1(t.cortes.reduce((q, p) => q + p.largo, 0) / 10)} cm, sobrante ${r1(Math.max(0, d.barra - t.usado) / 10)} cm`, 7, 2);
       rec(x, yy, ancho, h);
       for (const p of t.cortes) {
         const w = p.largo * e2;
@@ -3049,7 +3155,7 @@ html.oscuro #b-form .prec-bar { background: #1c1c1e !important; }
     if (b) { applyPrecisionStep(+b.dataset.step); saveLocal(); }
   });
 
-  const RANGOS = { w: [10, 600], h: [10, 600], a: [10, 150], b: [10, 150], e: [0.8, 6], col: [0, 20], fil: [0, 20], sc: [0, 300], sf: [0, 300], kerf: [0, 5] };
+  const RANGOS = { w: [10, 600], h: [10, 600], a: [10, 150], b: [10, 150], e: [0.8, 6], largo: [100, 1200], col: [0, 20], fil: [0, 20], sc: [0, 300], sf: [0, 300], kerf: [0, 5] };
   const entero = k => k === 'col' || k === 'fil';
   const historial = new Map();
   const anotar = (k) => {
@@ -3121,8 +3227,36 @@ html.oscuro #b-form .prec-bar { background: #1c1c1e !important; }
   const sincronizar = () => {
     const a = +el('a').value, b = sinB() ? a : +el('b').value;
     const i = MEDIDAS[tipo.value].findIndex(m => m[0] === a && m[1] === b);
-    lista.value = i < 0 ? 'x' : String(i);
+    lista.value = el('custom').value === '1' || i < 0 ? 'x' : String(i);
+    panel();
   };
+  // Personalizado abre los ajustes de ancho, fondo, espesor y largo
+  const cajaPerfil = document.createElement('div');
+  cajaPerfil.id = 'b-custom';
+  caja.after(cajaPerfil);
+  cajaPerfil.append(...['a', 'b', 'e', 'largo'].map(k => el(k).closest('.fld')));
+  const panel = () => {
+    if (tipo.value === 'cuadrado' && el('b').value !== el('a').value) {
+      el('b').value = el('a').value;
+      el('b').closest('.fld').querySelector('input[type=range]').value = el('a').value;
+    }
+    const libre = lista.value === 'x';
+    el('a').closest('.fld').hidden = el('largo').closest('.fld').hidden = !libre;
+    el('b').closest('.fld').hidden = !libre || tipo.value === 'redondo';
+    el('e').closest('.fld').classList.toggle('ancho', !libre);
+  };
+  // Largo de tira habitual según el material, como punto de partida del perfil personalizado
+  const largoComercial = () => {
+    const c = el('largo');
+    c.value = el('mat').value === 'alu' ? 300 : 600;
+    c.closest('.fld').querySelector('input[type=range]').value = c.value;
+  };
+  // El fondo se puede cambiar siempre: el perfil pasa a personalizado (y un cuadrado, a rectangular)
+  el('b').closest('.fld').addEventListener('input', () => {
+    if (el('custom').value !== '1') { largoComercial(); el('custom').value = '1'; }
+    if (tipo.value === 'cuadrado' && +el('b').value !== +el('a').value) { tipo.value = 'rectangular'; llenar(); }
+    else sincronizar();
+  });
   const llenar = () => {
     lista.innerHTML = MEDIDAS[tipo.value].map((m, i) => `<option value="${i}">${tipo.value === 'redondo' ? 'Ø ' + m[0] : m[0] + ' × ' + m[1]}</option>`).join('') + '<option value="x">Personalizado</option>';
     sincronizar();
@@ -3137,10 +3271,24 @@ html.oscuro #b-form .prec-bar { background: #1c1c1e !important; }
     });
     avisar(el('a'));
   };
-  lista.addEventListener('change', () => elegir(+lista.value));
-  tipo.addEventListener('change', () => { llenar(); elegir({ cuadrado: 3, rectangular: 2, redondo: 2, angulo: 2, canal: 1 }[tipo.value]); sincronizar(); });
+  lista.addEventListener('change', () => {
+    if (lista.value === 'x' && el('custom').value !== '1') largoComercial();
+    el('custom').value = lista.value === 'x' ? '1' : '0';
+    if (lista.value === 'x') { panel(); avisar(el('a')); } else elegir(+lista.value);
+  });
+  tipo.addEventListener('change', () => { el('custom').value = '0'; llenar(); elegir({ cuadrado: 3, rectangular: 2, redondo: 2, angulo: 2, canal: 1 }[tipo.value]); sincronizar(); });
   form.addEventListener('input', e => { if (e.target !== lista && e.target !== tipo) sincronizar(); });
   llenar();
+  // Esquinas como interruptor
+  const union = el('union'), campo45 = union.closest('.fld'), sw = document.createElement('label');
+  sw.className = 'sw-fila';
+  sw.innerHTML = '<span>Corte a 45°</span><input type="checkbox">';
+  const chk = sw.querySelector('input');
+  chk.checked = union.value === '45';
+  chk.addEventListener('input', e => { e.stopPropagation(); union.value = chk.checked ? '45' : '90'; avisar(union); });
+  chk.addEventListener('change', e => e.stopPropagation());
+  campo45.hidden = true;
+  campo45.after(sw);
   document.addEventListener('DOMContentLoaded', () => applyPrecisionStep(activeStep));
 })();
 </script>
@@ -3169,5 +3317,319 @@ html.oscuro #b-form .prec-bar { background: #1c1c1e !important; }
   });
 })();
 </script>
+<style id="mejoras-v4">
+/* Logo y contador */
+body header h1 { font-size: 1.85rem !important; }
+header h1 .logo { width: 36px !important; height: 36px !important; overflow: visible; }
+header h1 .logo > * { animation: armar .7s cubic-bezier(.25,1.25,.45,1) both; }
+@keyframes armar { from { transform: translateX(-70px) rotate(-25deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { header h1 .logo > * { animation: none; } }
+@media (max-width: 420px) { body header h1 { font-size: 1.45rem !important; } header h1 .logo { width: 30px !important; height: 30px !important; } }
+.visitas { order: 9; margin: 10px 0 2px; text-align: center; font-size: .66rem; color: #a1a1a6; width: 100%; flex-basis: 100%; }
+body > .visitas { order: 9; }
+body.bastidor main ~ .visitas-laser { display: none; }
+/* Interruptores y bloques nuevos */
+.sw-fila { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .8rem; }
+body #b-form .sw-fila input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 36px !important; height: 20px !important; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #d2d2d7 radial-gradient(circle at 10px 50%, #fff 8px, transparent 8.5px); cursor: pointer; }
+body #b-form .sw-fila input[type=checkbox]:checked { background: #0071e3 radial-gradient(circle at 26px 50%, #fff 8px, transparent 8.5px); }
+body #b-form .sw-fila input[type=checkbox]::before, body #b-form .sw-fila input[type=checkbox]::after { content: none; }
+body #b-form label.sw-fila { flex-direction: row; align-items: center; justify-content: space-between; }
+.man-campos { display: contents; }
+.man-campos[hidden] { display: none; }
+#b-custom { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#b-custom .fld[hidden] { display: none; }
+#b-custom .fld.ancho { grid-column: 1 / -1; }
+#b-x { display: none; }
+#b-3d { position: relative; }
+#b-3d.full #b-x { display: grid; place-items: center; position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 3; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid #d2d2d7; background: rgba(255,255,255,.92); color: #1d1d1f; font-size: 1.1rem; cursor: pointer; }
+html.oscuro #b-3d.full { background: #000; }
+/* Móvil: visor y sus controles fijos bajo el título; precisión justo debajo */
+@media (max-width: 820px) and (min-height: 521px) {
+  body:not(.visor-completo) main > section#viewer-sec { display: flex !important; flex-direction: column; order: -1; position: sticky !important; top: var(--cab, 52px) !important; z-index: 25; background: var(--bg, #fff); padding-bottom: 4px; gap: 4px; }
+  body:not(.visor-completo) main > section#viewer-sec > * { order: 0; margin-top: 0 !important; margin-bottom: 0 !important; }
+  body:not(.visor-completo) #v3-wrap { position: relative !important; top: auto !important; height: clamp(170px, 27vh, 300px) !important; box-shadow: none !important; }
+  body:not(.visor-completo) #viewer-sec .zm { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; column-gap: 8px; font-size: .76rem; }
+  body:not(.visor-completo) #viewer-sec .zm .chk-inline { font-size: .72rem; gap: 4px; }
+  body:not(.visor-completo) #z3 { min-width: 60px; }
+  body:not(.visor-completo) #viewer-sec .zm select, body:not(.visor-completo) #viewer-sec .zm button { height: 28px; min-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body #menu .prec-bar { top: calc(var(--cab, 52px) + var(--visor, 380px)) !important; z-index: 24; }
+  body.bastidor #bastidor { flex-direction: column; align-items: stretch; }
+  body.bastidor #b-vista { display: contents; }
+  body.bastidor #b-3d:not(.full) { order: -1; position: sticky; top: var(--cab, 52px); z-index: 25; background: var(--bg, #fff); padding-bottom: 2px; }
+  body.bastidor #b-3d:not(.full) canvas { height: clamp(180px, 32vh, 320px); }
+  body.bastidor #b-3d:not(.full) .b-ctl { gap: 4px 10px; padding: 4px 0 0; font-size: .74rem; }
+  body.bastidor #b-3d:not(.full) .b-ctl input[type=range] { width: 76px; }
+  body.bastidor #b-3d:not(.full) .b-ctl button { padding: 2px 10px; }
+  body.bastidor #b-form { order: 0; max-width: none; flex: none; }
+  body.bastidor #b-vista > :not(#b-3d) { order: 1; }
+  body.bastidor #b-form .prec-bar { top: calc(var(--cab, 52px) + var(--visor-b, 330px)) !important; z-index: 24; }
+}
+</style>
+<script>
+(() => {
+  const CLAVE = 'jpbox-extra';
+  const leer = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const estado = leer(CLAVE);
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+  const sec = document.getElementById('bastidor'), raiz = document.documentElement;
+
+  // Controles de los visores (los del menú láser ya se guardan aparte)
+  const controles = () => [...['exp', 'dimT', 'dimD'].map(i => document.getElementById(i)), ...['dimT', 'dimD', 'cotas', 'mover'].map(k => sec.querySelector(`[data-v="${k}"]`))].filter(Boolean);
+  const clave = c => c.id || 'b-' + c.dataset.v;
+  for (const c of controles()) if (clave(c) in (estado.ctl || {})) c[c.type === 'checkbox' ? 'checked' : 'value'] = estado.ctl[clave(c)];
+  ['input', 'change'].forEach(n => document.addEventListener(n, () => {
+    estado.ctl = Object.fromEntries(controles().map(c => [clave(c), c.type === 'checkbox' ? c.checked : c.value]));
+    guardar();
+  }, true));
+
+  // Alto del visor fijo, para ubicar la barra de precisión debajo
+  if (typeof ResizeObserver !== 'undefined') {
+    const medir = (el, v) => el && new ResizeObserver(() => { if (!el.classList.contains('full') && !document.body.classList.contains('visor-completo') && (el.offsetHeight || el.style.display === 'none')) raiz.style.setProperty(v, el.offsetHeight + 'px'); }).observe(el);
+    medir(document.getElementById('viewer-sec'), '--visor');
+    medir(document.getElementById('b-3d'), '--visor-b');
+  }
+
+  // Contador de visitas de este dispositivo (una por carga y pestaña)
+  const vistas = new Set();
+  const lineas = { laser: document.createElement('p'), bastidor: document.createElement('p') };
+  lineas.laser.className = 'visitas visitas-laser';
+  lineas.bastidor.className = 'visitas';
+  document.querySelector('main').after(lineas.laser);
+  sec.append(lineas.bastidor);
+  const contar = modo => {
+    estado.visitas = estado.visitas || {};
+    if (!vistas.has(modo)) { vistas.add(modo); estado.visitas[modo] = (estado.visitas[modo] || 0) + 1; guardar(); }
+    lineas[modo].textContent = `Visitas en este dispositivo: ${estado.visitas[modo]}`;
+  };
+
+  window.addEventListener('load', () => {
+    // Pestañas abiertas o cerradas, tal como se dejaron
+    const pestanas = [...document.querySelectorAll('#menu details, #b-form details')];
+    const nombre = d => (d.closest('#b-form') ? 'b:' : 'l:') + d.querySelector('summary').textContent.trim();
+    for (const d of pestanas) {
+      if (estado.abiertas && nombre(d) in estado.abiertas) d.open = estado.abiertas[nombre(d)];
+      d.addEventListener('toggle', () => { estado.abiertas = estado.abiertas || {}; estado.abiertas[nombre(d)] = d.open; guardar(); });
+    }
+    document.addEventListener('click', e => {
+      const op = e.target.closest('[data-modo]');
+      if (op) { estado.modo = op.dataset.modo; guardar(); contar(estado.modo); }
+    });
+    const modo = estado.modo === 'bastidor' ? 'bastidor' : 'laser';
+    if (modo === 'bastidor') document.querySelector('[data-modo="bastidor"]').click();
+    else contar('laser');
+  });
+})();
+</script>
+<style id="scroll-bastidor">
+/* Escritorio: el menú tiene su propio scroll y la vista 3D se mantiene en su lugar */
+@media (min-width: 821px) {
+  body.bastidor #bastidor { flex-wrap: nowrap; align-items: flex-start; }
+  body.bastidor #b-form { position: sticky; top: calc(var(--cab, 56px) + 8px); max-height: calc(100vh - var(--cab, 56px) - 16px); max-height: calc(100dvh - var(--cab, 56px) - 16px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+  body.bastidor #b-form > * { flex-shrink: 0; }
+  body.bastidor #b-form .prec-bar { top: 0 !important; }
+  body.bastidor #b-vista { position: sticky; top: calc(var(--cab, 56px) + 8px); max-height: calc(100vh - var(--cab, 56px) - 16px); max-height: calc(100dvh - var(--cab, 56px) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+  body.bastidor #b-vista:has(#b-3d.full) { position: static; overflow: visible; max-height: none; }
+  body.bastidor > #bastidor > .visitas { display: none; }
+  body.bastidor #b-form > .visitas { display: block; flex-basis: auto; }
+}
+</style>
+<script>
+// El contador queda al final del menú con scroll propio en escritorio
+window.addEventListener('load', () => {
+  const linea = document.querySelector('#bastidor > .visitas');
+  if (linea && matchMedia('(min-width: 821px)').matches) document.getElementById('b-form').append(linea);
+});
+</script>
+<style id="logo-animado">
+header h1 .logo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+header h1 .logo.quieto > *, header h1 .marca.quieto > * { animation: none !important; }
+header h1 { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+body header h1 .marca, body header h1 .marca > span { font-family: inherit !important; font-style: inherit !important; font-weight: inherit !important; }
+header h1 .marca > span { display: inline-block; animation: armar .7s cubic-bezier(.25,1.25,.45,1) both; }
+@media (prefers-reduced-motion: reduce) { header h1 .marca > span { animation: none; } }
+</style>
+<script>
+// El logo se arma pieza por pieza al cargar, al pasar el puntero y al tocarlo
+(() => {
+  const logo = document.querySelector('header h1 .logo');
+  if (!logo) return;
+  const titulo = logo.parentElement;
+  // Cada letra del nombre entra después de las piezas del icono
+  const nombre = [...titulo.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim());
+  const marca = document.createElement('span');
+  marca.className = 'marca';
+  marca.setAttribute('aria-hidden', 'true');
+  const palabra = nombre.map(n => n.textContent.trim()).join('');
+  marca.append(...[...palabra].map(letra => Object.assign(document.createElement('span'), { textContent: letra })));
+  nombre.forEach(n => n.remove());
+  titulo.append(marca);
+  titulo.setAttribute('aria-label', palabra);
+  const piezas = [...logo.children, ...marca.children];
+  piezas.forEach((p, i) => { p.style.animationDelay = `${i * 55}ms`; });
+  const duracion = 700 + piezas.length * 55;
+  let fin = Date.now() + duracion;
+  const repetir = () => {
+    if (Date.now() < fin) return; // deja terminar la animación en curso
+    [logo, marca].forEach(x => x.classList.add('quieto'));
+    logo.getBoundingClientRect();
+    [logo, marca].forEach(x => x.classList.remove('quieto'));
+    fin = Date.now() + duracion;
+  };
+  // pointerenter cubre el mouse; pointerdown, el dedo
+  titulo.addEventListener('pointerenter', repetir);
+  titulo.addEventListener('pointerdown', repetir);
+})();
+</script>
+<style id="tipografia-pestanas">
+/* Pestañas y etiquetas más pequeñas en ambos menús */
+body #menu summary, body #bastidor summary { font-size: .68rem !important; letter-spacing: .06em !important; }
+body #menu .prec-bar strong, body #b-form .prec-bar strong { font-size: .63rem !important; }
+body #menu .fld .lb, body #menu .fld .lb > span, body #b-form .fld .lb, body #b-form .fld .lb > span, body #b-form .sw-fila, body #menu .sw-fila, body #menu .sec-u, body #menu .chk-bar .lb { font-size: .61rem !important; line-height: 1.2; }
+body #menu .sub { font-size: .63rem !important; }
+body #menu .fld .fld-head, body #b-form .fld .fld-head { min-height: 22px; align-items: center; }
+body #menu select, body #b-form select, body #b-form input[type=text] { font-size: .72rem !important; }
+body #menu input[type=number], body #menu input.proxy, body #b-form input[type=number] { font-size: .78rem !important; }
+</style>
+<style id="titulos-centrados">
+/* El nombre de cada campo queda centrado sobre su control; unidad a la izquierda y deshacer a la derecha */
+body #menu .fld .fld-head, body #b-form .fld .fld-head { display: grid !important; grid-template-columns: 22px minmax(0, 1fr) 22px; align-items: center; column-gap: 2px; width: 100%; }
+body #menu .fld .fld-head > .lb, body #b-form .fld .fld-head > .lb { grid-column: 2; grid-row: 1; display: flex; justify-content: center; align-items: center; gap: 4px; text-align: center; margin: 0; }
+body #menu .fld .fld-head > .unidad { grid-column: 1; grid-row: 1; justify-self: start; margin: 0 !important; padding: 0 !important; }
+body #menu .fld .fld-head > .undo-btn, body #b-form .fld .fld-head > .b-undo { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; width: 22px; }
+body #menu .fld select, body #b-form .fld select, body #b-form .fld input[type=text] { width: 100%; text-align: center; text-align-last: center; }
+</style>
+<style id="corte45">
+body #b-form label.sw-fila { flex-direction: row !important; justify-content: center !important; align-items: center; gap: 8px; }
+</style>
+<style id="tipo-en-linea">
+/* Tipo y Perfil comercial: título a la izquierda de su lista */
+body #b-form .fld:has(> select[data-b="tipo"]), body #b-form .fld:has(> select[aria-label="Perfil comercial"]) { flex-direction: row; align-items: center; gap: 8px; }
+body #b-form .fld:has(> select[data-b="tipo"]) > .fld-head, body #b-form .fld:has(> select[aria-label="Perfil comercial"]) > .fld-head { display: flex !important; align-items: center; align-self: center; min-height: 0 !important; margin: 0; flex: 0 0 96px; width: 96px; }
+body #b-form .fld:has(> select[data-b="tipo"]) .lb, body #b-form .fld:has(> select[aria-label="Perfil comercial"]) .lb { justify-content: flex-start !important; text-align: left !important; }
+body #b-form .fld:has(> select[data-b="tipo"]) > select, body #b-form .fld:has(> select[aria-label="Perfil comercial"]) > select { flex: 1; min-width: 0; }
+body #b-form .fld:has(> input[data-b="proy"]), body #b-form .fld:has(> input[data-b="cli"]) { flex-direction: row; align-items: center; gap: 8px; }
+body #b-form .fld:has(> input[data-b="proy"]) > .fld-head, body #b-form .fld:has(> input[data-b="cli"]) > .fld-head { display: flex !important; align-items: center; align-self: center; min-height: 0 !important; margin: 0; flex: 0 0 96px; width: 96px; }
+body #b-form .fld:has(> input[data-b="proy"]) .lb, body #b-form .fld:has(> input[data-b="cli"]) .lb { justify-content: flex-start !important; text-align: left !important; }
+body #b-form .fld:has(> input[data-b="proy"]) > input, body #b-form .fld:has(> input[data-b="cli"]) > input { flex: 1; min-width: 0; }
+body #b-form .fld:has(> select[data-b="mat"]) { flex-direction: row; align-items: center; gap: 8px; }
+body #b-form .fld:has(> select[data-b="mat"]) > .fld-head { display: flex !important; align-items: center; align-self: center; min-height: 0 !important; margin: 0; flex: 0 0 96px; width: 96px; }
+body #b-form .fld:has(> select[data-b="mat"]) .lb { justify-content: flex-start !important; text-align: left !important; }
+body #b-form .fld:has(> select[data-b="mat"]) > select { flex: 1; min-width: 0; }
+</style>
+<style id="medidas-como-tapa">
+/* Medidas interiores: misma fila, letra e interruptor que Tapa */
+body #menu .chk-bar, html.oscuro body #menu .chk-bar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 8px !important; min-height: 0 !important; }
+body #menu .chk-bar > div { gap: 6px !important; }
+body #menu .chk-bar > div > .undo-btn { order: -1; }
+body #menu .fila-tapa { align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+body #menu .fila-tapa .chk-bar { margin: 0 auto 0 0 !important; }
+body #menu .fila-tapa .undo-btn { display: none !important; }
+body #menu .fila-tapa > label { margin: 0; }
+</style>
+<script>
+// Copia en el título de Medidas interiores la tipografía de Tapa
+window.addEventListener('load', () => {
+  const tapa = document.querySelector('#lid').closest('label'), barra = document.querySelector('#dimInt').closest('.chk-bar');
+  const texto = barra.querySelector('.lb'), etiqueta = document.createElement('label');
+  etiqueta.className = tapa.className;
+  etiqueta.style.cssText = tapa.style.cssText;
+  etiqueta.style.margin = '0';
+  etiqueta.htmlFor = 'dimInt';
+  etiqueta.innerHTML = '<em><strong>Medidas interiores</strong></em>';
+  texto.replaceWith(etiqueta);
+  const caja = barra.querySelector('#dimInt').parentElement;
+  caja.insertBefore(etiqueta, barra.querySelector('#dimInt'));
+  etiqueta.style.marginRight = '0';
+  // Van en la misma fila, a la izquierda de Tapa
+  const fila = tapa.parentElement;
+  fila.classList.add('fila-tapa');
+  fila.insertBefore(barra, tapa);
+});
+</script>
+<style id="espesor-angosto">
+/* Espesor predefinido: 20 % más angosto y centrado bajo su título */
+/* El bloque completo baja un 20 % de su alto */
+body #menu .fld:has(> select#t) { position: relative; top: 12px; }
+body #menu .fld select#t { width: 80% !important; align-self: center; margin-left: auto; margin-right: auto; }
+</style>
+<style id="unidades-aire">
+/* Más aire entre Unidades y la fila Medidas interiores / Tapa */
+body #menu details > .sec-u { margin-top: 8px !important; margin-bottom: 8px !important; }
+/* Mismo espacio bajo el título en las pestañas de Bastidores */
+body #b-form details > .b-g { padding-top: 10px !important; }
+</style>
+<style id="manilla-como-tapa">
+/* Interruptores de la manilla: igual que Tapa y Medidas interiores */
+body #menu .fila-manilla { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 6px; }
+body #menu .fila-manilla:has(#manSi:not(:checked)) label:has(#manVer) { display: none; }
+body #menu label.sw-tapa { display: inline-flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; margin: 0; }
+</style>
+<script id="manilla-inicial">
+// Una sola vez: lleva los valores nuevos a quienes ya tenían ajustes guardados
+window.addEventListener('load', () => {
+  try {
+    if (localStorage.getItem('jpbox-manilla-160')) return;
+    for (const [id, valor] of [['manD', 4], ['manS', 160], ['manSi', true], ['manVer', true]]) {
+      const e = document.getElementById(id);
+      if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    localStorage.setItem('jpbox-manilla-160', '1');
+  } catch (err) {}
+});
+</script>
+<style id="visitas-esquina">
+/* Contador fijo abajo a la derecha en Corte láser y en Bastidores */
+body .visitas.visitas, body.bastidor > #bastidor > .visitas.visitas, body.bastidor #b-form > .visitas.visitas { display: block; position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); width: auto; flex: none; margin: 0; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.88); box-shadow: 0 1px 4px rgba(0,0,0,.14); font-size: .6rem; line-height: 1.3; color: #6e6e73; z-index: 40; pointer-events: none; }
+html.oscuro body .visitas.visitas { background: rgba(44,44,46,.9); color: #a1a1a6; }
+body.bastidor main ~ .visitas-laser.visitas { display: none; }
+body.visor-completo .visitas.visitas, body:has(#b-3d.full) .visitas.visitas { display: none; }
+</style>
+<style id="oscuro-bastidor">
+/* Modo oscuro: textos de Bastidores en blanco, como en Corte láser */
+html.oscuro #b-form summary, html.oscuro #b-form legend { color: #f5f5f7 !important; }
+html.oscuro #b-svg text:not(.cota) { fill: #fff !important; stroke: #1c1c1e; stroke-width: .3em; paint-order: stroke; }
+/* El contador queda por encima del visor 3D y sus resultados */
+body:not(.bastidor) > .visitas-bastidor.visitas { display: none; }
+body > .visitas.visitas { z-index: 1000; bottom: env(safe-area-inset-bottom, 0px); }
+/* La tarjeta termina antes del contador, con el mismo aire que en Corte láser */
+body.bastidor #bastidor { padding-bottom: 28px !important; }
+@media (min-width: 821px) {
+  body.bastidor #bastidor #b-form, body.bastidor #bastidor #b-vista:not(:has(#b-3d.full)) { max-height: calc(100vh - var(--cab, 56px) - 62px); max-height: calc(100dvh - var(--cab, 56px) - 62px); }
+}
+</style>
+<script>
+window.addEventListener('load', () => {
+  const linea = document.querySelector('#bastidor .visitas');
+  if (linea) { linea.classList.add('visitas-bastidor'); document.body.append(linea); }
+});
+</script>
+<style id="visitas-al-final">
+/* El contador va al final de la página, a la derecha, sin flotar sobre el contenido */
+body > .visitas.visitas { position: static; order: 99; align-self: flex-end; flex: none; width: max-content; margin: 0 8px 0 auto; bottom: auto; }
+</style>
+<style id="pestanas-como-laser">
+/* Informe, Medidas, Perfil y Estructura: mismo aspecto que las pestañas de Corte láser */
+body #b-form details, body #b-form details:not([open]) { background: #f5f5f7 !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05) !important; padding: 0 10px !important; margin: 0 0 -1px !important; }
+body #b-form details[open] { padding-bottom: 10px !important; }
+body #b-form details > summary { padding: 7px 8px !important; margin: 0 !important; }
+body #b-form details[open] > summary { border-bottom: 1px solid #e8e8ed; }
+body #b-form details input[type=number] { background: transparent !important; }
+html.oscuro body #b-form details, html.oscuro body #b-form details:not([open]) { background: #1c1c1e !important; border-color: #2c2c2e !important; box-shadow: 0 0 0 1px #2c2c2e !important; }
+html.oscuro body #b-form details[open] > summary { border-bottom-color: #2c2c2e; }
+</style>
+<style id="precision-como-pestanas">
+/* Precisión / Paso: mismo color, borde y sombra que las pestañas */
+html:not(.oscuro) body .prec-bar, html:not(.oscuro) body #b-form .prec-bar, html:not(.oscuro) body #menu .prec-bar { background: #f5f5f7 !important; border: 1px solid #e8e8ed !important; border-radius: 12px !important; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.05) !important; }
+html:not(.oscuro) body .prec-bar .prec-btns { background: #fff !important; }
+</style>
+<style id="visor-tapa-bordes">
+/* Móvil: los bordes de las pestañas no asoman a los lados del visor fijo al desplazar */
+@media (max-width: 820px) {
+  body.bastidor #b-3d:not(.full) { box-shadow: 0 0 0 4px var(--bg, #fff); }
+  body:not(.bastidor):not(.visor-completo) #viewer-sec { box-shadow: 0 0 0 4px var(--bg, #fff); }
+}
+</style>
 </body>
 </html>
