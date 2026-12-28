@@ -1,0 +1,2478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jpbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,500;1,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1d1d1f;
+  --fg-soft: #333336;
+  --card: #f5f5f7;
+  --line: #e5e5ea;
+  --acc: #0071e3;
+  --muted: #86868b;
+  --danger: #c2410c;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--fg);
+  letter-spacing: -0.025em;
+}
+header .subtitle {
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 16px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px 28px;
+    gap: 14px;
+  }
+  main > section#viewer-sec {
+    order: -1;
+    position: sticky;
+    top: 52px;
+    z-index: 15;
+    background: var(--bg);
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  #v3-wrap {
+    height: min(38vh, 300px) !important;
+    min-height: 210px !important;
+  }
+  #menu {
+    max-height: 55vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Menú lateral: scroll estrictamente vertical */
+#menu {
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+  padding-right: 4px;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (min-width: 821px) {
+  #menu {
+    max-height: calc(100vh - 80px);
+    position: sticky;
+    top: 66px;
+  }
+}
+#menu::-webkit-scrollbar { width: 6px; }
+#menu::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 3px; }
+
+/* Barra de precisión */
+.prec-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  gap: 8px;
+}
+.prec-bar strong { color: var(--fg); font-weight: 600; }
+.prec-btns { display: flex; gap: 4px; }
+.prec-btn {
+  width: auto;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 980px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--fg-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.prec-btn.active {
+  background: var(--acc);
+  color: #fff;
+  border-color: var(--acc);
+}
+
+/* Barra compacta para checkbox Medidas interiores */
+.chk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  gap: 8px;
+}
+.chk-bar .lb { font-weight: 600; color: var(--fg); }
+
+fieldset {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0 0 14px;
+  padding: 12px 0 4px;
+  min-width: 0;
+}
+legend {
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-right: 10px;
+  color: var(--fg);
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  min-width: 0;
+}
+summary {
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--fg-soft);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '›';
+  font-size: 1.2rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  line-height: 1;
+}
+details[open] > summary::after { transform: rotate(90deg); }
+
+.g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 12px;
+  align-items: start;
+  min-width: 0;
+  padding-top: 4px;
+}
+.full { grid-column: 1 / -1; }
+.div-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+.div-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 0;
+}
+.div-col-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 5px;
+  margin-bottom: 2px;
+}
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.fld-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+.lb {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--fg-soft);
+}
+.lb svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #a1a1a6;
+}
+.undo-btn {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s, background 0.15s, color 0.15s, transform 0.1s;
+}
+.undo-btn.active {
+  opacity: 1;
+  color: var(--acc);
+  border-color: rgba(0, 113, 227, 0.35);
+  background: rgba(0, 113, 227, 0.08);
+}
+.undo-btn:active { transform: scale(0.9); }
+
+.ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.step-btn {
+  flex: none;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-btn:active { background: #e5e5ea; }
+
+input, select, button, textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 0;
+}
+input[type=number] {
+  text-align: center;
+  padding: 4px;
+  height: 28px;
+  font-weight: 500;
+  background: #fff;
+  -moz-appearance: textfield;
+}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+select {
+  height: 32px;
+  padding: 4px 8px;
+  cursor: pointer;
+  background: #fff;
+}
+input[type=range] {
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--acc);
+  height: 20px;
+  width: 100%;
+  cursor: pointer;
+}
+input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--acc);
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--acc);
+  color: #fff;
+  font-weight: 600;
+  border: 0;
+  border-radius: 980px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+button.primary:hover { opacity: 0.92; }
+button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+button.secondary {
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+button.secondary:hover { background: #ebebef; }
+
+.eq-mm {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: -2px;
+}
+
+.tc-panel {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: -2px;
+}
+.tc-panel[hidden] { display: none; }
+
+/* Visor 3D */
+#viewer-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+#msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: pre-line;
+  margin: 0;
+}
+#msg:empty { display: none; }
+#v3-wrap {
+  position: relative;
+  width: 100%;
+  height: min(52vh, 460px);
+  min-height: 300px;
+  background: #e8e8ea;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+#v3 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#v3:active { cursor: grabbing; }
+#v3-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.zm {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.84rem;
+  flex-wrap: wrap;
+}
+.zm > span {
+  font-weight: 500;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+.zm select { flex: 1; min-width: 120px; }
+.zm input[type=range] { flex: 1; min-width: 90px; }
+.chk-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.83rem;
+  color: var(--fg-soft);
+}
+
+/* Sección plano 2D */
+#plan-sec {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+#view {
+  height: 280px;
+  overflow: auto;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px;
+}
+#view svg { display: block; width: 100%; height: 100%; }
+#view path { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.eco-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.85rem;
+}
+.plan-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.plan-actions button { flex: 1 1 180px; }
+textarea {
+  height: 120px;
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+</style>
+<style id="rediseno">
+:root{--card:#f5f5f7;--line:#e8e8ed;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+body{background:#fbfbfd}
+header{background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+header h1{display:flex;align-items:center;gap:9px;font-size:1.25rem}
+header h1 .logo{width:30px;height:30px;flex:none}
+header .subtitle{background:var(--card);border-radius:980px;padding:4px 10px}
+#menu fieldset,#menu details,.prec-bar,.chk-bar{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 12px}
+#menu fieldset{padding:12px 14px 14px}
+#menu legend{float:left;width:100%;padding:0 0 10px}
+#menu legend+*{clear:both}
+#menu details{padding:2px 14px}
+#menu details[open]{padding-bottom:14px}
+.prec-bar,.chk-bar{padding:10px 14px;min-height:50px}
+.prec-btns{background:var(--card);border-radius:980px;padding:3px;gap:0}
+.prec-btn{border:0;background:transparent;min-width:46px}
+.prec-btn.active{background:#fff;color:var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.div-col,.tc-panel{border:0;background:var(--card)}
+.ctrl-row{gap:6px}
+.step-btn{width:32px;height:34px;border:0;background:var(--card);border-radius:10px;color:var(--acc);font-size:1.1rem}
+input[type=number]{height:34px;border-radius:10px;font-size:16px;font-variant-numeric:tabular-nums}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select{height:36px;border-radius:10px}
+.undo-btn{border:0;background:transparent}
+#v3-wrap{border:0;border-radius:22px;background:radial-gradient(120% 90% at 50% 25%,#f4f4f6,#e8e8ea 60%,#dedee2);box-shadow:var(--shadow)}
+.zm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 12px}
+#plan-sec{border-top:0;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+#view{border-radius:14px;background:#fff radial-gradient(#d2d2d7 1px,transparent 1px) 0 0/16px 16px}
+.eco-box{border:0;border-radius:16px}
+button.primary,button.secondary{min-height:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="estilo-v8">
+body{font-feature-settings:"tnum","cv11";-webkit-font-smoothing:antialiased;background:#fff}
+header h1{font-size:1.3rem;letter-spacing:-.04em}
+header .subtitle{background:none;padding:0;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+#menu legend,summary,.prec-bar strong,.chk-bar .lb,.div-col-title{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1d1d1f}
+.fld .lb,.zm>span,.chk-inline{font-size:.8rem;font-weight:500;color:#515154;letter-spacing:0}
+#menu fieldset,#menu details,.prec-bar,.chk-bar,.zm,#plan-sec{border:0;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+button.primary{background:#1d1d1f;letter-spacing:.01em;box-shadow:0 4px 12px rgba(0,0,0,.18);min-height:42px}
+button.secondary{background:#fff;border:1px solid #d2d2d7;min-height:42px}
+button.secondary:hover{background:#f5f5f7}
+button.primary,button.secondary,.prec-btn,.step-btn{transition:transform .12s,background .15s}
+button.primary:active,button.secondary:active,.step-btn:active{transform:scale(.96)}
+.prec-btn.active{background:#1d1d1f;color:#fff}
+.step-btn{width:30px;border-radius:50%;height:30px;background:#fff;border:1px solid #d2d2d7;color:#1d1d1f;font-weight:400}
+input[type=number]{border:0;background:#f5f5f7;font-weight:600}
+select{border:0;background-color:#f5f5f7;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:26px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#e3e3e8}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:1px solid #d2d2d7;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#e3e3e8}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:42px;height:25px;border:0;border-radius:25px;background:#d2d2d7;position:relative;padding:0;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+input[type=checkbox]:checked{background:#1d1d1f}
+input[type=checkbox]:checked::after{left:19px}
+</style>
+<style id="compacto">
+body{font-size:13.5px}
+.fld[hidden]{display:none}
+header{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}header h1{font-size:1.1rem}
+#menu fieldset,#menu details{margin-bottom:8px;border-radius:12px}#menu fieldset{padding:8px 10px 10px}#menu details{padding:0 10px}#menu details[open]{padding-bottom:10px}#menu legend{padding-bottom:6px}
+.prec-bar,.chk-bar{min-height:38px;padding:5px 10px;margin-bottom:8px;border-radius:12px}
+.g,.div-cols{gap:8px}.fld,.div-col{gap:3px}.div-col{padding:8px}
+.fld .lb,.zm>span,.chk-inline{font-size:.74rem}
+.step-btn{width:24px;height:24px}.ctrl-row{gap:4px}
+input[type=number]{height:28px;border-radius:8px}select{height:30px}
+input[type=range]{height:20px}input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}
+input[type=checkbox]{width:34px;height:20px}input[type=checkbox]::after{width:16px;height:16px}input[type=checkbox]:checked::after{left:16px}
+.zm{padding:4px 10px;border-radius:10px}button.primary,button.secondary{min-height:34px;padding:6px 14px}
+.prec-btn{padding:3px 8px}
+</style>
+<style id="pantalla-completa">
+body.visor-completo{overflow:hidden}
+body.visor-completo header{display:none}
+body.visor-completo main>section#viewer-sec{position:static;z-index:auto}
+body.visor-completo #v3-wrap{position:fixed;inset:0;z-index:200;width:100%!important;height:100%!important;max-height:none!important;border-radius:0}
+#cerrar-visor{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);padding:0}
+#cerrar-visor[hidden],#ampliar-visor[hidden],#barras-completo[hidden]{display:none}
+#ampliar-visor{position:absolute;right:8px;bottom:8px;z-index:5;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center}
+#barras-completo{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;max-width:520px;margin:0 auto;padding:8px 12px;border-radius:20px;background:rgba(255,255,255,.88);display:flex;flex-direction:column;gap:6px}
+#barras-completo>div{display:flex;align-items:center;gap:8px}
+#barras-completo svg{flex:none;color:#86868b}
+#barras-completo button{flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:#fff;font-size:1.1rem}
+#barras-completo input{flex:1;min-width:0}
+</style>
+<style id="menu-v11">
+/* Menú */
+#menu details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-top: 10px; overflow: hidden; }
+#menu summary { padding: 13px 14px; font-weight: 600; }
+#menu details[open] > summary { border-bottom: 1px solid var(--line); color: var(--acc); }
+#menu details > .g { padding: 4px 12px 14px; }
+#menu .sub { margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+#menu .sub[hidden] + .grp { display: none; }
+#menu .div-cols { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
+#menu .grp { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+#menu .fld { min-width: 0; }
+</style>
+<style id="plano-v12">
+#view { height: min(65vh, 560px); min-height: 320px; cursor: grab; }
+#view:active { cursor: grabbing; }
+#view svg path { fill: none; }
+#view svg .pz { fill: #f3dfbf; fill-rule: evenodd; }
+#view svg .pz.sep { fill: #cfe4f7; }
+#view svg .hueco { fill: #fff; }
+#view svg .corte { stroke: #b3261e; stroke-width: 1.2px; stroke-linejoin: round; }
+#view svg text { fill: #1d1d1f; opacity: .65; text-anchor: middle; dominant-baseline: middle; pointer-events: none; font-family: Inter, sans-serif; }
+#sep2-fila[hidden] { display: none; }
+#view.sin-titulos text { display: none; }
+#view svg text { opacity: 1; paint-order: stroke; stroke: #fff; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+</style>
+<style id="unidades">
+button.unidad { font: inherit; font-size: .68rem; font-weight: 600; width: auto; min-height: 0; margin-left: auto; padding: 2px 8px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #0071e3; cursor: pointer; }
+input.proxy { min-width: 0; width: 100%; flex: 1; }
+#menu .fld .lb, #menu .fld .lb > span { white-space: normal; overflow: visible; min-width: 0; }
+button.unidad:disabled { border: 0; background: none; color: var(--muted); cursor: default; opacity: 1; padding: 0 4px; }
+.sec-u { clear: both; display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px 0; font-size: .74rem; color: #515154; }
+.sec-u span { margin-right: auto; }
+.sec-u button { font: inherit; font-weight: 600; width: auto; min-height: 0; padding: 4px 14px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #1d1d1f; cursor: pointer; }
+.sec-u button[aria-pressed="true"] { background: #0071e3; border-color: #0071e3; color: #fff; }
+</style>
+<style id="deshacer-v23">
+#deshacer { width: 38px; height: 38px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; cursor: pointer; }
+#deshacer svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#deshacer:disabled { opacity: .35; cursor: default; }
+#deshacer:not(:disabled):active { transform: scale(.92); }
+#deshacer { margin-left: auto; margin-right: 8px; flex: none; }
+#menu .undo-btn { display: grid; place-items: center; flex: none; width: 26px; height: 26px; min-height: 0; padding: 0; border: 1px solid #d2d2d7; border-radius: 50%; background: #fff; color: #6e6e73; opacity: .55; cursor: pointer; }
+#menu .undo-btn.active { opacity: 1; color: #fff; background: #0071e3; border-color: #0071e3; }
+#menu .undo-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<style id="undo-mini">
+#menu .undo-btn { border: 0; background: transparent; color: #6e6e73; }
+#menu .undo-btn.active { border: 0; background: transparent; color: #0071e3; }
+#menu .undo-btn svg { width: 14px; height: 14px; }
+</style>
+<style id="tipografia-compacto">
+@font-face { font-family: 'JpDin'; font-style: italic; font-weight: 100 900; src: local('DIN Offc Cond Medium Italic'), local('DINOffc-CondMediumIta'), local('DINOffc-CondMediIta'), local('DINOffc-CondMedItalic'); }
+html { font-size: 17px; }
+body, body *, #view svg text { font-family: JpDin, 'DIN Offc Cond', 'Barlow Condensed', sans-serif !important; font-style: italic !important; font-weight: 500 !important; }
+#menu fieldset, #menu details { margin: 0 0 5px !important; }
+#menu summary { padding: 7px 8px !important; }
+#menu details > .g { padding: 2px 4px 6px !important; gap: 5px !important; }
+#menu .g, #menu .grp { gap: 5px !important; }
+#menu .div-cols { gap: 6px !important; }
+#menu .sub { margin: 6px 0 2px !important; padding-bottom: 1px !important; }
+#menu .fld { margin: 0 !important; padding: 0 !important; gap: 1px !important; }
+#menu .sec-u { padding: 2px 0 !important; }
+#menu .sec-u button { padding: 1px 12px !important; }
+#menu input[type=number], #menu select { min-height: 0 !important; height: 28px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+#menu .step-btn, #menu .ctrl-row button { height: 24px !important; width: 24px !important; min-height: 0 !important; }
+#menu input[type=range] { margin: 0 !important; height: 18px !important; }
+.prec-bar, .chk-bar { min-height: 30px !important; padding: 3px 8px !important; margin-bottom: 5px !important; }
+</style>
+<style id="titulos">
+@font-face { font-family: 'JpDinBlack'; font-style: italic; font-weight: 100 900; src: local('DIN Offc Cond Black Italic'), local('DINOffc-CondBlackIta'), local('DINOffc-CondBlackItalic'); }
+body header h1, body #menu summary, body .prec-bar strong { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow Condensed', sans-serif !important; font-weight: 900 !important; font-style: italic !important; }
+body header h1 { font-size: 1.5rem; }
+body #menu summary { font-size: .95rem !important; }
+</style>
+<style id="menu-espesor">
+#menu .combo { position: relative; }
+#menu .combo-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 0; padding: 7px 12px; border: 1px solid #d2d2d7; border-radius: 10px; background: #fff; color: #1d1d1f; cursor: pointer; }
+#menu .combo-btn[aria-expanded="true"] { border-color: #0071e3; box-shadow: 0 0 0 3px rgba(0,113,227,.18); }
+#menu .combo-btn svg { width: 16px; height: 16px; fill: none; stroke: #0071e3; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+#menu .combo-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+#menu .chips { position: relative; max-height: 220px; overflow-y: auto; margin-top: 4px; padding: 4px; border: 1px solid #d2d2d7; border-radius: 12px; background: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.12); }
+#menu .chips[hidden] { display: none; }
+#menu .chips button { display: block; width: 100%; min-height: 0; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: #1d1d1f; text-align: left; cursor: pointer; }
+#menu .chips button:hover { background: #f0f0f2; }
+#menu .chips button[aria-pressed="true"] { background: #0071e3; color: #fff; }
+</style>
+<style id="subtitulo">
+body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow Condensed', sans-serif !important; font-weight: 900 !important; font-style: italic !important; font-size: .9rem !important; }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0071e3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jpbox">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<header>
+  <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><path d="M8.5 19V5.5l5 4.3h5l5-4.3V19z" fill="#16161a"/><path d="M10 8l2.6 2.3L10 12zM22 8l-2.6 2.3L22 12z" fill="#f2788f"/><path d="M16 11.500c-.6 2.500-1.4 3.300-3.6 4.500-1.6 1-.9 3 .8 3h5.6c1.7 0 2.4-2 .8-3-2.2-1.200-3-2-3.600-4.500z" fill="#fff"/><circle cx="12.700" cy="13.400" r="1.600" fill="#ffd43b"/><circle cx="19.300" cy="13.400" r="1.600" fill="#ffd43b"/><circle cx="12.700" cy="13.400" r=".7" fill="#16161a"/><circle cx="19.300" cy="13.400" r=".7" fill="#16161a"/><path d="M14.900 15.600h2.200L16 16.900z" fill="#f2788f"/><path d="M6 19h20v8.500H6z" fill="#e0ad6b"/><path d="M6 19l-3-3h7l3 3zM26 19l3-3h-7l-3 3z" fill="#f3cf98"/><ellipse cx="11.500" cy="19.500" rx="2.300" ry="1.700" fill="#fff"/><ellipse cx="20.500" cy="19.500" rx="2.300" ry="1.700" fill="#fff"/></svg>Jpbox</h1>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="subtitle">Corte láser</span>
+  </div>
+</header>
+
+<main>
+  <!-- Menú con scroll estrictamente vertical -->
+  <section id="menu">
+    <div class="prec-bar">
+      <strong>Precisión / Paso</strong>
+      <div class="prec-btns" id="prec-btns">
+        <button type="button" class="prec-btn" data-step="1">1</button>
+        <button type="button" class="prec-btn active" data-step="0.1">0.1</button>
+        <button type="button" class="prec-btn" data-step="0.01">0.01</button>
+      </div>
+    </div>
+
+    <details open>
+      <summary>Caja</summary>
+      <div style="display:flex;justify-content:flex-end;padding:2px 0 8px"><label class="chk-inline" style="text-transform:none;letter-spacing:0"><em><strong>Tapa&nbsp; </strong></em>
+        <input id="lid" type="checkbox" checked>
+      </label></div>
+          <div class="chk-bar">
+      <span class="lb">Medidas interiores</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" class="undo-btn" data-undo="dimInt" title="Deshacer Medidas interiores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <input id="dimInt" type="checkbox">
+      </div>
+    </div>
+      <div class="g" id="base"></div>
+    </details>
+
+    <div id="dirs"></div>
+
+    <div id="divs-wrap"></div>
+
+    <div style="margin: 14px 0 6px; display: flex; flex-direction: column; gap: 6px;">
+      <button id="reset" type="button" class="secondary">Restablecer ajustes</button>
+      <p id="nube" role="status" style="font-size: 0.74rem; color: var(--muted); margin: 0;">Ajustes guardados en este navegador.</p>
+    </div>
+  </section>
+
+  <!-- Visor 3D -->
+  <section id="viewer-sec">
+    <p id="msg" role="status"></p>
+    <div id="v3-wrap">
+      <button id="ampliar-visor" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="0" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
+      <button id="cerrar-visor" type="button" aria-label="Cerrar pantalla completa" hidden>✕</button>
+      <canvas id="v3" role="img" aria-label="Vista 3D de la caja"></canvas>
+      <div id="v3-fallback">No se pudo iniciar la vista 3D en este navegador.</div>
+    </div>
+    <div class="zm">
+      <span>Material</span>
+      <select id="mat" aria-label="Material de la vista 3D">
+        <option value="madera">Madera</option>
+        <option value="acrilico">Acrílico</option>
+        <option value="plastico">Plástico blanco</option>
+      </select>
+      <button id="png" type="button" class="primary" aria-label="Descargar imagen PNG" title="Descargar imagen PNG" style="width: auto; padding: 7px 14px; display: inline-flex; gap: 6px; align-items: center;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M3 17l5-5 4 4 3-3 6 6"/>
+        </svg>
+        PNG
+      </button>
+    </div>
+    <div class="zm">
+      <span>Material separadores</span>
+      <select id="matDiv" aria-label="Material de los separadores en la vista 3D">
+        <option value="same">Igual a caja</option>
+        <option value="madera">Madera</option>
+        <option value="acrilico">Acrílico</option>
+        <option value="plastico">Plástico blanco</option>
+      </select>
+    </div>
+    <div class="zm">
+      <span>Separar piezas</span>
+      <input id="exp" type="range" min="0" max="60" value="0" aria-label="Separar piezas">
+    </div>
+    <div class="zm">
+      <span>Zoom 3D</span>
+      <input id="z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom 3D">
+      <label class="chk-inline"><input id="pan" type="checkbox">Mover</label>
+      <label class="chk-inline"><input id="showDim" type="checkbox" checked>Cotas 3D</label>
+    </div>
+  </section>
+
+  <!-- Plano 2D SVG -->
+  <section id="plan-sec">
+    <div class="zm">
+      <span>Zoom del plano</span>
+      <input id="z2" type="range" min="1" max="8" step="0.1" value="1" aria-label="Zoom del plano">
+      <button id="ajustar2" type="button" class="secondary" style="width:auto;padding:6px 14px">Ajustar</button>
+    </div>
+    <div id="view"></div>
+    <p style="font-size: 0.84rem; color: var(--muted); margin: 0;"></p>
+
+    <div class="eco-box">
+      <div style="display:flex;flex-wrap:wrap;gap:18px">
+      <label class="chk-inline" style="white-space: normal;">
+        <input id="eco" type="checkbox">
+        <span>Ahorro de cortes y tiempo</span>
+      </label>
+      <label class="chk-inline" style="white-space: normal;">
+        <input id="separar" type="checkbox">
+        <span>Separar cortes</span>
+      </label>
+      <label class="chk-inline" style="white-space: normal;">
+        <input id="verTit" type="checkbox">
+        <span>Mostrar nombres de las piezas</span>
+      </label>
+      </div>
+      <div id="sep2-fila" class="zm" hidden>
+        <span>Distancia entre cortes</span>
+        <input id="sep2" type="range" min="5" max="80" step="1" value="25" aria-label="Distancia entre cortes">
+      </div>
+      <p id="used" style="margin: 0; font-weight: 600; color: var(--fg);"></p>
+    </div>
+
+    <div class="plan-actions">
+      <button id="dl" type="button" class="primary">Descargar SVG</button>
+      <button id="share" type="button" class="secondary">Compartir archivo</button>
+    </div>
+    <p id="aviso" role="status" style="font-size: 0.82rem; color: var(--muted); margin: 0;"></p>
+    <textarea id="txt" hidden readonly></textarea>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const v = id => $(id).value;
+
+let activeStep = 0.1;
+
+function getThickness() {
+  return parseFloat(v('tc')) || 0;
+}
+
+function getDividerThickness() {
+  const sel = $('divT_sel');
+  if (!sel || sel.value === 'same') return getThickness();
+  return parseFloat(v('divTc')) || getThickness();
+}
+
+function isInterior() {
+  const el = $('dimInt');
+  return el ? el.checked : false;
+}
+
+function getExtDims() {
+  const t = getThickness();
+  const lid = $('lid') ? $('lid').checked : true;
+  let W = (parseFloat(v('W')) || 0) * 10;
+  let D = (parseFloat(v('D')) || 0) * 10;
+  let H = (parseFloat(v('H')) || 0) * 10;
+  if (isInterior()) {
+    W += 2 * t;
+    D += 2 * t;
+    H += lid ? 2 * t : t;
+  }
+  return { W, D, H };
+}
+
+let sinKerf = false;
+const n = id => {
+  if (sinKerf && (id === 'k' || id === 'c')) return 0;
+  if (id === 'W' || id === 'D' || id === 'H') return getExtDims()[id];
+  if ($('eco').checked && (id === 'k' || id === 'c' || id.endsWith('ch'))) return 0;
+  return parseFloat(v(id)) || 0;
+};
+
+const fmtCm = cm => `${parseFloat(Number(cm).toFixed(2))} cm`;
+
+const PRESET_T = [2, 3, 4, 5, 5.5, 6, 8, 9, 10, 12, 15, 18, 25];
+const ICONS = {
+  s: 'M3 6v12h4V6zM17 6v12h4V6zM9 12h6',
+  W: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4',
+  D: 'M5 19L19 5M10 5h9v9M5 10v9h9',
+  H: 'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4',
+  t: 'M3 8h18M3 16h18M12 8v8',
+  tc: 'M3 8h18M3 16h18M12 8v8',
+  divTc: 'M3 8h18M3 16h18M12 8v8',
+  k: 'M3 5h7v14H3zM14 5h7v14h-7zM12 2v20',
+  c: 'M3 6h6v12H3M21 6h-6v12h6',
+  lid: 'M3 6h18M5 11v9h14v-9',
+  n: 'M2 18h3V7h3v11h3V7h3v11h3V7h3v11h2',
+  r: 'M2 17h3V7h10v10h7',
+  m: 'M3 3v18M21 3v18M5 17h4V8h6v9h4',
+  ch: 'M2 19h4V11l4-4h4l4 4v8h4'
+};
+const ico = key => {
+  const d = ICONS[key] || ICONS[key.slice(1)] || '';
+  return d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>` : '';
+};
+
+const RG = {
+  W: [2, 152, 0.1],
+  D: [2, 244, 0.1],
+  H: [2, 60, 0.1],
+  tc: [0.5, 30, 0.1],
+  divTc: [0.5, 30, 0.1],
+  k: [0, 1, 0.01],
+  c: [-0.5, 1, 0.05],
+  n: [0, 30, 1],
+  r: [0.2, 5, 0.1],
+  m: [0, 100, 0.5],
+  ch: [0, 10, 0.1],
+  s: [0, 300, 0.5],
+  divY: [0, 10, 1],
+  divYd: [0, 100, 0.1],
+  divYs: [0, 100, 0.5],
+  divXs: [0, 100, 0.5],
+  divYh: [-100, 100, 0.5],
+  divXh: [-100, 100, 0.5],
+  divYo: [-122, 122, 0.1],
+  divXo: [-76, 76, 0.1],
+  divYn: [0, 20, 1],
+  divX: [0, 10, 1],
+  divXd: [0, 100, 0.1],
+  divXn: [0, 20, 1],
+  divYb: [0, 6, 1],
+  divXb: [0, 6, 1],
+  divYa: [0, 6, 1],
+  divXa: [0, 6, 1],
+  divYas: [0, 100, 0.1],
+  divXas: [0, 100, 0.1],
+  divYao: [-50, 50, 0.1],
+  divXao: [-50, 50, 0.1],
+  divYaq: [-50, 50, 0.1],
+  divXaq: [-50, 50, 0.1],
+  divYbs: [0, 100, 0.1],
+  divXbs: [0, 100, 0.1],
+  divYbo: [-50, 50, 0.1],
+  divXbo: [-50, 50, 0.1],
+  xo: [-50, 50, 0.1],
+  yo: [-50, 50, 0.1],
+  zo: [-50, 50, 0.1],
+  xq: [-50, 50, 0.1],
+  yq: [-50, 50, 0.1],
+  zq: [-50, 50, 0.1],
+  divYq: [-50, 50, 0.1],
+  divXq: [-50, 50, 0.1],
+  divYbq: [-50, 50, 0.1],
+  divXbq: [-50, 50, 0.1]
+};
+
+const isIntField = id => id === 'divYb' || id === 'divXb' || id === 'divYa' || id === 'divXa' || id.endsWith('n') || id === 'divX' || id === 'divY';
+
+const numField = (id, label, val, extra = '', cls = '', withEq = false) => {
+  const [min, max, st] = RG[id] || RG[id.slice(1)] || [0, 100, 0.1];
+  const stepVal = isIntField(id) ? 1 : st;
+  return `
+  <div class="fld ${cls}">
+    <div class="fld-head">
+      <span class="lb">${ico(id)}<span>${label}</span></span>
+      <button type="button" class="undo-btn" data-undo="${id}" title="Deshacer ${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    </div>
+    <div class="ctrl-row">
+      <button type="button" class="step-btn" data-dec="${id}" aria-label="Restar">−</button>
+      <input id="${id}" type="number" step="${stepVal}" min="${min}" max="${max}" value="${val}" ${extra}>
+      <button type="button" class="step-btn" data-inc="${id}" aria-label="Sumar">+</button>
+    </div>
+    <input id="${id}_r" type="range" min="${min}" max="${max}" step="${stepVal}" value="${val}" data-for="${id}" list="${id}_dl" aria-label="${label}">
+    <datalist id="${id}_dl"></datalist>
+    ${withEq ? `<span class="eq-mm" id="${id}_eq">${fmtCm(val)}</span>` : ''}
+  </div>`;
+};
+
+function buildUI() {
+  $('base').innerHTML =
+    numField('W', 'Ancho (cm)', 15, '', '', true) +
+    numField('D', 'Fondo (cm)', 10, '', '', true) +
+    numField('H', 'Alto (cm)', 8, '', '', true) +
+    `
+    <div class="fld">
+      <div class="fld-head">
+        <span class="lb">${ico('t')}<span>Espesor predefinido (mm)</span></span>
+        <button type="button" class="undo-btn" data-undo="t" title="Deshacer Espesor predefinido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      </div>
+      <select id="t">
+        ${PRESET_T.map(x => `<option value="${x}">${x} mm</option>`).join('')}
+        <option value="custom">Personalizado</option>
+      </select>
+    </div>
+    <div id="tc-panel" class="tc-panel" hidden>
+      ${numField('tc', 'Espesor personalizado (mm)', 3)}
+    </div>
+    ` +
+    numField('k', 'Kerf (ancho del corte)', 0.15) +
+    numField('c', 'Holgura extra', 0) +
+    ``;
+
+  $('t').value = '3';
+  $('tc').value = '3';
+  $('tc_r').value = '3';
+
+  $('dirs').innerHTML = [
+    ['x', 'Frente y trasera'],
+    ['y', 'Laterales'],
+    ['z', 'Esquinas']
+  ].map(([d, label]) => `
+    <details ${d === 'x' ? 'open' : ''}>
+      <summary>${label}</summary>
+      <div class="g">
+        <h4 class="sub full">Dedos</h4>
+        ${numField(d + 'n', 'Cantidad', 3, '', 'full')}
+        ${numField(d + 'r', 'Proporción dedo/hueco', 1)}
+        ${numField(d + 's', 'Separación (0 = auto)', 0)}
+        <h4 class="sub full">Posición</h4>
+        ${numField(d + 'o', 'Desplazamiento (mm)', 0)}
+        ${numField(d + 'q', 'Equidistante (mm)', 0)}
+        <h4 class="sub full">Acabado</h4>
+        ${numField(d + 'm', 'Margen en extremos', 0)}
+        ${numField(d + 'ch', 'Chaflán de punta', 0)}
+      </div>
+    </details>
+  `).join('');
+
+  $('divs-wrap').innerHTML = `
+    <details>
+      <summary>Separadores</summary>
+      <div class="g">
+        <div class="fld full">
+          <div class="fld-head">
+            <span class="lb">${ico('t')}<span>Espesor separadores (mm)</span></span>
+            <button type="button" class="undo-btn" data-undo="divT_sel" title="Deshacer Espesor separadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+          </div>
+          <select id="divT_sel">
+            <option value="same">Igual a caja</option>
+            ${PRESET_T.map(x => `<option value="${x}">${x} mm</option>`).join('')}
+            <option value="custom">Personalizado</option>
+          </select>
+        </div>
+        <div id="divTc-panel" class="tc-panel" hidden>
+          ${numField('divTc', 'Espesor personalizado (mm)', 3)}
+        </div>
+
+        <div class="div-cols">
+          <div class="div-col">
+            <div class="div-col-title">Filas (horizontales)</div>
+            <h4 class="sub">Ubicación</h4>
+            <div class="grp">
+              ${numField('divY', 'Cantidad', 0)}
+              ${numField('divYd', 'Distancia (cm)', 0)}
+              ${numField('divYo', 'Desde el centro (cm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="Y">Dedos laterales</h4>
+            <div class="grp">
+              ${numField('divYn', 'Cantidad', 2)}
+              ${numField('divYs', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divYh', 'Desplazamiento (mm, + sube)', 0)}
+              ${numField('divYq', 'Equidistante (mm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="Y">Dedos de abajo</h4>
+            <div class="grp">
+              ${numField('divYb', 'Cantidad por tramo', 1)}
+              ${numField('divYbs', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divYbo', 'Desplazamiento (mm)', 0)}
+              ${numField('divYbq', 'Equidistante (mm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="Y" data-top="Y">Dedos de arriba (tapa)</h4>
+            <div class="grp">
+              <label class="chk-inline igualar" style="grid-column:1/-1"><input id="divYeq" type="checkbox"> Igualar con los de abajo</label>
+              ${numField('divYa', 'Cantidad por tramo', 1)}
+              ${numField('divYas', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divYao', 'Desplazamiento (mm)', 0)}
+              ${numField('divYaq', 'Equidistante (mm)', 0)}
+            </div>
+          </div>
+          <div class="div-col">
+            <div class="div-col-title">Columnas (verticales)</div>
+            <h4 class="sub">Ubicación</h4>
+            <div class="grp">
+              ${numField('divX', 'Cantidad', 0)}
+              ${numField('divXd', 'Distancia (cm)', 0)}
+              ${numField('divXo', 'Desde el centro (cm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="X">Dedos laterales</h4>
+            <div class="grp">
+              ${numField('divXn', 'Cantidad', 2)}
+              ${numField('divXs', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divXh', 'Desplazamiento (mm, + sube)', 0)}
+              ${numField('divXq', 'Equidistante (mm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="X">Dedos de abajo</h4>
+            <div class="grp">
+              ${numField('divXb', 'Cantidad por tramo', 1)}
+              ${numField('divXbs', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divXbo', 'Desplazamiento (mm)', 0)}
+              ${numField('divXbq', 'Equidistante (mm)', 0)}
+            </div>
+            <h4 class="sub" data-sep="X" data-top="X">Dedos de arriba (tapa)</h4>
+            <div class="grp">
+              <label class="chk-inline igualar" style="grid-column:1/-1"><input id="divXeq" type="checkbox"> Igualar con los de abajo</label>
+              ${numField('divXa', 'Cantidad por tramo', 1)}
+              ${numField('divXas', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divXao', 'Desplazamiento (mm)', 0)}
+              ${numField('divXaq', 'Equidistante (mm)', 0)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  `;
+
+  $('divT_sel').value = 'same';
+  $('divTc').value = '3';
+  $('divTc_r').value = '3';
+
+  Object.keys(RG).forEach(k => {
+    const dl = $(k + '_dl');
+    if (!dl) return;
+    const [min, max] = RG[k];
+    const span = max - min;
+    const step = span <= 2 ? 0.25 : span <= 40 ? 5 : 25;
+    let html = '';
+    for (let x = min; x <= max; x += step) {
+      html += `<option value="${+x.toFixed(2)}"></option>`;
+    }
+    dl.innerHTML = html;
+  });
+
+  applyPrecisionStep(activeStep);
+}
+
+function applyPrecisionStep(step) {
+  activeStep = step;
+  document.querySelectorAll('.prec-btn').forEach(x => {
+    x.classList.toggle('active', Math.abs(parseFloat(x.dataset.step) - step) < 1e-6);
+  });
+  document.querySelectorAll('input[type=number], input[type=range][data-for]').forEach(el => {
+    const id = el.dataset.for || el.id;
+    el.step = isIntField(id) ? '1' : String(step);
+  });
+}
+
+function snapToStep(val, step) {
+  if (!step || step <= 0) return val;
+  const inv = Math.round(1 / step);
+  return Math.round(val * inv) / inv;
+}
+
+const historyMap = {};
+const campos = () => [...document.querySelectorAll('input[id]:not([type=range]), select[id]')];
+const getVal = el => el.type === 'checkbox' ? el.checked : el.value;
+const setVal = (el, val) => {
+  if (el.type === 'checkbox') el.checked = val === true || val === 'true' || val === '1';
+  else el.value = String(val);
+  const r = $(el.id + '_r');
+  if (r) r.value = el.value;
+};
+
+function updateEqLabels() {
+  const { W, D, H } = getExtDims();
+  const map = { W: W / 10, D: D / 10, H: H / 10 };
+  ['W', 'D', 'H'].forEach(id => {
+    const el = $(id + '_eq');
+    if (!el) return;
+    el.textContent = isInterior() ? `Ext: ${fmtCm(map[id])}` : fmtCm(v(id));
+  });
+}
+
+function updateUndoButtons() {
+  document.querySelectorAll('.undo-btn').forEach(btn => {
+    const id = btn.dataset.undo;
+    const h = historyMap[id] || [];
+    btn.classList.toggle('active', h.length > 1);
+  });
+}
+
+function recordHistory(id) {
+  const el = $(id);
+  if (!el) return;
+  const val = getVal(el);
+  if (!historyMap[id]) historyMap[id] = [];
+  const h = historyMap[id];
+  if (h.length === 0 || h[h.length - 1] !== val) {
+    h.push(val);
+    if (h.length > 30) h.shift();
+  }
+  updateUndoButtons();
+}
+
+function undoField(id) {
+  const h = historyMap[id];
+  if (!h || h.length <= 1) return;
+  h.pop();
+  const prev = h[h.length - 1];
+  const el = $(id);
+  if (!el) return;
+  setVal(el, prev);
+  if (id === 't' && prev !== 'custom') setVal($('tc'), prev);
+  else if (id === 'tc') syncPresetFromCustom();
+  else if (id === 'divT_sel' && prev !== 'custom' && prev !== 'same') setVal($('divTc'), prev);
+  else if (id === 'divTc') syncDivPresetFromCustom();
+  if (id === 't' || id === 'divT_sel') verPersonalizado();
+  saveLocal();
+  updateEqLabels();
+  updateUndoButtons();
+  draw();
+}
+
+function syncPresetFromCustom() {
+  const cv = parseFloat(v('tc'));
+  if (!isNaN(cv)) {
+    const match = PRESET_T.find(p => Math.abs(p - cv) < 0.001);
+    $('t').value = match !== undefined ? String(match) : 'custom';
+  }
+}
+
+function syncDivPresetFromCustom() {
+  const cv = parseFloat(v('divTc'));
+  if (!isNaN(cv)) {
+    const match = PRESET_T.find(p => Math.abs(p - cv) < 0.001);
+    $('divT_sel').value = match !== undefined ? String(match) : 'custom';
+  }
+}
+
+function verPersonalizado() {
+  $('tc-panel').hidden = $('t').value !== 'custom';
+  $('divTc-panel').hidden = $('divT_sel').value !== 'custom';
+}
+
+const KEY = 'jpbox-ajustes-v3';
+function saveLocal() {
+  try {
+    const data = Object.fromEntries(campos().filter(e => e.id !== 'pan').map(e => [e.id, getVal(e)]));
+    data._step = activeStep;
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+function loadLocal() {
+  try {
+    const g = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (typeof g._step === 'number' && g._step > 0) activeStep = g._step;
+    campos().forEach(e => {
+      if (!(e.id in g)) return;
+      setVal(e, g[e.id]);
+    });
+    if ($('t').value !== 'custom' && !('tc' in g)) setVal($('tc'), $('t').value);
+    if ($('divT_sel').value !== 'same' && $('divT_sel').value !== 'custom' && !('divTc' in g)) {
+      setVal($('divTc'), $('divT_sel').value);
+    }
+    applyPrecisionStep(activeStep);
+  } catch (e) {}
+}
+
+const nombre = ext => {
+  const f = new Date();
+  const z = x => String(x).padStart(2, '0');
+  return `Jpbox ${z(f.getDate())}-${z(f.getMonth() + 1)}-${z(f.getFullYear() % 100)} ${z(f.getHours())}-${z(f.getMinutes())}hrs.${ext}`;
+};
+
+let errs, svg = '', last, faces = [], ry = -0.6, rx = 0.45, px = 0, py = 0;
+
+function dividerPositions(count, spacingMm, innerSpan, cm) {
+  if (count <= 0) return [];
+  if (count === 1) {
+    const m = getDividerThickness() / 2, p = parseFloat(String(cm).replace(',', '.')) || 0;
+    return [Math.min(innerSpan - m, Math.max(m, innerSpan / 2 + p * 10))];
+  }
+  const positions = [];
+  if (spacingMm > 0) {
+    const total = (count - 1) * spacingMm;
+    const start = (innerSpan - total) / 2;
+    for (let i = 0; i < count; i++) positions.push(start + i * spacingMm);
+  } else {
+    for (let i = 1; i <= count; i++) positions.push((innerSpan * i) / (count + 1));
+  }
+  return positions;
+}
+
+function dividerPath(len, h, crossPositions, td, k, isRow) {
+  const hw = (td + k) / 2;
+  const hd = h / 2;
+  let d = `M 0 0 L ${+len.toFixed(3)} 0 L ${+len.toFixed(3)} ${+h.toFixed(3)} L 0 ${+h.toFixed(3)} Z`;
+  for (const pos of crossPositions) {
+    const x1 = +(pos - hw).toFixed(3);
+    const x2 = +(pos + hw).toFixed(3);
+    if (isRow) {
+      d += ` M ${x1} 0 L ${x2} 0 L ${x2} ${+hd.toFixed(3)} L ${x1} ${+hd.toFixed(3)} Z`;
+    } else {
+      d += ` M ${x1} ${+hd.toFixed(3)} L ${x2} ${+hd.toFixed(3)} L ${x2} ${+h.toFixed(3)} L ${x1} ${+h.toFixed(3)} Z`;
+    }
+  }
+  return d;
+}
+
+// Abre (+) o cierra (-) los dedos de forma simétrica, con huecos siempre iguales
+function equidistar(a, off, min, max) {
+  const c = a.length, h = (c - 1) / 2;
+  if (c < 2 || !off) return a;
+  const hueco = a[1][0] - a[0][1];
+  const fuera = Math.max(0, Math.min(a[0][0] - min, max - a[c - 1][1])), dentro = Math.max(0, (hueco - 1) * h);
+  const o = Math.max(-dentro, Math.min(fuera, off));
+  return a.map(([s, e], i) => [s + o * (i - h) / h, e + o * (i - h) / h]);
+}
+
+function tabs(d, L) {
+  const t = n('tc');
+  const a = [];
+  const c = Math.min(60, Math.round(n(d + 'n')));
+  const r = n(d + 'r');
+  const m = n(d + 'm');
+  const u = (L - 2 * t - 2 * m) / (c * r + c + 1);
+  const sep = n(d + 's');
+  const w = sep ? Math.min(u * r, (L - 2 * t - 2 * m - (c - 1) * sep) / c) : u * r;
+  const a0 = sep ? (L - c * w - (c - 1) * sep) / 2 : t + m + u;
+  for (let i = 0; i < c; i++) {
+    const s = a0 + i * (w + (sep || u));
+    a.push([s, s + w]);
+  }
+  a.splice(0, a.length, ...equidistar(a, n(d + 'q'), t, L - t));
+  // Desplaza el grupo completo sin salirse de la pieza
+  if (a.length) {
+    const off = Math.max(t - a[0][0], Math.min(L - t - a[a.length - 1][1], n(d + 'o')));
+    a.forEach(p => { p[0] += off; p[1] += off; });
+  }
+  let prev = t;
+  for (const [s, e] of a) {
+    if (!(s >= prev && e > s && e <= L - t)) {
+      errs.add(`Revisa las uniones de ${{ x: 'Frente y trasera', y: 'Laterales', z: 'Esquinas' }[d]}: hay dedos encimados o fuera de la pieza.`);
+      return [];
+    }
+    prev = e;
+  }
+  return a;
+}
+
+function panel(W, H, E) {
+  const t = n('tc'), k = n('k'), h = k / 2;
+  const base = e => (e && e[1] === 'A' ? t : 0) - h;
+  const prof = (e, L, i) => {
+    const b = base(e);
+    const p = [[base(E[(i + 3) % 4]), b]];
+    const q = base(E[(i + 1) % 4]);
+    if (i > 1) p[0][0] = base(E[(i + 1) % 4]);
+    if (e) {
+      const [d, role] = e, A = role === 'A', td = (A ? 0 : t) - h, g = A ? -h : (k - n('c')) / 2;
+      for (const [s, f] of tabs(d, L)) {
+        const a = s + g, z = f - g, ch = A ? Math.min(n(d + 'ch'), (z - a) / 2, t) : 0;
+        p.push([a, b], [a, td + ch], [a + ch, td], [z - ch, td], [z, td + ch], [z, b]);
+      }
+    }
+    p.push([L - (i > 1 ? base(E[(i + 3) % 4]) : q), b]);
+    return p;
+  };
+  const T = prof(E[0], W, 0);
+  const R = prof(E[1], H, 1).map(([s, d]) => [W - d, s]);
+  const B = prof(E[2], W, 2).map(([s, d]) => [s, H - d]).reverse();
+  const L = prof(E[3], H, 3).map(([s, d]) => [d, s]).reverse();
+  last = [...T, ...R, ...B, ...L];
+  return 'M' + last.map(p => p.map(x => +x.toFixed(3)).join(' ')).join('L') + 'Z';
+}
+
+// Acomodo compacto: cada pieza va en el hueco más alto y a la izquierda, girándola si conviene
+function empaquetar(items, gap, maxW) {
+  const puestos = [], res = [];
+  let W = 0, H = 0;
+  for (const it of items) {
+    const xs = [0, ...puestos.map(p => p.x + p.w + gap)], ys = [0, ...puestos.map(p => p.y + p.h + gap)];
+    let m = null;
+    for (const r of [false, true]) {
+      const w = r ? it.h : it.w, h = r ? it.w : it.h;
+      if (w > maxW + 0.001) continue;
+      for (const y of ys) for (const x of xs) {
+        if (x + w > maxW + 0.001 || (m && (y + h > m.y + m.h || (y + h === m.y + m.h && x >= m.x)))) continue;
+        if (puestos.some(p => x < p.x + p.w + gap - 0.001 && x + w + gap > p.x + 0.001 && y < p.y + p.h + gap - 0.001 && y + h + gap > p.y + 0.001)) continue;
+        m = { x, y, w, h, r };
+      }
+    }
+    if (!m) return null;
+    puestos.push(m); res[it.i] = m;
+    W = Math.max(W, m.x + m.w); H = Math.max(H, m.y + m.h);
+  }
+  return { res, W, H };
+}
+// Prueba varios órdenes y anchos, y se queda con la menor área
+function mejorAcomodo(items, gap) {
+  if (!items.length) return { res: [], W: 0, H: 0 };
+  const lado = Math.max(...items.map(o => Math.max(o.w, o.h)));
+  const area = items.reduce((a, o) => a + (o.w + gap) * (o.h + gap), 0);
+  let best = null;
+  for (const orden of [o => o.w * o.h, o => Math.max(o.w, o.h), o => o.h]) {
+    const lista = items.map((o, i) => ({ ...o, i })).sort((a, b) => orden(b) - orden(a));
+    for (const f of [0.85, 1, 1.1, 1.2, 1.35, 1.5, 1.75]) {
+      const a = empaquetar(lista, gap, Math.max(lado, Math.sqrt(area) * f));
+      if (a && (!best || a.W * a.H + (a.W + a.H) < best.W * best.H + (best.W + best.H))) best = a;
+    }
+  }
+  // Siempre horizontal: si quedó más alto que ancho, se acuesta todo el acomodo
+  if (best.H > best.W) best = { W: best.H, H: best.W, res: best.res.map(m => ({ x: m.y, y: m.x, w: m.h, h: m.w, r: !m.r })) };
+  return best;
+}
+let vista = '';
+const medida = (w, h) => `Material necesario: ${(w / 10).toFixed(1)} × ${(h / 10).toFixed(1)} cm.`;
+
+function comun(P, W, D, H, t, lid) {
+  const ranuras = [], dueno = [];
+  let puesta = 0;
+  const at = (i, x, y, f) => {
+    const g = f || ((u, q) => [x + u, y + q]);
+    const n = puesta++;
+    for (const [hx, hy, hw, hh] of huecos[i] || []) dueno.push(n), ranuras.push([g(hx, hy), g(hx + hw, hy), g(hx + hw, hy + hh), g(hx, hy + hh)]);
+    return P[i].pts.map(([u, q]) => g(u, q));
+  };
+  const S = [];
+  if (lid) {
+    const yf = D - t, yl = yf + H - t, yb = yl + D - t, side = y => (u, q) => [W - t + q, y + u];
+    S.push(at(0, 0, 0), at(1, 0, yf), at(5, 0, yl), at(2, 0, yb), at(3, 0, 0, side(0)), at(4, 0, 0, side(yl)));
+  } else {
+    S.push(at(0, 0, 0), at(1, 0, 0, (u, q) => [u, D - t + H - q]), at(2, 0, t - H), at(3, 0, 0, (u, q) => [W - t + H - q, u]), at(4, 0, 0, (u, q) => [t - H + q, u]));
+  }
+  // Separadores: debajo o al costado de las paredes, lo que use menos material
+  const paredes = S.flat(), xs = paredes.map(p => p[0]), ys = paredes.map(p => p[1]);
+  const x1 = Math.min(...xs), y1 = Math.min(...ys), x2 = Math.max(...xs), y2 = Math.max(...ys);
+  const divs = P.slice(lid ? 6 : 5);
+  if (divs.length) {
+    const items = divs.map((o, i) => ({ w: o.w, h: o.h, i }));
+    const opciones = [];
+    for (const lado of [false, true]) {
+      const largo = Math.max(lado ? y2 - y1 : x2 - x1, ...items.map(o => o.w));
+      const lista = [...items].sort((a, b) => b.w * b.h - a.w * a.h);
+      const a = empaquetar(lista, 0, largo);
+      const tw = lado ? x2 - x1 + 2 + a.H : Math.max(x2 - x1, a.W);
+      const th = lado ? Math.max(y2 - y1, a.W) : y2 - y1 + 2 + a.H;
+      opciones.push({ a, lado, area: tw * th });
+    }
+    const { a, lado } = opciones.sort((p, q) => p.area - q.area)[0];
+    divs.forEach((pz, i) => {
+      const m = a.res[i];
+      for (const poly of pz.polys) S.push(poly.map(([u, q]) => {
+        const lx = m.x + (m.r ? pz.h - q : u + t), ly = m.y + (m.r ? u + t : q);
+        return lado ? [x2 + 2 + ly, y1 + lx] : [x1 + lx, y2 + 2 + ly];
+      }));
+    });
+  }
+  const nPiezas = S.length;
+  S.push(...ranuras);
+  const all = S.flat();
+  const x0 = Math.min(...all.map(p => p[0])), y0 = Math.min(...all.map(p => p[1]));
+  let w = Math.max(...all.map(p => p[0])) - x0, h = Math.max(...all.map(p => p[1])) - y0;
+  const girar = h > w, ancho = w;
+  const f = p => {
+    const a = p[0] - x0, b = p[1] - y0;
+    return (girar ? [b, ancho - a] : [a, b]).map(n => +(n + 1).toFixed(2));
+  };
+  if (girar) [w, h] = [h, w];
+  const G = {}, other = new Set();
+  for (const poly of S) poly.forEach((p, i) => {
+    const a = f(p), b = f(poly[(i + 1) % poly.length]), ax = a[1] === b[1] ? 0 : a[0] === b[0] ? 1 : -1;
+    if (ax < 0) { other.add(`M${a}L${b}`); return; }
+    const key = ax + ':' + a[1 - ax];
+    (G[key] ??= []).push([a[ax], b[ax]].sort((m, n) => m - n));
+  });
+  let d = [...other].join('');
+  for (const key in G) {
+    const [ax, c] = key.split(':').map(Number), m = [];
+    for (const [a, b] of G[key].sort((p, q) => p[0] - q[0])) {
+      const last = m[m.length - 1];
+      if (last && a <= last[1] + 0.02) last[1] = Math.max(last[1], b);
+      else m.push([a, b]);
+    }
+    for (const [a, b] of m) if (b > a) d += ax ? `M${c} ${a}V${b}` : `M${a} ${c}H${b}`;
+  }
+  const tw = +(w + 2).toFixed(2), th = +(h + 2).toFixed(2);
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tw}mm" height="${th}mm" viewBox="0 0 ${tw} ${th}" fill="none" stroke="red" stroke-width="0.2"><path d="${d}"/></svg>`;
+  $('used').textContent = medida(tw, th);
+  const relleno = S.map((poly, i) => `M${poly.map(f).join('L')}Z`);
+  vista = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${tw} ${th}">${S.slice(0, nPiezas).map((poly, i) => {
+    const q = poly.map(f), qx = q.map(p => p[0]), qy = q.map(p => p[1]);
+    const ax = Math.min(...qx), bx = Math.max(...qx), ay = Math.min(...qy), by = Math.max(...qy);
+    const pz = (lid ? [0, 1, 5, 2, 3, 4] : [0, 1, 2, 3, 4])[i] ?? i, cx = (ax + bx) / 2, cy = (ay + by) / 2;
+    const huecosPz = relleno.slice(nPiezas).filter((_, j) => dueno[j] === i).join('');
+    return `<g data-c="${cx} ${cy}"><path class="pz corte ${pz >= (lid ? 6 : 5) ? 'sep' : ''}" d="${relleno[i]}${huecosPz}"/><text x="${cx}" y="${cy}" font-size="${Math.min(7, Math.min(bx - ax, by - ay) / 5, (bx - ax) / (P[pz].nom.length * 0.6))}">${P[pz].nom}</text></g>`;
+  }).join('')}</svg>`;
+}
+
+let huecos = [];
+// Tramos [inicio, fin] de los dedos a lo alto del separador
+function dedosSeparador(h, id) {
+  const pre = id.slice(0, 4), num = x => parseFloat(String(v(x)).replace(',', '.'));
+  const pedido = Math.round(num(id));
+  const c = Math.max(0, Math.min(isNaN(pedido) ? 2 : pedido, Math.floor(h / 8)));
+  if (!c) return [];
+  const tam = num(pre + 's') || 0;
+  const largo = tam > 0 ? Math.max(2, Math.min(tam, (h - (c + 1)) / c)) : h / (2 * c + 1);
+  const hueco = (h - c * largo) / (c + 1), tope = Math.max(0, hueco - 1);
+  // Altura: positivo sube, negativo baja (las coordenadas crecen hacia abajo)
+  const sube = Math.max(-tope, Math.min(tope, num(pre + 'h') || 0));
+  const base = Array.from({ length: c }, (_, i) => {
+    const ini = hueco - sube + i * (largo + hueco);
+    return [ini, ini + largo];
+  });
+  return equidistar(base, num(pre + 'q') || 0, 1, h - 1);
+}
+// Dedos inferiores: se reparten en cada tramo libre entre cruces, para no chocar con las ranuras
+function dedosAbajo(len, cruces, td, id) {
+  const pedido = Math.round(parseFloat(v(id)));
+  const out = [];
+  let ini = 0;
+  for (const c of [...cruces].sort((a, b) => a - b).concat(null)) {
+    const fin = c === null ? len : c - td / 2, L = fin - ini;
+    const q = Math.max(0, Math.min(isNaN(pedido) ? 1 : pedido, Math.floor(L / 8)));
+    if (q) {
+      const tam = parseFloat(v(id + 's')) || 0;
+      const w = tam > 0 ? Math.max(2, Math.min(tam, (L - (q + 1)) / q)) : L / (2 * q + 1);
+      const hueco = (L - q * w) / (q + 1), tope = Math.max(0, hueco - 1);
+      const off = Math.max(-tope, Math.min(tope, parseFloat(v(id + 'o')) || 0));
+      const grupo = Array.from({ length: q }, (_, i) => {
+        const a = ini + hueco + off + i * (w + hueco);
+        return [a, a + w];
+      });
+      out.push(...equidistar(grupo, parseFloat(v(id + 'q')) || 0, ini + 1, fin - 1));
+    }
+    if (c !== null) ini = c + td / 2;
+  }
+  return out;
+}
+// Contorno del separador con dedos en laterales y abajo; "largo" es el espesor de la pared
+function contornoSeparador(len, h, largo, k, id, cruces = [], fila = true, ancho = 0, piso = largo) {
+  const d = dedosSeparador(h, id), e = k / 2, m = (ancho - k) / 2, p = [[0, 0]];
+  const orden = [...cruces].sort((a, b) => a - b);
+  const arriba = $('lid').checked
+    ? dedosAbajo(len, cruces, ancho, fila ? 'divYa' : 'divXa').map(([a, b]) => ({ x: a, pts: [[a - e, 0], [a - e, -piso], [b + e, -piso], [b + e, 0]] }))
+    : [];
+  if (fila) for (const c of orden) arriba.push({ x: c, pts: [[c - m, 0], [c - m, h / 2], [c + m, h / 2], [c + m, 0]] });
+  arriba.sort((a, b) => a.x - b.x).forEach(o => p.push(...o.pts));
+  p.push([len, 0]);
+  for (const [a, b] of d) p.push([len, a - e], [len + largo, a - e], [len + largo, b + e], [len, b + e]);
+  p.push([len, h]);
+  // Borde inferior, de derecha a izquierda: dedos (y ranuras de cruce en las columnas)
+  const abajo = dedosAbajo(len, cruces, ancho, fila ? 'divYb' : 'divXb')
+    .map(([a, b]) => ({ x: a, pts: [[b + e, h], [b + e, h + piso], [a - e, h + piso], [a - e, h]] }));
+  if (!fila) for (const c of orden) abajo.push({ x: c, pts: [[c + m, h], [c + m, h / 2], [c - m, h / 2], [c - m, h]] });
+  abajo.sort((a, b) => b.x - a.x).forEach(o => p.push(...o.pts));
+  p.push([0, h]);
+  for (const [a, b] of [...d].reverse()) p.push([0, b + e], [-largo, b + e], [-largo, a - e], [0, a - e]);
+  return p;
+}
+
+
+// Cada medida puede verse en mm o cm; el valor interno conserva su unidad original
+const ES_MEDIDA = /^(W|D|H|tc|k|c|divTc|[xyz](s|m|ch|o|q)|div[XY](d|o|s|h|q|bs|bo|bq|as|ao|aq))$/;
+const NATIVA_CM = /^(W|D|H|div[XY](d|o))$/;
+const unidades = {};
+const nativa = id => NATIVA_CM.test(id) ? 'cm' : 'mm';
+// Valor interno que equivale a 1 en la unidad que se muestra
+const factorU = id => !unidades[id] || unidades[id] === nativa(id) ? 1 : unidades[id] === 'mm' ? 0.1 : 10;
+
+function syncUnidades() {
+  document.querySelectorAll('.combo').forEach(c => {
+    const sel = $(c.querySelector('.chips').dataset.de);
+    c.querySelector('.combo-btn span').textContent = sel.options[sel.selectedIndex]?.textContent.trim() || '';
+  });
+  document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', String($(b.parentNode.dataset.de).value === b.dataset.v)));
+  document.querySelectorAll('input.proxy').forEach(p => {
+    const id = p.dataset.de, o = $(id), f = factorU(id);
+    o.style.display = f === 1 ? '' : 'none';
+    p.style.display = f === 1 ? 'none' : '';
+    p.step = activeStep;
+    $(id + '_u').textContent = unidades[id] || nativa(id);
+    if (document.activeElement !== p) p.value = o.value === '' ? '' : +(o.value / f).toFixed(4);
+  });
+  document.querySelectorAll('.sec-u button').forEach(b => {
+    const campos = [...b.closest('fieldset, details').querySelectorAll('input.proxy')];
+    b.setAttribute('aria-pressed', String(campos.every(p => (unidades[p.dataset.de] || nativa(p.dataset.de)) === b.dataset.u)));
+  });
+}
+
+function iniciarUnidades() {
+  for (const id of ['t', 'divT_sel']) {
+    const sel = $(id);
+    if (!sel) continue;
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    chips.dataset.de = id;
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', id === 't' ? 'Espesor predefinido' : 'Espesor de los separadores');
+    for (const op of sel.options) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.v = op.value;
+      b.textContent = op.textContent.trim();
+      b.onclick = () => {
+        sel.value = op.value;
+        sel.dispatchEvent(new Event('input', { bubbles: true }));
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      chips.append(b);
+    }
+    // Menú desplegable: un botón muestra el valor y abre la lista
+    const caja = document.createElement('div'), abre = document.createElement('button');
+    caja.className = 'combo';
+    abre.type = 'button';
+    abre.className = 'combo-btn';
+    abre.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    abre.setAttribute('aria-label', chips.getAttribute('aria-label'));
+    abre.setAttribute('aria-expanded', 'false');
+    chips.hidden = true;
+    const ver = si => { chips.hidden = !si; abre.setAttribute('aria-expanded', String(si)); };
+    abre.onclick = () => {
+      ver(chips.hidden);
+      const elegido = chips.querySelector('[aria-pressed="true"]');
+      if (!chips.hidden && elegido) chips.scrollTop = elegido.offsetTop - 80;
+    };
+    chips.addEventListener('click', () => ver(false));
+    document.addEventListener('click', e => { if (!caja.contains(e.target)) ver(false); });
+    caja.addEventListener('keydown', e => { if (e.key === 'Escape') { ver(false); abre.focus(); } });
+    caja.append(abre, chips);
+    sel.style.display = 'none';
+    sel.after(caja);
+  }
+  try { Object.assign(unidades, JSON.parse(localStorage.getItem('jpbox-unidades') || '{}')); } catch (e) {}
+  [...document.querySelectorAll('#menu input[type=number][id]')].filter(o => ES_MEDIDA.test(o.id)).forEach(o => {
+    const caja = o.closest('.fld'), etiqueta = caja.querySelector('.lb > span:last-child, :scope > span');
+    etiqueta.textContent = etiqueta.textContent.replace(/\s*\((mm|cm)\)/, '').replace(/\((mm|cm), /, '(');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'unidad'; b.id = o.id + '_u';
+    b.disabled = true; // solo indica la unidad; se cambia al inicio de cada sección
+    const cabeza = caja.querySelector('.fld-head');
+    if (cabeza) cabeza.insertBefore(b, cabeza.querySelector('.undo-btn'));
+    else etiqueta.after(b);
+    const p = document.createElement('input');
+    p.type = 'number'; p.className = 'proxy'; p.dataset.de = o.id; p.inputMode = 'decimal';
+    p.setAttribute('aria-label', etiqueta.textContent);
+    p.addEventListener('input', e => {
+      e.stopPropagation();
+      if (p.value === '') return;
+      o.value = +(p.value * factorU(o.id)).toFixed(4);
+      o.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    p.addEventListener('blur', syncUnidades);
+    o.after(p);
+  });
+  // Un selector mm / cm al inicio de cada sección
+  document.querySelectorAll('#menu fieldset, #menu details').forEach(sec => {
+    const barra = document.createElement('div');
+    barra.className = 'sec-u';
+    barra.innerHTML = '<span>Unidades</span><button type="button" data-u="mm">mm</button><button type="button" data-u="cm">cm</button>';
+    barra.addEventListener('click', e => {
+      const u = e.target.dataset.u;
+      if (!u) return;
+      sec.querySelectorAll('input.proxy').forEach(p => { unidades[p.dataset.de] = u; });
+      try { localStorage.setItem('jpbox-unidades', JSON.stringify(unidades)); } catch (err) {}
+      syncUnidades();
+    });
+    sec.querySelector('summary, legend').after(barra);
+  });
+  syncUnidades();
+}
+
+function draw() {
+  errs = new Set();
+  const W = n('W'), D = n('D'), H = n('H'), t = n('tc'), lid = $('lid').checked;
+  if (!(t > 0 && Math.min(W, D, H) > 4 * t)) {
+    errs.add('Cada medida debe ser mayor que 4 veces el espesor.');
+  }
+  const cap = [['x', 'A'], ['y', 'A'], ['x', 'A'], ['y', 'A']];
+  const fr = [lid ? ['x', 'B'] : null, ['z', 'B'], ['x', 'B'], ['z', 'B']];
+  const sd = [lid ? ['y', 'B'] : null, ['z', 'A'], ['y', 'B'], ['z', 'A']];
+  const list = [[W, D, cap], [W, H, fr], [W, H, fr], [D, H, sd], [D, H, sd]];
+  if (lid) list.push([W, D, cap]);
+
+  faces = [];
+  const P2 = [];
+  if (!errs.size) {
+    for (const [w, h, E] of list) {
+      const d = panel(w, h, E), i = faces.length;
+      P2.push({ w, h, d, pts: last });
+      sinKerf = true; panel(w, h, E); sinKerf = false;
+      faces.push(last.map(([u, q]) =>
+        i === 0 ? [u, 0, q] :
+        i === 1 ? [u, H - q, D] :
+        i === 2 ? [u, H - q, 0] :
+        i === 3 ? [0, H - q, u] :
+        i === 4 ? [W, H - q, u] :
+        [u, H, q]
+      ));
+    }
+  }
+
+  // Separadores interiores (2D SVG)
+  const k = n('k'), g = 5;
+  const innerW = Math.max(0, W - 2 * t);
+  const innerD = Math.max(0, D - 2 * t);
+  const innerH = Math.max(0, H - (lid ? 2 * t : t));
+  const td = getDividerThickness();
+  const cY = Math.max(0, Math.round(parseFloat(v('divY')) || 0));
+  const cX = Math.max(0, Math.round(parseFloat(v('divX')) || 0));
+  const spY = (parseFloat(v('divYd')) || 0) * 10;
+  const spX = (parseFloat(v('divXd')) || 0) * 10;
+  const posY = dividerPositions(cY, spY, innerD, v('divYo'));
+  const posX = dividerPositions(cX, spX, innerW, v('divXo'));
+  for (const [A, c, pos] of [['Y', cY, posY], ['X', cX, posX]]) {
+    const campo = id => $(id) && $(id).closest('.fld');
+    for (const [id, ver] of [['div' + A + 'o', c === 1], ['div' + A + 'd', c > 1], ['div' + A + 'n', c > 0], ['div' + A + 'b', c > 0], ['div' + A + 'bs', c > 0], ['div' + A + 'bo', c > 0], ['div' + A + 'q', c > 0], ['div' + A + 'bq', c > 0], ['div' + A + 's', c > 0], ['div' + A + 'h', c > 0]]) if (campo(id)) campo(id).hidden = !ver;
+    document.querySelectorAll(`[data-sep="${A}"]`).forEach(e => e.hidden = !c);
+    document.querySelectorAll(`[data-top="${A}"]`).forEach(e => e.hidden = !c || !lid);
+    // Con «Igualar» encendido, los de arriba copian a los de abajo y quedan bloqueados
+    const igual = $('div' + A + 'eq').checked;
+    for (const [arr, aba] of [['a', 'b'], ['as', 'bs'], ['ao', 'bo'], ['aq', 'bq']]) {
+      const o = $('div' + A + arr);
+      if (!o) continue;
+      if (igual) o.value = $('div' + A + aba).value;
+      const fld = o.closest('.fld'), barra = fld.querySelector('input[type=range]');
+      if (igual && barra) barra.value = o.value;
+      fld.querySelectorAll('input, button').forEach(el => { el.disabled = igual || el.classList.contains('unidad'); });
+      fld.style.opacity = igual ? 0.45 : 1;
+    }
+    for (const x of ['a', 'as', 'ao', 'aq']) { const f = $('div' + A + x); if (f) f.closest('.fld').hidden = !c || !lid; }
+    const lim = Math.max(0, Math.floor(((A === 'Y' ? innerD : innerW) - td) / 2 * 10) / 100);
+    for (const el of [$('div' + A + 'o'), $('div' + A + 'o_r')]) if (el) {
+      const val = el.value; el.min = -lim; el.max = lim;
+      if (c === 1 && Math.abs(+val) > lim) el.value = Math.sign(+val) * lim; else if (el.type === 'range') el.value = $('div' + A + 'o').value;
+    }
+  }
+
+  huecos = [[], [], [], [], [], []];
+
+  if (!errs.size && innerH > 0) {
+    const q0 = H - t - innerH;
+    const ranura = (i, centro, id) => dedosSeparador(innerH, id).forEach(([a, b]) => {
+      const x = centro - td / 2, y = q0 + a;
+      huecos[i].push([x, y, td, b - a]);
+      P2[i].d += `M${+(x + k / 2).toFixed(3)} ${+(y + k / 2).toFixed(3)}h${+(td - k).toFixed(3)}v${+(b - a - k).toFixed(3)}h${+(k - td).toFixed(3)}Z`;
+    });
+    posX.forEach(pos => { ranura(1, t + pos, 'divXn'); ranura(2, t + pos, 'divXn'); });
+    posY.forEach(pos => { ranura(3, t + pos, 'divYn'); ranura(4, t + pos, 'divYn'); });
+    const pieza = (len, cruces, fila) => {
+      const id = fila ? 'divYn' : 'divXn';
+      const tp = lid ? t : 0; // los dedos de la tapa sobresalen hacia arriba
+      const borde = 'M' + contornoSeparador(len, innerH, t, k, id, cruces, fila, td).map(([x, y]) => `${+(x + t).toFixed(3)} ${+(y + tp).toFixed(3)}`).join('L') + 'Z';
+      P2.push({ w: len + 2 * t, h: innerH + t + tp, pts: [], d: borde, polys: [contornoSeparador(len, innerH, t, 0, id, cruces, fila, td).map(([x, y]) => [x, y + tp])] });
+    };
+    // Ranuras en el piso para los dedos inferiores
+    const ranurar = i => (x, y, w, h) => {
+      huecos[i].push([x, y, w, h]);
+      P2[i].d += `M${+(x + k / 2).toFixed(3)} ${+(y + k / 2).toFixed(3)}h${+(w - k).toFixed(3)}v${+(h - k).toFixed(3)}h${+(k - w).toFixed(3)}Z`;
+    };
+    for (const [i, x] of lid ? [[0, 'b'], [5, 'a']] : [[0, 'b']]) {
+      const ranura = ranurar(i);
+      posY.forEach(pos => dedosAbajo(innerW, posX, td, 'divY' + x).forEach(([a, b]) => ranura(t + a, t + pos - td / 2, b - a, td)));
+      posX.forEach(pos => dedosAbajo(innerD, posY, td, 'divX' + x).forEach(([a, b]) => ranura(t + pos - td / 2, t + a, td, b - a)));
+    }
+    for (let i = 0; i < cY; i++) pieza(innerW, posX, true);
+    for (let i = 0; i < cX; i++) pieza(innerD, posY, false);
+  }
+
+  const nombres = ['Base', 'Frente', 'Trasera', 'Lateral izquierdo', 'Lateral derecho', ...(lid ? ['Tapa'] : [])];
+  P2.forEach((o, i) => { o.nom = nombres[i] || (i - nombres.length < cY ? `Separador horizontal ${i - nombres.length + 1}` : `Separador vertical ${i - nombres.length - cY + 1}`); });
+  const it = P2.map(o => ({ ...o, w: o.w + k, h: o.h + k }));
+  const gap = 2, { res, W: aw, H: ah } = mejorAcomodo(it, gap);
+  const tr = m => m.r
+    ? `translate(${+(g + m.x + m.w - k / 2).toFixed(3)} ${+(g + m.y + k / 2).toFixed(3)}) rotate(90)`
+    : `translate(${+(g + m.x + k / 2).toFixed(3)} ${+(g + m.y + k / 2).toFixed(3)})`;
+  const out = it.map((o, i) => `<path transform="${tr(res[i])}" d="${o.d}"/>`).join('');
+  const max = +(aw + 2 * g).toFixed(2), hh = +(ah + 2 * g).toFixed(2);
+  svg = errs.size ? '' : `<svg xmlns="http://www.w3.org/2000/svg" width="${max}mm" height="${hh}mm" viewBox="0 0 ${max} ${hh}" fill="none" stroke="red" stroke-width="0.2">${out}</svg>`;
+  $('used').textContent = svg ? medida(max, hh) : '';
+  vista = svg && `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${max} ${hh}">` + it.map((o, i) => {
+    const m = res[i], tam = Math.min(7, Math.min(m.w, m.h) / 5, m.w / (o.nom.length * 0.6));
+    const cx = g + m.x + m.w / 2, cy = g + m.y + m.h / 2;
+    return `<g data-c="${cx} ${cy}"><path class="pz corte ${i >= nombres.length ? 'sep' : ''}" transform="${tr(m)}" d="${o.d}"/><text x="${cx}" y="${cy}" font-size="${tam}">${o.nom}</text></g>`;
+  }).join('') + '</svg>';
+  if ($('eco').checked && !errs.size) comun(P2, W, D, H, t, lid);
+
+  $('view').innerHTML = svg ? vista : '';
+  $('view').classList.toggle('sin-titulos', !$('verTit').checked);
+  separarPlano();
+  zoom2();
+  $('msg').textContent = [...errs].join('\n');
+  $('dl').disabled = !svg;
+  $('txt').hidden = true;
+  view3d();
+}
+
+// Aleja cada pieza del centro del plano (solo en pantalla, no cambia el SVG de corte)
+function separarPlano() {
+  syncUnidades();
+  const s = $('view').querySelector('svg');
+  if (!s) return;
+  if (!s.dataset.w) [, , s.dataset.w, s.dataset.h] = s.getAttribute('viewBox').split(' ');
+  const W = +s.dataset.w, H = +s.dataset.h, eco = $('eco').checked, activo = $('separar').checked && !eco, f = activo ? (+v('sep2') || 0) / 100 : 0;
+  $('separar').disabled = eco;
+  $('separar').closest('label').style.opacity = eco ? 0.45 : 1;
+  $('sep2-fila').hidden = !activo;
+  s.setAttribute('viewBox', `${-W * f / 2} ${-H * f / 2} ${W * (1 + f)} ${H * (1 + f)}`);
+  s.querySelectorAll('g[data-c]').forEach(g => {
+    const [x, y] = g.dataset.c.split(' ').map(Number);
+    g.setAttribute('transform', `translate(${(x - W / 2) * f} ${(y - H / 2) * f})`);
+  });
+}
+
+function zoom2() {
+  const g = $('view').firstElementChild;
+  if (g && g.style) g.style.width = g.style.height = (+v('z2') || 1) * 100 + '%';
+}
+
+/* ==== VISOR 3D (Three.js r128) ==== */
+const V = $('v3');
+let ren = null, scene = null, cam = null, box = null, dimGroup = null, veta = null;
+
+function disposeObject(obj) {
+  if (!obj) return;
+  obj.traverse(m => {
+    if (m.geometry) m.geometry.dispose();
+    if (m.material) {
+      if (Array.isArray(m.material)) m.material.forEach(mat => { if (mat.map && mat.map !== veta) mat.map.dispose(); mat.dispose(); });
+      else { if (m.material.map && m.material.map !== veta) m.material.map.dispose(); m.material.dispose(); }
+    }
+  });
+}
+
+let sol = null, suelo = null;
+function init3D() {
+  if (typeof THREE === 'undefined') {
+    $('v3-fallback').style.display = 'flex';
+    return false;
+  }
+  try {
+    ren = new THREE.WebGLRenderer({ canvas: V, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    ren.sortObjects = true;
+    scene = new THREE.Scene();
+    cam = new THREE.OrthographicCamera();
+    box = new THREE.Group();
+    dimGroup = new THREE.Group();
+    ren.shadowMap.enabled = false;
+    ren.shadowMap.type = THREE.PCFSoftShadowMap;
+    sol = new THREE.DirectionalLight(0xfff2e0, 0.5);
+    sol.castShadow = true;
+    sol.shadow.mapSize.set(2048, 2048);
+    sol.shadow.bias = -0.0005;
+    sol.shadow.normalBias = 0.6;
+    const relleno = new THREE.DirectionalLight(0xdbe8ff, 0.2);
+    relleno.position.set(-1, 0.3, 0.45);
+    relleno.intensity = 0.3;
+    const derecha = new THREE.DirectionalLight(0xfff6ea, 0.28);
+    derecha.position.set(1, 0.15, 0.25);
+    suelo = new THREE.Group();
+    const plano = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.13, depthWrite: false }));
+    plano.rotation.x = -Math.PI / 2;
+    plano.receiveShadow = true;
+    suelo.add(plano);
+    scene.add(box, dimGroup, suelo, sol, relleno, derecha, new THREE.HemisphereLight(0xffffff, 0xd8d2cc, 0.62));
+    for (const [px, py, pz, fuerza] of [[0, 0.2, 1, 0.18], [0, 0.4, -1, 0.3], [0, -1, 0.3, 0.22], [-1, 0, -0.4, 0.16], [1, 0, -0.4, 0.16]]) {
+      const luz = new THREE.DirectionalLight(0xffffff, fuerza);
+      luz.position.set(px, py, pz);
+      scene.add(luz);
+    }
+    $('v3-fallback').style.display = 'none';
+    return true;
+  } catch (e) {
+    ren = null;
+    $('v3-fallback').style.display = 'flex';
+    return false;
+  }
+}
+
+function madera() {
+  if (veta) return veta;
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#d8ab72';
+  x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 170; i++) {
+    const y = Math.random() * 512, a = 2 + Math.random() * 7, f = Math.random() * 6;
+    x.strokeStyle = `rgba(${110 + Math.random() * 50},70,30,${0.08 + Math.random() * 0.35})`;
+    x.lineWidth = 0.5 + Math.random() * 3;
+    for (const o of [-512, 0, 512]) {
+      x.beginPath();
+      for (let u = 0; u <= 512; u += 8) x.lineTo(u, y + o + a * Math.sin(u / 512 * Math.PI * 2 + f));
+      x.stroke();
+    }
+  }
+  veta = new THREE.CanvasTexture(c);
+  veta.wrapS = veta.wrapT = THREE.RepeatWrapping;
+  veta.repeat.set(1 / 140, 1 / 140);
+  veta.anisotropy = 4;
+  return veta;
+}
+
+function materiales(k = v('mat')) {
+  const base = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
+  const M = (T, o) => new T({ ...base, ...o });
+  if (k === 'acrilico') {
+    const o = { transparent: true, depthWrite: false, shininess: 140, specular: 0xffffff };
+    return [M(THREE.MeshPhongMaterial, { ...o, color: 0x9fd8f5, opacity: 0.6 }), M(THREE.MeshPhongMaterial, { ...o, color: 0x4fb4e8, opacity: 0.6 })];
+  }
+  if (k === 'plastico') {
+    const p = M(THREE.MeshPhongMaterial, { color: 0xf4f4f4, shininess: 45, specular: 0x333333 });
+    return [p, p];
+  }
+  return [M(THREE.MeshLambertMaterial, { map: madera() }), M(THREE.MeshLambertMaterial, { map: madera(), color: 0x8a5a35 })];
+}
+
+function makeDimLabel(text, worldHeight, viewH) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+  x.font = "italic 500 44px JpDin, 'Barlow Condensed', sans-serif";
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillStyle = '#1d1d1f';
+  x.fillText(text, c.width / 2, c.height / 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.minFilter = THREE.LinearFilter;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.7, depthTest: false, depthWrite: false });
+  const sp = new THREE.Sprite(mat);
+  sp.renderOrder = 110;
+  const pxPerWorld = (viewH || 320) / (worldHeight || 200);
+  const h = 26 / pxPerWorld;
+  sp.scale.set(h * 4, h, 1);
+  return sp;
+}
+
+function addDimLine(p1, p2, ext1, ext2, label, tickDir, scaleUnit, worldHeight, viewH) {
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0.5, depthTest: false, depthWrite: false });
+  const pts = [
+    new THREE.Vector3(...p1), new THREE.Vector3(...p2),
+    new THREE.Vector3(...ext1), new THREE.Vector3(...p1),
+    new THREE.Vector3(...ext2), new THREE.Vector3(...p2)
+  ];
+  const tick = Math.max(2.5, scaleUnit * 0.032);
+  const td = new THREE.Vector3(...tickDir).normalize().multiplyScalar(tick);
+  [p1, p2].forEach(p => {
+    const v0 = new THREE.Vector3(...p);
+    pts.push(v0.clone().sub(td), v0.clone().add(td));
+  });
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const lines = new THREE.LineSegments(geo, lineMat);
+  lines.renderOrder = 100;
+  dimGroup.add(lines);
+
+  const mid = new THREE.Vector3(...p1).add(new THREE.Vector3(...p2)).multiplyScalar(0.5);
+  const sp = makeDimLabel(label, worldHeight, viewH);
+  sp.position.copy(mid);
+  dimGroup.add(sp);
+}
+
+function cotasPorPieza(worldHeight, viewH) {
+  const maxDim = Math.max(n('W'), n('D'), n('H'), 10), o = maxDim * 0.05;
+  const giro = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, 0, 'XYZ')).invert();
+  const piezas = [];
+  box.traverse(m => { if (m.isMesh) piezas.push(m); });
+  piezas.forEach(m => {
+    m.geometry.computeBoundingBox();
+    const b = m.geometry.boundingBox, z = (b.min.z + b.max.z) / 2;
+    const p = (x, y) => new THREE.Vector3(x, y, z).applyMatrix4(m.matrixWorld).applyMatrix4(giro);
+    const linea = (a, c, ea, ec, largo, fuera) => addDimLine(a.toArray(), c.toArray(), ea.toArray(), ec.toArray(),
+      fmtCm(+(largo / 10).toFixed(2)), fuera.toArray(), maxDim * 0.5, worldHeight, viewH * 1.4);
+    const x0 = b.min.x, x1 = b.max.x, y0 = b.min.y, y1 = b.max.y;
+    linea(p(x0, y1 + o), p(x1, y1 + o), p(x0, y1), p(x1, y1), x1 - x0, p(x0, y1 + o).sub(p(x0, y1)));
+    linea(p(x1 + o, y0), p(x1 + o, y1), p(x1, y0), p(x1, y1), y1 - y0, p(x1 + o, y0).sub(p(x1, y0)));
+  });
+  dimGroup.rotation.set(rx, ry, 0);
+}
+
+function updateCotas3D(worldHeight, viewH) {
+  if (!dimGroup || !ren) return;
+  dimGroup.children.slice().forEach(o => { disposeObject(o); dimGroup.remove(o); });
+  if (!$('showDim').checked || !svg) return;
+  if (despiece().s > 0) { cotasPorPieza(worldHeight, viewH); return; }
+
+  const W = n('W'), D = n('D'), H = n('H');
+  const maxDim = Math.max(W, D, H, 10);
+  const off = Math.max(14, maxDim * 0.16);
+  const ex = +v('exp') * maxDim / 200;
+  const hw = W / 2 + ex, hh = H / 2 + ex, hd = D / 2 + ex;
+
+  const euler = new THREE.Euler(rx, ry, 0, 'XYZ');
+  const rot = (x, y, z) => new THREE.Vector3(x, y, z).applyEuler(euler);
+
+  // Cotas inferiores horizontales proyectadas hacia adelante en el plano de la base (wy = -hh)
+  const frontZ = rot(0, -hh, hd).z >= rot(0, -hh, -hd).z ? 1 : -1;
+  const frontX = rot(hw, -hh, 0).z >= rot(-hw, -hh, 0).z ? 1 : -1;
+  const wy = -hh;
+
+  const wz = frontZ * (hd + off);
+  addDimLine(
+    [-hw, wy, wz], [hw, wy, wz],
+    [-hw, wy, frontZ * hd], [hw, wy, frontZ * hd],
+    fmtCm(W / 10), [0, 1, 0], maxDim, worldHeight, viewH
+  );
+
+  const dx = frontX * (hw + off);
+  addDimLine(
+    [dx, wy, -hd], [dx, wy, hd],
+    [frontX * hw, wy, -hd], [frontX * hw, wy, hd],
+    fmtCm(D / 10), [0, 1, 0], maxDim, worldHeight, viewH
+  );
+
+  // Alto (H): arista vertical trasera más despejada por fuera de la caja
+  const corners = [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([sx, sz]) => {
+    const p = rot(sx * hw, 0, sz * hd);
+    return { sx, sz, px: p.x, pz: p.z, score: (p.z <= 0.01 ? 1000 : 0) + Math.abs(p.x) };
+  });
+  corners.sort((a, b) => b.score - a.score);
+  const best = corners[0];
+  const outSign = best.px >= 0 ? 1 : -1;
+  const shift = new THREE.Vector3(outSign * off, 0, 0).applyEuler(euler.clone().set(-rx, -ry, 0, 'ZYX'));
+  const hx = best.sx * hw, hz = best.sz * hd;
+  addDimLine(
+    [hx + shift.x, -hh + shift.y, hz + shift.z],
+    [hx + shift.x,  hh + shift.y, hz + shift.z],
+    [hx, -hh, hz],
+    [hx,  hh, hz],
+    fmtCm(H / 10), [shift.x, 0, shift.z], maxDim, worldHeight, viewH
+  );
+
+  // Separadores: espacio libre entre paredes y separadores
+  const t = n('tc'), td = getDividerThickness(), lid = $('lid').checked;
+  const wi = W - 2 * t, di = D - 2 * t;
+  if (!despiece().s && H - (lid ? 2 * t : t) > 0 && td > 0) {
+    const cadena = (cant, sep, pos, span, punto, lado) => {
+      const lista = dividerPositions(Math.max(0, Math.round(parseFloat(v(cant)) || 0)), (parseFloat(v(sep)) || 0) * 10, span, v(pos));
+      if (!lista.length) return;
+      let ini = 0;
+      [...lista, span + td / 2].forEach(c => {
+        const fin = c - td / 2;
+        if (fin - ini > 0.5) {
+          const a = ini - span / 2, b = fin - span / 2;
+          addDimLine(punto(a, hh + off * 0.75), punto(b, hh + off * 0.75), punto(a, hh), punto(b, hh),
+            fmtCm(+((fin - ini) / 10).toFixed(2)), lado, maxDim, worldHeight, viewH);
+        }
+        ini = c + td / 2;
+      });
+    };
+    cadena('divY', 'divYd', 'divYo', di, (u, y) => [frontX * wi / 2, y, u], [0, 1, 0]);
+    cadena('divX', 'divXd', 'divXo', wi, (u, y) => [u, y, frontZ * di / 2], [0, 1, 0]);
+  }
+
+  dimGroup.children.forEach(o => { o.position.y -= despiece().centro; });
+  dimGroup.rotation.set(rx, ry, 0);
+}
+
+function aristas(forma, prof) {
+  const { shape, holes } = forma.extractPoints(1), pts = [];
+  for (const crudo of [shape, ...holes]) {
+    const l = crudo.filter((p, i) => p.distanceTo(crudo[(i + 1) % crudo.length]) > 1e-3);
+    l.forEach((a, i) => {
+      const b = l[(i + 1) % l.length], z = l[(i + l.length - 1) % l.length];
+      for (const h of [0, prof]) pts.push(new THREE.Vector3(a.x, a.y, h), new THREE.Vector3(b.x, b.y, h));
+      const giro = (a.x - z.x) * (b.y - a.y) - (a.y - z.y) * (b.x - a.x);
+      if (Math.abs(giro) > 1e-3) pts.push(new THREE.Vector3(a.x, a.y, 0), new THREE.Vector3(a.x, a.y, prof));
+    });
+  }
+  return new THREE.BufferGeometry().setFromPoints(pts);
+}
+
+// Misma geometría que las paredes: caras con material y cantos oscuros
+function placaSeparador(w, h, t, pared, id, cruces, fila) {
+  const pts = contornoSeparador(w, h, pared, 0, id, cruces, fila, t).map(([x, y]) => [x - w / 2, h / 2 - y]);
+  const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1]))), { depth: t, bevelEnabled: false });
+  g.translate(0, 0, -t / 2);
+  g.userData.bordes = aristas(g.parameters.shapes, t).translate(0, 0, -t / 2);
+  return g;
+}
+
+// Alturas de cada grupo en la vista despiezada
+function despiece() {
+  const s = (+v('exp') || 0) / 60, H = n('H');
+  const hay = id => (parseFloat(v(id)) || 0) > 0;
+  const filas = hay('divY') ? s * H * 1.2 : 0;
+  const columnas = hay('divX') ? filas + s * H * 1.2 : 0;
+  const tapa = Math.max(filas, columnas);
+  return { s, filas, columnas, tapa, centro: tapa / 2 };
+}
+
+function view3d() {
+  if (!ren) return;
+  marco = null;
+  try {
+    const W = n('W'), H = n('H'), D = n('D'), t = n('tc'), lid = $('lid').checked;
+    const x = +v('exp') * Math.max(W, D, H) / 200;
+    const { s: abre, filas, columnas, tapa, centro } = despiece();
+    const edgeCol = { madera: 0x5a3a1c, acrilico: 0x3a8fc4, plastico: 0xa1a1a6 }[v('mat')] || 0x5a3a1c;
+    box.children.slice().forEach(o => { disposeObject(o); box.remove(o); });
+
+    if (svg) {
+      faces.forEach((f, i) => {
+        const q = f.map(([X, Y, Z]) => i === 0 || i === 5 ? [X, Z] : i < 3 ? [X, H - Y] : [Z, H - Y]);
+        const forma = new THREE.Shape(q.map(p => new THREE.Vector2(p[0], p[1])));
+        (huecos[i] || []).forEach(([hx, hy, hw, hh]) => forma.holes.push(new THREE.Path(
+          [[hx, hy], [hx + hw, hy], [hx + hw, hy + hh], [hx, hy + hh]].map(p => new THREE.Vector2(p[0], p[1])))));
+        const g = new THREE.ExtrudeGeometry(forma, { depth: t, bevelEnabled: false });
+        const M = [
+          [1, 0, 0, 0,   0, 0, 1, -x,    0, 1, 0, 0],
+          [1, 0, 0, 0,   0, -1, 0, H,    0, 0, -1, D + x],
+          [1, 0, 0, 0,   0, -1, 0, H,    0, 0, 1, -x],
+          [0, 0, 1, -x,  0, -1, 0, H,    1, 0, 0, 0],
+          [0, 0, -1, W + x, 0, -1, 0, H, 1, 0, 0, 0],
+          [1, 0, 0, 0,   0, 0, -1, H + x + tapa, 0, 1, 0, 0]
+        ][i];
+        const m = new THREE.Mesh(g, materiales());
+        m.add(new THREE.LineSegments(aristas(forma, t), new THREE.LineBasicMaterial({ color: edgeCol })));
+        m.matrixAutoUpdate = false;
+        m.matrix.set(...M, 0, 0, 0, 1);
+        const c = new THREE.Group();
+        c.position.set(-W / 2, -H / 2 - centro, -D / 2);
+        c.add(m);
+        const piv = new THREE.Group();
+        piv.add(c);
+        box.add(piv);
+      });
+
+      // Separadores interiores alineados y centrados dentro de la caja
+      const innerW = Math.max(0, W - 2 * t);
+      const innerD = Math.max(0, D - 2 * t);
+      const innerH = Math.max(0, H - (lid ? 2 * t : t));
+      const td = getDividerThickness();
+      const matD = v('matDiv') === 'same' ? v('mat') : v('matDiv');
+      const edgeDiv = { madera: 0x5a3a1c, acrilico: 0x3a8fc4, plastico: 0xa1a1a6 }[matD];
+      const cY = Math.max(0, Math.round(parseFloat(v('divY')) || 0));
+      const cX = Math.max(0, Math.round(parseFloat(v('divX')) || 0));
+      const spY = (parseFloat(v('divYd')) || 0) * 10;
+      const spX = (parseFloat(v('divXd')) || 0) * 10;
+      const posY = dividerPositions(cY, spY, innerD, v('divYo'));
+      const posX = dividerPositions(cX, spX, innerW, v('divXo'));
+
+      if (innerH > 0 && td > 0 && (posY.length || posX.length)) {
+        const divGroup = new THREE.Group();
+        divGroup.position.set(-W / 2, -H / 2 - centro, -D / 2);
+        const yBase = t;
+
+        posY.forEach(zPos => {
+          const geo = placaSeparador(innerW, innerH, td, t, 'divYn', posX, true);
+          const mesh = new THREE.Mesh(geo, materiales(matD));
+          mesh.add(new THREE.LineSegments(geo.userData.bordes, new THREE.LineBasicMaterial({ color: edgeDiv })));
+          mesh.position.set(W / 2, yBase + innerH / 2 + filas, t + zPos + (zPos - innerD / 2) * abre * 0.8);
+          divGroup.add(mesh);
+        });
+
+        posX.forEach(xPos => {
+          const geo = placaSeparador(innerD, innerH, td, t, 'divXn', posY, false);
+          const mesh = new THREE.Mesh(geo, materiales(matD));
+          mesh.add(new THREE.LineSegments(geo.userData.bordes, new THREE.LineBasicMaterial({ color: edgeDiv })));
+          mesh.rotation.y = -Math.PI / 2;
+          mesh.position.set(t + xPos + (xPos - innerW / 2) * abre * 0.8, yBase + innerH / 2 + columnas, D / 2);
+          divGroup.add(mesh);
+        });
+
+        const divPiv = new THREE.Group();
+        divPiv.add(divGroup);
+        box.add(divPiv);
+      }
+    }
+    // Sombras: cada pieza las proyecta y recibe; el suelo queda justo debajo de la caja
+    box.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+    scene.updateMatrixWorld(true);
+    const caja = new THREE.Box3().setFromObject(box);
+    suelo.visible = false;
+    if (suelo.visible) {
+      const R = Math.max(W, D, H) + Math.max(0, x);
+      suelo.children[0].position.y = caja.min.y - 1;
+      suelo.children[0].scale.set(R * 5, R * 5, 1);
+      sol.position.set(R * 0.7, R * 1.8, R * 1.1);
+      Object.assign(sol.shadow.camera, { left: -R * 1.6, right: R * 1.6, top: R * 1.6, bottom: -R * 1.6, near: 1, far: R * 6 });
+      sol.shadow.camera.updateProjectionMatrix();
+    }
+    spin();
+  } catch (e) {
+    console.error('Error en view3d:', e);
+  }
+}
+
+let marco = null;
+function spin() {
+  if (!ren) return;
+  try {
+    const w = V.clientWidth || 400;
+    const h = V.clientHeight || 320;
+    const a = w / h || 1, zoom = +v('z3') || 1;
+    if ($('barra-z3')) $('barra-z3').value = zoom;
+    box.children.forEach(o => o.rotation.set(rx, ry, 0));
+    suelo.rotation.x = rx;
+    ren.setSize(w, h, false);
+    // Encuadre: se calcula una vez y se mantiene al girar
+    scene.updateMatrixWorld(true);
+    const nuevo = !marco;
+    if (nuevo) {
+      Object.assign(cam, { left: -200 * a, right: 200 * a, top: 200, bottom: -200 });
+      const caja = new THREE.Box3().setFromObject(box);
+      if (!caja.isEmpty()) {
+        const medir = c => {
+          const m = c.getCenter(new THREE.Vector3()), t = c.getSize(new THREE.Vector3());
+          return { x: m.x, y: m.y, alto: Math.max(t.y, t.x / a, 1) / 2 * 1.02 };
+        };
+        marco = medir(caja);
+        // Las líneas de cota cuentan para el encuadre; las etiquetas usan el margen
+        Object.assign(cam, { top: marco.alto, bottom: -marco.alto });
+        updateCotas3D(cam.top - cam.bottom, h);
+        if (dimGroup.children.length) {
+          dimGroup.updateMatrixWorld(true);
+          const todo = caja.clone();
+          dimGroup.children.filter(o => !o.isSprite).forEach(o => todo.expandByObject(o));
+          marco = medir(todo);
+        }
+      }
+    }
+    const m = marco || { x: 0, y: 0, alto: 200 }, alto = m.alto / zoom, ancho = alto * a;
+    Object.assign(cam, { left: m.x - ancho - px, right: m.x + ancho - px, top: m.y + alto + py, bottom: m.y - alto + py, near: -20000, far: 20000 });
+    updateCotas3D(cam.top - cam.bottom, h);
+    cam.updateProjectionMatrix();
+    ren.render(scene, cam);
+  } catch (e) {
+    console.error('Error en spin:', e);
+  }
+}
+
+// Gestos: un dedo gira o mueve, dos dedos hacen zoom, doble toque amplía
+const dedos = new Map();
+let pinza = 0, zoomInicial = 1, inicio = null, ultimoToque = 0;
+const separacion = () => { const [p, q] = [...dedos.values()]; return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+V.onpointerdown = e => {
+  dedos.set(e.pointerId, [e.clientX, e.clientY]);
+  V.setPointerCapture(e.pointerId);
+  inicio = dedos.size === 1 ? [e.clientX, e.clientY] : null;
+  if (dedos.size === 2) { pinza = separacion(); zoomInicial = +v('z3') || 1; }
+};
+V.onpointermove = e => {
+  const antes = dedos.get(e.pointerId);
+  if (!antes) return;
+  dedos.set(e.pointerId, [e.clientX, e.clientY]);
+  if (dedos.size > 1) {
+    const d = separacion();
+    if (pinza > 0) $('z3').value = Math.min(6, Math.max(1, zoomInicial * d / pinza));
+    if (+v('z3') === 1) px = py = 0;
+  } else if ($('pan').checked) {
+    const u = (cam.right - cam.left) / (V.clientWidth || 400);
+    px += (e.clientX - antes[0]) * u;
+    py += (e.clientY - antes[1]) * u;
+  } else {
+    ry += (e.clientX - antes[0]) * 0.01;
+    rx = Math.max(-1.5, Math.min(1.5, rx + (e.clientY - antes[1]) * 0.01));
+  }
+  spin();
+};
+V.onpointerup = V.onpointercancel = e => {
+  dedos.delete(e.pointerId);
+  pinza = 0;
+  if (e.type !== 'pointerup' || !inicio || Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) > 10) return;
+  const ahora = Date.now();
+  if (ahora - ultimoToque < 350) { pantallaCompleta(); ultimoToque = 0; } else ultimoToque = ahora;
+};
+function pantallaCompleta() {
+  const activa = document.body.classList.toggle('visor-completo');
+  $('cerrar-visor').hidden = !activa;
+  $('ampliar-visor').hidden = activa;
+  $('barras-completo').hidden = !activa;
+  $('barra-exp').value = $('exp').value;
+  $('barra-z3').value = 1;
+  requestAnimationFrame(() => { marco = null; spin(); });
+}
+$('cerrar-visor').onclick = $('ampliar-visor').onclick = pantallaCompleta;
+function ajustarBarra(id, valor) {
+  const barra = $('barra-' + id);
+  barra.value = valor;
+  $(id).value = barra.value;
+  if (id === 'exp') view3d();
+  else { if (+barra.value === 1) px = py = 0; spin(); }
+}
+for (const id of ['exp', 'z3']) $('barra-' + id).oninput = e => { e.stopPropagation(); ajustarBarra(id, e.target.value); };
+$('barras-completo').querySelectorAll('button').forEach(b => b.onclick = () =>
+  ajustarBarra(b.dataset.barra, +$('barra-' + b.dataset.barra).value + +b.dataset.paso));
+addEventListener('resize', () => { marco = null; spin(); });
+
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function wireEvents() {
+  // Deshacer general: guarda una foto de los ajustes tras cada cambio
+  const foto = () => JSON.stringify(campos().map(el => [el.id, getVal(el)]));
+  const pasos = [foto()];
+  let espera = null;
+  const boton = () => {};
+  const anotar = () => {
+    clearTimeout(espera);
+    espera = null;
+    const f = foto();
+    if (f !== pasos[pasos.length - 1]) { pasos.push(f); if (pasos.length > 60) pasos.shift(); }
+    boton();
+  };
+  const programar = e => {
+    clearTimeout(espera);
+    espera = setTimeout(anotar, 350);
+  };
+  ['input', 'change', 'click'].forEach(n => document.addEventListener(n, programar, true));
+  const deshacer = () => {
+    if (espera) anotar();
+    if (pasos.length < 2) return;
+    pasos.pop();
+    JSON.parse(pasos[pasos.length - 1]).forEach(([id, val]) => { if ($(id)) setVal($(id), val); });
+    document.querySelectorAll('input[type=range][data-for]').forEach(r => { r.value = $(r.dataset.for).value; });
+    verPersonalizado();
+    saveLocal();
+    updateEqLabels();
+    draw();
+    boton();
+  };
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') { e.preventDefault(); deshacer(); }
+  });
+  const lienzo = $('view');
+  let agarre = null;
+  lienzo.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    agarre = [e.clientX + lienzo.scrollLeft, e.clientY + lienzo.scrollTop];
+    lienzo.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  lienzo.addEventListener('pointermove', e => {
+    if (agarre) { lienzo.scrollLeft = agarre[0] - e.clientX; lienzo.scrollTop = agarre[1] - e.clientY; }
+  });
+  ['pointerup', 'pointercancel'].forEach(n => lienzo.addEventListener(n, () => { agarre = null; }));
+  $('ajustar2').onclick = () => { $('z2').value = 1; zoom2(); lienzo.scrollTo(0, 0); };
+  $('prec-btns').addEventListener('click', e => {
+    const b = e.target.closest('.prec-btn');
+    if (!b) return;
+    applyPrecisionStep(parseFloat(b.dataset.step));
+    saveLocal();
+  });
+
+  document.addEventListener('click', e => {
+    const u = e.target.closest('[data-undo]');
+    if (u) { undoField(u.dataset.undo); return; }
+
+    const inc = e.target.closest('[data-inc]');
+    const dec = e.target.closest('[data-dec]');
+    if (!inc && !dec) return;
+    const id = (inc || dec).dataset.inc || (inc || dec).dataset.dec;
+    const el = $(id);
+    if (!el) return;
+    const [min, max] = RG[id] || RG[id.slice(1)] || [0, 100];
+    const step = isIntField(id) ? 1 : activeStep;
+    const cur = parseFloat(el.value) || 0;
+    const f = factorU(id);
+    const next = Math.min(max, Math.max(min, +(snapToStep(cur / f + (inc ? step : -step), step) * f).toFixed(4)));
+    setVal(el, next);
+    if (id === 'tc') syncPresetFromCustom();
+    else if (id === 'divTc') syncDivPresetFromCustom();
+    recordHistory(id);
+    saveLocal();
+    updateEqLabels();
+    draw();
+  });
+
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'txt') return;
+    if (t.id === 'z2') { zoom2(); return; }
+    if (t.id === 'sep2') { separarPlano(); return; }
+    if (t.id === 'z3') { if (+t.value === 1) { px = 0; py = 0; } spin(); return; }
+    if (t.id === 'pan' || t.id === 'showDim') { spin(); return; }
+    if (t.id === 'exp' || t.id === 'mat' || t.id === 'matDiv') { view3d(); return; }
+
+    if (t.type === 'range' && t.dataset.for) {
+      const targetId = t.dataset.for;
+      const target = $(targetId);
+      const step = isIntField(targetId) ? 1 : activeStep;
+      const snapped = snapToStep(parseFloat(t.value) || 0, step);
+      t.value = snapped;
+      if (target) target.value = snapped;
+      if (targetId === 'tc') syncPresetFromCustom();
+      else if (targetId === 'divTc') syncDivPresetFromCustom();
+      recordHistory(targetId);
+    } else if (t.id === 't') {
+      if (t.value !== 'custom') {
+        setVal($('tc'), t.value);
+        recordHistory('tc');
+      }
+      recordHistory('t');
+      verPersonalizado();
+    } else if (t.id === 'tc') {
+      const r = $('tc_r');
+      if (r) r.value = t.value;
+      syncPresetFromCustom();
+      recordHistory('tc');
+    } else if (t.id === 'divT_sel') {
+      if (t.value !== 'custom' && t.value !== 'same') {
+        setVal($('divTc'), t.value);
+        recordHistory('divTc');
+      }
+      recordHistory('divT_sel');
+      verPersonalizado();
+    } else if (t.id === 'divTc') {
+      const r = $('divTc_r');
+      if (r) r.value = t.value;
+      syncDivPresetFromCustom();
+      recordHistory('divTc');
+    } else if (t.id) {
+      const r = $(t.id + '_r');
+      if (r) r.value = t.value;
+      recordHistory(t.id);
+    }
+    saveLocal();
+    updateEqLabels();
+    draw();
+  });
+
+  $('reset').onclick = () => {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  };
+
+  $('dl').onclick = () => {
+    if (!svg) return;
+    downloadBlob(nombre('svg'), new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  };
+
+  $('png').onclick = () => {
+    if (!ren || !svg) return;
+    spin();
+    const c = document.createElement('canvas');
+    c.width = V.width;
+    c.height = V.height;
+    const x = c.getContext('2d');
+    x.fillStyle = '#e8e8ea';
+    x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(V, 0, 0);
+    c.toBlob(b => { if (b) downloadBlob(nombre('png'), b); });
+  };
+
+  $('share').onclick = async () => {
+    if (!svg) return;
+    const f = new File([svg], nombre('svg'), { type: 'image/svg+xml' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: 'Plano Jpbox' });
+        return;
+      }
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+    downloadBlob(nombre('svg'), new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    $('aviso').textContent = 'Este navegador no permite compartir directo. Se descargó el archivo SVG.';
+  };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildUI();
+  loadLocal();
+  verPersonalizado();
+  iniciarUnidades();
+  campos().forEach(el => recordHistory(el.id));
+  updateEqLabels();
+  wireEvents();
+  init3D();
+  draw();
+  requestAnimationFrame(() => spin());
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => spin()).observe($('v3-wrap'));
+  }
+  window.addEventListener('resize', spin);
+});
+</script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
