@@ -4158,11 +4158,21 @@ window.addEventListener('load', () => {
       });
       return [...mitades, ...astillas];
     };
+    // instante en que el gato, en su carrera, alcanza la posición x
+    const llegaA = x => {
+      let desdeX = desde, t0 = suma(7);
+      for (let n = 7; n <= 12; n++) {
+        const [d, hastaX] = tramos[n];
+        if (x <= hastaX) return t0 + d * Math.max(0, (x - desdeX) / (hastaX - desdeX || 1));
+        desdeX = hastaX; t0 += d;
+      }
+      return t0;
+    };
     ['modo-btn', 'tema'].forEach((id, i) => {
       const boton = document.getElementById(id);
       if (!boton) return;
       const r = boton.getBoundingClientRect();
-      const choque = suma(10) + Math.max(i * 90, (r.left - ancho - xl - 32) * ritmo);   // cuando el gato llega a él
+      const choque = llegaA(r.left + Math.min(r.width / 2, 24) - ancho);              // justo cuando el gato pasa por él
       const lado = i ? 1 : -1;
       const y = titulo.closest('header').getBoundingClientRect().bottom + 22;           // el suelo, bajo la barra
       const piso = y - (r.top + r.height / 2), x = lado * (i ? 6 : 10);
