@@ -2,6 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+// Cada vez que se abre la página parte con los valores por defecto (se conservan tema, pestaña y visitas)
+try {
+  ['jpbox-ajustes-v3', 'jpbox-bastidor-v2', 'jpbox-unidades', 'jpbox-unidades-b'].forEach(k => localStorage.removeItem(k));
+  const extra = JSON.parse(localStorage.getItem('jpbox-extra') || '{}');
+  delete extra.ctl; delete extra.abiertas;
+  localStorage.setItem('jpbox-extra', JSON.stringify(extra));
+} catch (e) {}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jpbox</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,500;1,900&display=swap" rel="stylesheet">
@@ -3825,6 +3834,47 @@ window.addEventListener('load', () => {
   ['input', 'change', 'click'].forEach(n => document.addEventListener(n, () => requestAnimationFrame(sync), true));
   sync();
 });
+</script>
+<script id="restablecer-cubo">
+// Restablecer ajustes en Corte láser: caja con tapa de 10 × 10 × 10 cm en 8 mm
+(() => {
+  const MARCA = 'jpbox-caja-10';
+  document.getElementById('reset').addEventListener('click', () => { try { sessionStorage.setItem(MARCA, '1'); } catch (e) {} });
+  window.addEventListener('load', () => {
+    try {
+      if (!sessionStorage.getItem(MARCA)) return;
+      sessionStorage.removeItem(MARCA);
+    } catch (e) { return; }
+    // sin separadores ni manilla: no caben o sobran en una caja de este tamaño
+    for (const [id, valor] of [['exp', 0], ['manSi', false], ['divX', 0], ['divY', 0], ['dimInt', false], ['lid', true], ['t', '8'], ['W', 10], ['D', 10], ['H', 10]]) {
+      const e = document.getElementById(id);
+      if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+})();
+</script>
+<script id="restablecer-cuadro">
+// Restablecer ajustes en Bastidores: marco de 100 × 100 cm, perfil 20 × 20 y corte recto
+(() => {
+  const MARCA = 'jpbox-cuadro-100';
+  document.getElementById('b-reset').addEventListener('click', () => { try { sessionStorage.setItem(MARCA, '1'); } catch (e) {} });
+  window.addEventListener('load', () => {
+    try {
+      if (!sessionStorage.getItem(MARCA)) return;
+      sessionStorage.removeItem(MARCA);
+    } catch (e) { return; }
+    // sin travesaños: solo el marco
+    for (const [k, valor] of [['w', 100], ['h', 100], ['col', 0], ['fil', 0], ['sc', 0], ['sf', 0]]) {
+      const campo = document.querySelector(`#b-form [data-b="${k}"]`), rango = campo.closest('.fld').querySelector('input[type=range]');
+      campo.value = valor;
+      if (rango) rango.value = valor;
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+})();
 </script>
 </body>
 </html>
