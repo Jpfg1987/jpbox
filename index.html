@@ -3399,8 +3399,18 @@ html.oscuro #b-3d.full { background: #000; }
   sec.append(lineas.bastidor);
   const contar = modo => {
     estado.visitas = estado.visitas || {};
-    if (!vistas.has(modo)) { vistas.add(modo); estado.visitas[modo] = (estado.visitas[modo] || 0) + 1; guardar(); }
-    lineas[modo].textContent = `Visitas en este dispositivo: ${estado.visitas[modo]}`;
+    const nueva = !vistas.has(modo);
+    if (nueva) { vistas.add(modo); estado.visitas[modo] = (estado.visitas[modo] || 0) + 1; guardar(); }
+    mostrar(modo);
+    // Total compartido entre todos los dispositivos (servicio Abacus); sin conexión queda la cuenta local
+    if (nueva) fetch(`https://abacus.jasoncameron.dev/hit/${ESPACIO}/${modo}`)
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => { if (Number.isFinite(d.value)) { totales[modo] = d.value; mostrar(modo); } })
+      .catch(() => {});
+  };
+  const ESPACIO = 'jpbox-visitas-q7m4x9', totales = {};
+  const mostrar = modo => {
+    lineas[modo].textContent = totales[modo] ? `Visitas: ${totales[modo]}` : `Visitas en este dispositivo: ${estado.visitas[modo]}`;
   };
 
   window.addEventListener('load', () => {
