@@ -2879,7 +2879,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
     ren.render(escena, camara);
   }
   // Misma cota que el visor de corte láser: línea, extensiones, marcas y texto sin fondo
-  function cota3d(p1, p2, e1, e2, mm, dir, escala, px) {
+  function cota3d(p1, p2, e1, e2, mm, dir, escala, px, pos = 0.5) {
     const V = p => new THREE.Vector3(...p), marca = V(dir).normalize().multiplyScalar(Math.max(2.5, escala * 0.032));
     const pts = [V(p1), V(p2), V(e1), V(p1), V(e2), V(p2)];
     for (const p of [p1, p2]) pts.push(V(p).sub(marca), V(p).add(marca));
@@ -2887,7 +2887,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       new THREE.LineBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0.5, depthTest: false, depthWrite: false }));
     lineas.renderOrder = 100;
     const texto = makeDimLabel(fmtCm(+(mm / 10).toFixed(2)), 200, 320);
-    texto.position.copy(V(p1).add(V(p2)).multiplyScalar(0.5));
+    texto.position.copy(V(p1).lerp(V(p2), pos));
     texto.userData.px = px * +ctl('dimT').value / 100;
     grupo.add(lineas, texto);
   }
@@ -2926,8 +2926,8 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         grupo.add(malla);
         // Cota propia de cada pieza (armado, el marco a inglete ya queda dado por las cotas generales)
         const esMarco = p.nom.startsWith('Marco');
-        // la cota del marco derecho solo aparece con las piezas separadas
-        if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal && !/derecho/.test(p.nom)))) {
+        // armado: el marco derecho no se acota; en un marco sin columnas, tampoco el izquierdo
+        if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal && !/derecho/.test(p.nom) && d.piezas.some(q => q.nom.startsWith('Columna'))))) {
           const dx = malla.position.x - d.L / 2, dy = malla.position.y + d.A / 2, z = d.b / 2;
           const o = Math.max(d.a * 0.8, d.L * 0.035) * +ctl('dimD').value / 100;
           if (horizontal) {
@@ -2935,7 +2935,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
             cota3d([x1 + dx, y, z], [x2 + dx, y, z], [x1 + dx, borde, z], [x2 + dx, borde, z], p.largo, [0, 1, 0], d.L * 0.5, 19);
           } else {
             const izq = p.nom === 'Marco izquierdo', borde = dx + (izq ? x1 : x2), x = borde + (izq ? -o : o);
-            cota3d([x, dy - y2, z], [x, dy - y1, z], [borde, dy - y2, z], [borde, dy - y1, z], p.largo, [1, 0, 0], d.L * 0.5, 19);
+            cota3d([x, dy - y2, z], [x, dy - y1, z], [borde, dy - y2, z], [borde, dy - y1, z], p.largo, [1, 0, 0], d.L * 0.5, 19, 0.7); // altura interior: texto 40 % más arriba
           }
         }
       }
@@ -3875,6 +3875,45 @@ window.addEventListener('load', () => {
     }
   });
 })();
+</script>
+<style id="pantalla-completa-bastidor">
+/* Pantalla completa de Bastidores: los mismos controles verticales de Corte láser */
+body #b-3d.full { padding: 0; }
+body #b-3d.full canvas { flex: 1; height: 100% !important; border-radius: 0; }
+body #b-3d.full .b-ctl { display: none !important; }
+#b-barras { display: none; }
+body #b-3d.full #b-barras { --l: clamp(90px, 32vh, 200px); display: flex; position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); z-index: 5; gap: 6px; padding: 10px 6px; border-radius: 20px; background: rgba(255,255,255,.88); }
+body #b-barras > div { display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; width: 34px; }
+body #b-barras svg { flex: none; width: 18px !important; height: 18px !important; color: #86868b; }
+body #b-barras button { flex: none; width: 32px; height: 32px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; font-size: 1.1rem; }
+body #b-barras input[type=range] { flex: none; width: var(--l) !important; min-width: 0; height: 32px !important; margin: calc((var(--l) - 32px) / 2) calc((32px - var(--l)) / 2) !important; transform: rotate(-90deg); touch-action: none; }
+</style>
+<script id="barras-bastidor">
+window.addEventListener('load', () => {
+  const cont = document.getElementById('b-3d'), laser = document.getElementById('barras-completo');
+  const barras = laser.cloneNode(true);
+  barras.id = 'b-barras'; barras.hidden = false;
+  cont.append(barras);
+  const pares = [];
+  [...barras.querySelectorAll('input[type=range]')].forEach((barra, i) => {
+    const k = i ? 'zoom' : 'exp', ctl = cont.querySelector(`.b-ctl [data-v="${k}"]`), paso = i ? 0.5 : 5;
+    barra.removeAttribute('id');
+    barra.min = ctl.min; barra.max = ctl.max; barra.step = ctl.step || 1; barra.value = ctl.value;
+    const poner = v => {
+      ctl.value = v; barra.value = ctl.value;
+      ctl.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    barra.addEventListener('input', e => { e.stopPropagation(); poner(barra.value); });
+    barra.addEventListener('change', e => e.stopPropagation());
+    barra.parentElement.querySelectorAll('button').forEach(b => {
+      b.removeAttribute('data-barra');
+      b.onclick = () => poner(+ctl.value + Math.sign(+b.dataset.paso) * paso);
+    });
+    pares.push([barra, ctl]);
+  });
+  // refleja el zoom hecho con la rueda o los dedos
+  ['click', 'wheel', 'pointerup', 'pointermove'].forEach(n => cont.addEventListener(n, () => requestAnimationFrame(() => pares.forEach(([b, c]) => { b.value = c.value; })), { passive: true }));
+});
 </script>
 </body>
 </html>
