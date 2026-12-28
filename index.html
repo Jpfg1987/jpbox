@@ -747,7 +747,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     <p id="msg" role="status"></p>
     <div id="v3-wrap">
       <button id="ampliar-visor" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="18" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
+      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="21" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
       <button id="cerrar-visor" type="button" aria-label="Cerrar pantalla completa" hidden>✕</button>
       <canvas id="v3" role="img" aria-label="Vista 3D de la caja"></canvas>
       <div id="v3-fallback">No se pudo iniciar la vista 3D en este navegador.</div>
@@ -779,7 +779,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     </div>
     <div class="zm">
       <span>Separar piezas</span>
-      <input id="exp" type="range" min="0" max="60" value="18" aria-label="Separar piezas">
+      <input id="exp" type="range" min="0" max="60" value="21" aria-label="Separar piezas">
     </div>
     <div class="zm">
       <span>Zoom 3D</span>
@@ -789,9 +789,9 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     </div>
     <div class="zm">
       <span>Texto cotas</span>
-      <input id="dimT" type="range" min="60" max="250" step="5" value="100" aria-label="Tamaño del texto de las cotas">
+      <input id="dimT" type="range" min="60" max="250" step="5" value="155" aria-label="Tamaño del texto de las cotas">
       <span>Distancia</span>
-      <input id="dimD" type="range" min="50" max="250" step="5" value="100" aria-label="Distancia de las cotas">
+      <input id="dimD" type="range" min="50" max="250" step="5" value="80" aria-label="Distancia de las cotas">
     </div>
   </section>
 
@@ -2728,8 +2728,8 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         <label>Zoom<input data-v="zoom" type="range" min="0.5" max="6" step="0.1" value="1"></label>
         <label><input data-v="mover" type="checkbox"> Mover</label>
         <label><input data-v="cotas" type="checkbox" checked> Cotas</label>
-        <label>Texto cotas<input data-v="dimT" type="range" min="60" max="250" step="5" value="100"></label>
-        <label>Distancia cotas<input data-v="dimD" type="range" min="50" max="250" step="5" value="100"></label>
+        <label>Texto cotas<input data-v="dimT" type="range" min="60" max="250" step="5" value="155"></label>
+        <label>Distancia cotas<input data-v="dimD" type="range" min="50" max="250" step="5" value="80"></label>
         <button data-v="frente" type="button">Frente</button><button data-v="full" type="button">Pantalla completa</button><button data-v="png" type="button">PNG</button>
       </div>
     </div>
@@ -2917,7 +2917,8 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         grupo.add(malla);
         // Cota propia de cada pieza (armado, el marco a inglete ya queda dado por las cotas generales)
         const esMarco = p.nom.startsWith('Marco');
-        if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal))) {
+        // la cota del marco derecho solo aparece con las piezas separadas
+        if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal && !/derecho/.test(p.nom)))) {
           const dx = malla.position.x - d.L / 2, dy = malla.position.y + d.A / 2, z = d.b / 2;
           const o = Math.max(d.a * 0.8, d.L * 0.035) * +ctl('dimD').value / 100;
           if (horizontal) {
@@ -2931,7 +2932,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       }
       if (ctl('cotas').checked && !sep) {
         const X = d.L / 2, Y = d.A / 2, o = d.L * 0.09 * +ctl('dimD').value / 100, z = d.b / 2;
-        cota3d([-X, Y + o, z], [X, Y + o, z], [-X, Y, z], [X, Y, z], d.L, [0, 1, 0], d.L, 26);
+        cota3d([-X, Y + o * 0.8, z], [X, Y + o * 0.8, z], [-X, Y, z], [X, Y, z], d.L, [0, 1, 0], d.L, 26); // cota superior 20 % más cerca
         cota3d([X + o, -Y, z], [X + o, Y, z], [X, -Y, z], [X, Y, z], d.A, [1, 0, 0], d.L, 26);
       }
       const margen = d.L * (ctl('cotas').checked ? 0.09 * +ctl('dimD').value / 100 + 0.035 * +ctl('dimT').value / 100 : 0.02);
@@ -3630,6 +3631,75 @@ html:not(.oscuro) body .prec-bar .prec-btns { background: #fff !important; }
   body.bastidor #b-3d:not(.full) { box-shadow: 0 0 0 4px var(--bg, #fff); }
   body:not(.bastidor):not(.visor-completo) #viewer-sec { box-shadow: 0 0 0 4px var(--bg, #fff); }
 }
+</style>
+<style id="espesor-en-linea">
+/* Perfil: título Espesor a la izquierda, junto al botón menos, como Tipo y Material */
+body #b-form .fld.ancho:has([data-b="e"]) { display: grid !important; grid-template-columns: 96px minmax(0, 1fr); align-items: center; column-gap: 8px; }
+body #b-form .fld.ancho:has([data-b="e"]) > .fld-head { grid-column: 1; grid-row: 1; display: flex !important; justify-content: flex-start; align-items: center; margin: 0; position: relative; top: 10.5px; }
+body #b-form .fld.ancho:has([data-b="e"]) > .fld-head .lb { text-align: left; justify-content: flex-start; margin: 0; }
+body #b-form .fld.ancho:has([data-b="e"]) > .fld-head .b-undo { margin-left: auto; }
+body #b-form .fld.ancho:has([data-b="e"]) > .ctrl-row { grid-column: 2; grid-row: 1; min-width: 0; }
+body #b-form .fld.ancho:has([data-b="e"]) > input[type=range] { grid-column: 2; grid-row: 2; width: 100%; }
+</style>
+<style id="corte-y-disco">
+/* Corte a 45° a la izquierda y ancho del disco a su derecha, en la misma línea */
+body #b-form .b-g label.sw-fila { grid-column: 1 !important; justify-content: flex-start !important; align-self: center; }
+body #b-form .b-g .fld:has([data-b="kerf"]) { grid-column: 2; }
+</style>
+<style id="separaciones-en-dos">
+/* Separación de columnas y filas, lado a lado como Columnas extra y Filas extra */
+body #b-form .b-g .fld.full:has([data-b="sc"]) { grid-column: 1 !important; }
+body #b-form .b-g .fld.full:has([data-b="sf"]) { grid-column: 2 !important; }
+/* Bajan un 30 % de su alto; lo que sigue baja con ellos */
+body #b-form .b-g .fld.full:has([data-b="sc"]), body #b-form .b-g .fld.full:has([data-b="sf"]) { margin-top: 26px !important; }
+</style>
+<style id="ubicacion-bajo-filas">
+/* Ubicación de las filas, bajo Filas extra y con su mismo ancho */
+body #b-form .b-g .fld:has([data-b="zona"]) { grid-column: 2; }
+body #b-form .b-g .fld select[data-b="zona"] { width: 100% !important; }
+</style>
+<script id="pestanas-cerradas">
+// Al abrir la página todas las pestañas parten cerradas
+window.addEventListener('load', () => {
+  document.querySelectorAll('#menu details, #b-form details').forEach(d => d.open = false);
+});
+</script>
+<script id="vista-inicial">
+// Vista 3D de Corte láser: valores por defecto; se aplican una vez sobre los ajustes ya guardados
+window.addEventListener('load', () => {
+  try {
+    if (localStorage.getItem('jpbox-vista-35')) return;
+    for (const [id, valor] of [['exp', 21], ['showDim', true], ['dimT', 155], ['dimD', 80], ['matDiv', 'acrilico']]) {
+      const e = document.getElementById(id);
+      if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    localStorage.setItem('jpbox-vista-35', '1');
+  } catch (err) {}
+});
+</script>
+<script id="vista-bastidor-inicial">
+// Vista 3D de Bastidores: valores por defecto; se aplican una vez sobre los ajustes ya guardados
+window.addEventListener('load', () => {
+  try {
+    if (localStorage.getItem('jpbox-vista-bastidor')) return;
+    for (const [id, valor] of [['cotas', true], ['dimT', 155], ['dimD', 80]]) {
+      const e = document.querySelector(`#bastidor [data-v="${id}"]`);
+      if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    localStorage.setItem('jpbox-vista-bastidor', '1');
+  } catch (err) {}
+});
+</script>
+<style id="barras-derecha">
+/* Pantalla completa de Corte láser: controles verticales, al centro del borde derecho */
+body #barras-completo { --l: clamp(90px, 32vh, 200px); left: auto; right: calc(10px + env(safe-area-inset-right, 0px)); top: 50%; bottom: auto; transform: translateY(-50%); margin: 0; max-width: none; flex-direction: row; gap: 6px; padding: 10px 6px; }
+body #barras-completo[hidden] { display: none; }
+body #barras-completo > div { flex-direction: column-reverse; align-items: center; gap: 6px; width: 34px; }
+body #barras-completo input[type=range] { flex: none; width: var(--l) !important; min-width: 0; height: 32px; margin: calc((var(--l) - 32px) / 2) calc((32px - var(--l)) / 2) !important; transform: rotate(-90deg); touch-action: none; }
 </style>
 </body>
 </html>
