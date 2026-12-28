@@ -3728,5 +3728,93 @@ header h1 .nieve-cae.lenta { animation-duration: 8s; }
     '</g>');
 })();
 </script>
+<style id="unidades-bastidor">
+/* Fila Unidades y marca de unidad en Medidas, Perfil y Estructura, como en Corte láser */
+body #b-form .b-u { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 2px 0; margin: 8px 0; font-size: .61rem; line-height: 1.2; color: #515154; }
+body #b-form .b-u span { margin-right: auto; }
+body #b-form .b-u button { font: inherit; font-weight: 600; width: auto; min-height: 0; padding: 1px 12px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #1d1d1f; cursor: pointer; }
+body #b-form .b-u button[aria-pressed="true"] { background: #0071e3; border-color: #0071e3; color: #fff; }
+html.oscuro body #b-form .b-u { color: #f5f5f7; }
+html.oscuro body #b-form .b-u button[aria-pressed="false"] { background: #2c2c2e; color: #f5f5f7; border-color: #48484a; }
+body #b-form details > .b-u + .b-g, body #b-form details > .b-u ~ .b-g { padding-top: 0 !important; }
+body #b-form .b-unidad { flex: none; width: 22px; min-height: 0; padding: 0; border: 0; background: none; color: #86868b; font: inherit; font-size: .66rem; text-align: left; cursor: default; }
+body #b-form .fld.ancho:has([data-b="e"]) > .fld-head .b-unidad { order: 1; width: auto; margin-left: 4px; }
+body #b-form .fld.ancho:has([data-b="e"]) > .fld-head .b-undo { order: 2; }
+</style>
+<script id="unidades-bastidor-js">
+window.addEventListener('load', () => {
+  const form = document.getElementById('b-form');
+  const NATIVA = { w: 'cm', h: 'cm', largo: 'cm', sc: 'cm', sf: 'cm', a: 'mm', b: 'mm', e: 'mm', kerf: 'mm' };
+  let unidad = {};
+  try { unidad = JSON.parse(localStorage.getItem('jpbox-unidades-b') || '{}'); } catch (e) {}
+  const campos = [...form.querySelectorAll('input[data-b]')].filter(i => NATIVA[i.dataset.b]);
+  const de = k => unidad[k] || NATIVA[k];
+  // cuántas unidades nativas vale una unidad mostrada
+  const factor = k => de(k) === NATIVA[k] ? 1 : de(k) === 'cm' ? 10 : 0.1;
+  const comercial = form.querySelector('select[aria-label="Perfil comercial"]');
+
+  campos.forEach(campo => {
+    const k = campo.dataset.b, fld = campo.closest('.fld'), texto = fld.querySelector('.lb > span');
+    texto.textContent = texto.textContent.replace(/\s*\((mm|cm)\)/, '').replace(/\((mm|cm), /, '(');
+    const marca = document.createElement('button');
+    marca.type = 'button'; marca.disabled = true; marca.className = 'b-unidad';
+    fld.querySelector('.fld-head').prepend(marca);
+    const p = document.createElement('input');
+    p.type = 'number'; p.className = 'b-proxy'; p.inputMode = 'decimal'; p.setAttribute('aria-label', texto.textContent);
+    campo.after(p);
+    p.addEventListener('input', ev => {
+      ev.stopPropagation();
+      if (p.value === '') return;
+      campo.value = +(p.value * factor(k)).toFixed(4);
+      const rango = fld.querySelector('input[type=range]');
+      if (rango) rango.value = campo.value;
+      campo.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    p.addEventListener('change', ev => { ev.stopPropagation(); campo.dispatchEvent(new Event('change', { bubbles: true })); sync(); });
+    campo._proxy = p; campo._marca = marca;
+  });
+
+  const secciones = [...form.querySelectorAll('details')].filter(d => campos.some(c => d.contains(c)));
+  secciones.forEach(d => {
+    const fila = document.createElement('div');
+    fila.className = 'b-u';
+    fila.innerHTML = '<span>Unidades</span><button type="button" data-u="mm">mm</button><button type="button" data-u="cm">cm</button>';
+    fila.addEventListener('click', ev => {
+      const u = ev.target.dataset.u;
+      if (!u) return;
+      campos.filter(c => d.contains(c)).forEach(c => { unidad[c.dataset.b] = u; });
+      try { localStorage.setItem('jpbox-unidades-b', JSON.stringify(unidad)); } catch (e) {}
+      sync();
+    });
+    d.querySelector('summary').after(fila);
+  });
+
+  function sync() {
+    campos.forEach(c => {
+      const k = c.dataset.b, f = factor(k), p = c._proxy;
+      c._marca.textContent = de(k);
+      c.style.display = f === 1 ? '' : 'none';
+      p.style.display = f === 1 ? 'none' : '';
+      p.step = 'any';
+      if (document.activeElement !== p) p.value = c.value === '' ? '' : +(c.value / f).toFixed(4);
+    });
+    secciones.forEach(d => {
+      const vistos = campos.filter(c => d.contains(c) && !c.closest('[hidden]'));
+      d.querySelectorAll('.b-u button').forEach(b => b.setAttribute('aria-pressed', String(vistos.every(c => de(c.dataset.b) === b.dataset.u))));
+    });
+    if (!comercial) return;
+    const enCm = de('e') === 'cm';
+    const titulo = comercial.closest('.fld').querySelector('.lb > span');
+    titulo.textContent = `Perfil comercial (${enCm ? 'cm' : 'mm'})`;
+    [...comercial.options].forEach(o => {
+      if (!o.dataset.mm) o.dataset.mm = o.textContent;
+      const t = enCm ? o.dataset.mm.replace(/\d+(\.\d+)?/g, n => +(n / 10).toFixed(3)) : o.dataset.mm;
+      if (o.textContent !== t) o.textContent = t;
+    });
+  }
+  ['input', 'change', 'click'].forEach(n => document.addEventListener(n, () => requestAnimationFrame(sync), true));
+  sync();
+});
+</script>
 </body>
 </html>
