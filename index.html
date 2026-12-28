@@ -689,12 +689,6 @@ body #menu summary { font-size: .95rem !important; }
 <style id="subtitulo">
 body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow Condensed', sans-serif !important; font-weight: 900 !important; font-style: italic !important; font-size: .9rem !important; }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0071e3">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Jpbox">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
 </head>
 <body>
 
@@ -1046,7 +1040,7 @@ function buildUI() {
             <h4 class="sub">Ubicación</h4>
             <div class="grp">
               ${numField('divY', 'Cantidad', 0)}
-              ${numField('divYd', 'Distancia (cm)', 0)}
+              ${numField('divYd', 'Espacio libre (cm, 0 = repartir)', 0)}
               ${numField('divYo', 'Desde el centro (cm)', 0)}
             </div>
             <h4 class="sub" data-sep="Y">Dedos laterales</h4>
@@ -1077,7 +1071,7 @@ function buildUI() {
             <h4 class="sub">Ubicación</h4>
             <div class="grp">
               ${numField('divX', 'Cantidad', 0)}
-              ${numField('divXd', 'Distancia (cm)', 0)}
+              ${numField('divXd', 'Espacio libre (cm, 0 = repartir)', 0)}
               ${numField('divXo', 'Desde el centro (cm)', 0)}
             </div>
             <h4 class="sub" data-sep="X">Dedos laterales</h4>
@@ -1264,15 +1258,11 @@ function dividerPositions(count, spacingMm, innerSpan, cm) {
     const m = getDividerThickness() / 2, p = parseFloat(String(cm).replace(',', '.')) || 0;
     return [Math.min(innerSpan - m, Math.max(m, innerSpan / 2 + p * 10))];
   }
-  const positions = [];
-  if (spacingMm > 0) {
-    const total = (count - 1) * spacingMm;
-    const start = (innerSpan - total) / 2;
-    for (let i = 0; i < count; i++) positions.push(start + i * spacingMm);
-  } else {
-    for (let i = 1; i <= count; i++) positions.push((innerSpan * i) / (count + 1));
-  }
-  return positions;
+  // Las distancias son espacio libre entre caras, descontando el espesor de cada separador
+  const td = getDividerThickness();
+  const hueco = spacingMm > 0 ? spacingMm : (innerSpan - count * td) / (count + 1);
+  const inicio = (innerSpan - count * td - (count - 1) * hueco) / 2 + td / 2;
+  return Array.from({ length: count }, (_, i) => inicio + i * (hueco + td));
 }
 
 function dividerPath(len, h, crossPositions, td, k, isRow) {
@@ -2470,9 +2460,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('resize', spin);
 });
-</script>
-<script>
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
 </html>
