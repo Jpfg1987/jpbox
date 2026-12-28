@@ -3919,5 +3919,32 @@ window.addEventListener('load', () => {
 // Precisión / Paso parte en 1 en las dos pestañas
 window.addEventListener('load', () => applyPrecisionStep(1));
 </script>
+<style id="fila-png-bastidor">
+/* Fila Material + PNG bajo la vista 3D de Bastidores, como en Corte láser */
+body #b-3d.full #b-fila, body #b-3d .b-ctl [data-v="png"] { display: none !important; }
+body #b-fila { margin-top: 8px; }
+@media (max-width: 820px) {
+  body #b-3d #b-fila { padding: 0 10px !important; margin: 6px 0 0 !important; min-height: 0 !important; gap: 10px 8px; font-size: 12.92px !important; }
+  body #b-3d #b-fila select, body #b-3d #b-fila button { height: 28px !important; min-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 12.92px !important; }
+}
+</style>
+<script id="fila-png-bastidor-js">
+window.addEventListener('load', () => {
+  const cont = document.getElementById('b-3d'), modelo = document.getElementById('png').closest('.zm');
+  const fila = modelo.cloneNode(true), material = document.querySelector('#b-form [data-b="mat"]');
+  fila.id = 'b-fila';
+  const lista = fila.querySelector('select'), png = fila.querySelector('button');
+  lista.id = 'b-mat-vista'; lista.innerHTML = material.innerHTML; lista.value = material.value; lista.setAttribute('aria-label', 'Material del bastidor');
+  png.id = 'b-png';
+  cont.querySelector('canvas').after(fila);
+  ['input', 'change'].forEach(n => lista.addEventListener(n, e => {
+    e.stopPropagation();
+    material.value = lista.value;
+    material.dispatchEvent(new Event(n, { bubbles: true }));
+  }));
+  material.addEventListener('change', () => { lista.value = material.value; });
+  png.onclick = () => cont.querySelector('.b-ctl [data-v="png"]').click();
+});
+</script>
 </body>
 </html>
