@@ -741,7 +741,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     <p id="msg" role="status"></p>
     <div id="v3-wrap">
       <button id="ampliar-visor" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="0" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
+      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="24" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
       <button id="cerrar-visor" type="button" aria-label="Cerrar pantalla completa" hidden>✕</button>
       <canvas id="v3" role="img" aria-label="Vista 3D de la caja"></canvas>
       <div id="v3-fallback">No se pudo iniciar la vista 3D en este navegador.</div>
@@ -773,7 +773,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     </div>
     <div class="zm">
       <span>Separar piezas</span>
-      <input id="exp" type="range" min="0" max="60" value="0" aria-label="Separar piezas">
+      <input id="exp" type="range" min="0" max="60" value="24" aria-label="Separar piezas">
     </div>
     <div class="zm">
       <span>Zoom 3D</span>
@@ -967,9 +967,9 @@ const numField = (id, label, val, extra = '', cls = '', withEq = false) => {
 
 function buildUI() {
   $('base').innerHTML =
-    numField('W', 'Ancho (cm)', 15, '', '', true) +
-    numField('D', 'Fondo (cm)', 10, '', '', true) +
-    numField('H', 'Alto (cm)', 8, '', '', true) +
+    numField('W', 'Ancho (cm)', 41, '', '', true) +
+    numField('D', 'Fondo (cm)', 87, '', '', true) +
+    numField('H', 'Alto (cm)', 11, '', '', true) +
     `
     <div class="fld">
       <div class="fld-head">
@@ -982,15 +982,15 @@ function buildUI() {
       </select>
     </div>
     <div id="tc-panel" class="tc-panel" hidden>
-      ${numField('tc', 'Espesor personalizado (mm)', 3)}
+      ${numField('tc', 'Espesor personalizado (mm)', 5.5)}
     </div>
     ` +
     numField('k', 'Kerf (ancho del corte)', 0.15) +
     numField('c', 'Holgura extra', 0) +
     ``;
 
-  $('t').value = '3';
-  $('tc').value = '3';
+  $('t').value = '5.5';
+  $('tc').value = '5.5';
   $('tc_r').value = '3';
 
   $('dirs').innerHTML = [
@@ -1070,23 +1070,23 @@ function buildUI() {
             <div class="div-col-title">Columnas (verticales)</div>
             <h4 class="sub">Ubicación</h4>
             <div class="grp">
-              ${numField('divX', 'Cantidad', 0)}
+              ${numField('divX', 'Cantidad', 3)}
               ${numField('divXd', 'Espacio libre (cm, 0 = repartir)', 0)}
               ${numField('divXo', 'Desde el centro (cm)', 0)}
             </div>
             <h4 class="sub" data-sep="X">Dedos laterales</h4>
             <div class="grp">
-              ${numField('divXn', 'Cantidad', 2)}
-              ${numField('divXs', 'Tamaño (mm, 0 = auto)', 0)}
-              ${numField('divXh', 'Desplazamiento (mm, + sube)', 0)}
+              ${numField('divXn', 'Cantidad', 1)}
+              ${numField('divXs', 'Tamaño (mm, 0 = auto)', 20)}
+              ${numField('divXh', 'Desplazamiento (mm, + sube)', 20)}
               ${numField('divXq', 'Equidistante (mm)', 0)}
             </div>
             <h4 class="sub" data-sep="X">Dedos de abajo</h4>
             <div class="grp">
-              ${numField('divXb', 'Cantidad por tramo', 1)}
-              ${numField('divXbs', 'Tamaño (mm, 0 = auto)', 0)}
+              ${numField('divXb', 'Cantidad por tramo', 3)}
+              ${numField('divXbs', 'Tamaño (mm, 0 = auto)', 50)}
               ${numField('divXbo', 'Desplazamiento (mm)', 0)}
-              ${numField('divXbq', 'Equidistante (mm)', 0)}
+              ${numField('divXbq', 'Equidistante (mm)', 25)}
             </div>
             <h4 class="sub" data-sep="X" data-top="X">Dedos de arriba (tapa)</h4>
             <div class="grp">
