@@ -3951,9 +3951,6 @@ header h1 .marca > span { position: relative; }
 <style id="gato-paseo">
 header h1 .marca > span { z-index: 2; }
 header h1 .gato-suelto { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
-/* halo para distinguir las letras cuando el gato pasa por detrás */
-header h1.paseo .marca > span { text-shadow: 1.5px 0 #fff, -1.5px 0 #fff, 0 1.5px #fff, 0 -1.5px #fff; }
-html.oscuro header h1.paseo .marca > span { text-shadow: 1.5px 0 #000, -1.5px 0 #000, 0 1.5px #000, 0 -1.5px #000; }
 .gato-suelto .pata { transform-box: view-box; animation: zancada .42s ease-in-out infinite alternate; }
 .gato-suelto .pata.b { animation-delay: -.42s; }
 @keyframes zancada { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
@@ -3974,6 +3971,8 @@ html.oscuro header h1.paseo .marca > span { text-shadow: 1.5px 0 #000, -1.5px 0 
 @keyframes galope-lomo { from { transform: translateY(-3.5px) rotate(-5deg) scaleX(1.07); } to { transform: translateY(.5px) rotate(4deg) scaleX(.95); } }
 @keyframes estela { from { opacity: .25; transform: translateX(2px); } to { opacity: .8; transform: translateX(-3px); } }
 header h1 .logo > .presa { animation: none; }
+header h1 .marca { cursor: pointer; }
+.gato-pista .gato-suelto.quieto .pata, .gato-pista .gato-suelto.quieto .tronco { animation: none; }
 .gato-pista .gato-suelto { position: absolute; left: 0; top: 0; overflow: visible; }
 .gato-pista .raton { position: absolute; left: 0; top: 0; overflow: visible; }
 .gato-pista .raton .paso { transform-box: view-box; animation: zancada .09s ease-in-out infinite alternate; }
@@ -4012,6 +4011,8 @@ window.addEventListener('load', () => {
     '<circle cx="31" cy="8" r="4" fill="#8b8d94"/><circle cx="31.3" cy="8.2" r="2.2" fill="#f2a0ae"/>' +
     '<path d="M35 11.5l3 3M38 11.5l-3 3" stroke="#16161a" stroke-width="1.2"/><circle cx="43" cy="15" r="1.5" fill="#f2788f"/>' +
     '<path d="M17 19v4M25 19v4" stroke="#f2a0ae" stroke-width="2" stroke-linecap="round"/>';
+  window.gatoCuerpo = CUERPO;
+  window.gatoPartes = gato;
   logo.addEventListener('pointerdown', e => e.stopPropagation());
   logo.addEventListener('click', e => {
     e.stopPropagation();
@@ -4023,7 +4024,7 @@ window.addEventListener('load', () => {
     // pista fija: el gato puede salir de la pantalla sin generar desplazamiento
     const pista = document.createElement('div');
     pista.className = 'gato-pista';
-    pista.style.height = `${titulo.closest('header').getBoundingClientRect().bottom + 14}px`;
+    pista.style.height = `${titulo.closest('header').getBoundingClientRect().bottom + 70}px`;
     const suelto = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     suelto.setAttribute('class', 'gato-suelto');
     suelto.setAttribute('viewBox', '0 0 64 40');
@@ -4048,22 +4049,35 @@ window.addEventListener('load', () => {
     const suelo = m.bottom - alto + 1, pie = l.right - 8;
     // cada tramo: [duración, x, y, escalaX, escalaY, giro, visible]
     const salto = (cajaX + pie) / 2 + 4;
+    const borde = l.top + l.height * 19 / 32;                         // borde superior de la caja
+    // recorrido de la persecución y punto del salto para atrapar al ratón
+    const desde = pie + 4, hasta = pantalla + 24;
+    const ritmo = Math.min(2400, Math.max(1000, (pantalla - pie) * 3.2)) / (hasta - desde);   // ms por píxel
+    const xj = Math.max(desde + 60, pantalla * 0.76 - ancho - 90);    // despega antes del final
+    const xl = Math.min(pantalla - ancho - 6, xj + 150);              // cae sobre el ratón, aún en pantalla
+    // corren apoyados en el borde inferior de la barra y saltan hacia arriba
+    const baja = Math.max(0, titulo.closest('header').getBoundingClientRect().bottom - m.bottom - 2);
     const tramos = [
-      [0, cajaX, cajaY + 7, 0.4, 0.4, 0, 0],
-      [640, cajaX, cajaY + 7, 0.5, 0.5, 0, 0],       // en la caja: ve pasar al ratón
-      [120, cajaX, cajaY + 3, 0.8, 0.6, 0, 1],       // toma impulso
-      [200, salto, cajaY + 2, 0.92, 1.12, -28, 1],   // gran salto estirado
-      [190, pie - 4, suelo - 8, 1.08, 0.98, 24, 1],  // cae de cabeza
-      [90, pie, suelo + 1, 1.18, 0.76, 4, 1],        // se amortigua
-      [100, pie + 4, suelo - 2, 0.95, 1.06, -5, 1],
-      [Math.min(2400, Math.max(1000, (pantalla - pie) * 3.2)), pantalla + 24, suelo, 1, 1, 0, 1], // persigue
+      [0, cajaX - 9, borde + 2, 0.72, 0.72, -22, 0],                        // agachado dentro de la caja
+      [640, cajaX - 9, borde + 2, 0.72, 0.72, -22, 1],
+      [300, cajaX - 9, borde - alto * 0.52, 0.74, 0.74, -14, 1, 'cubic-bezier(.3,1.3,.6,1)'],   // asoma la cabeza
+      [180, cajaX - 8, borde - alto * 0.36, 0.78, 0.7, -26, 1],              // se recoge
+      [230, salto - 6, borde - alto * 0.98, 0.94, 0.98, -30, 1, 'cubic-bezier(.2,.6,.5,1)'],    // salta por sobre el borde
+      [210, pie - 3, suelo, 1.02, 0.98, 22, 1, 'cubic-bezier(.5,0,.85,.5)'], // cae sobre las patas delanteras
+      [130, pie + 4, suelo + 1, 1.08, 0.88, 0, 1],                           // apoya las traseras y sigue
+      [(xj - desde) * ritmo, xj, suelo + baja, 1, 1, 0, 1],        // persigue, bajando de la barra
+      [(xl - xj) * ritmo / 2, xj + (xl - xj) * 0.5, suelo + baja, 0.86, 0.8, -18, 1],  // salta estirado
+      [(xl - xj) * ritmo / 2, xl, suelo + baja, 1, 1, 24, 1],                  // cae en picada
+      [100, xl + 18, suelo + baja + 2, 1.14, 0.82, 5, 1],          // lo atrapa sin frenar
+      [80, xl + 32, suelo + baja, 1, 1, -3, 1],
+      [(hasta - xl - 32) * ritmo, hasta, suelo + baja, 1, 1, 0, 1], // sigue corriendo con la presa
       [1, -ancho - 24, suelo, 1, 1, 0, 1],
       [380, -ancho - 24, suelo, 1, 1, 0, 1],         // vuelve por la izquierda con su presa
       [620, -14, suelo, 1, 1, 0, 1],
       [220, -10, suelo + 3, 1.1, 0.8, 8, 1],         // se agazapa
-      [260, cajaX - 6, cajaY - 6, 0.92, 1.06, -20, 1],
-      [250, cajaX, cajaY + 1, 0.66, 0.66, 26, 1],
-      [130, cajaX, cajaY + 9, 0.4, 0.4, 8, 1]        // se mete en la caja
+      [270, cajaX - 7, borde - alto * 0.98, 0.92, 0.98, -16, 1, 'cubic-bezier(.2,.6,.5,1)'],    // salta sobre la caja
+      [220, cajaX - 2, borde - alto * 0.5, 0.78, 0.82, 44, 1, 'cubic-bezier(.5,0,.9,.6)'],      // entra de cabeza
+      [190, cajaX + 3, borde + 6, 0.7, 0.7, 62, 1]                          // desaparece dentro
     ];
     const suma = n => tramos.slice(0, n).reduce((t, q) => t + q[0], 0);
     const total = suma(tramos.length);
@@ -4071,7 +4085,8 @@ window.addEventListener('load', () => {
     const vuelo = suelto.animate(tramos.map(([d, x, y, ex, ey, giro, ver]) => {
       t += d;
       return { offset: Math.min(1, t / total), opacity: ver, transform: `translate(${x}px, ${y}px) rotate(${giro}deg) scale(${ex}, ${ey})` };
-    }), { duration: total, easing: 'linear', fill: 'forwards' });
+    }).map((k, i) => (tramos[i + 1]?.[7] ? { ...k, easing: tramos[i + 1][7] } : k)), { duration: total, easing: 'linear', fill: 'forwards' });
+    window.dentroDeCaja(pista, suelto, borde, total, suma(4), suma(5), suma(18), suma(19));
     // aviso: la caja tiembla, el gato se asoma atento y aparece un "!"
     logo.animate([0, -7, 7, -6, 6, -3, 0].map(g => ({ transform: `rotate(${g}deg)` })), { duration: 380, delay: 160 });
     gato.forEach(el => el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(2px)', offset: 0.25 }, { transform: 'translateY(-3.5px)', offset: 0.55 }, { transform: 'translateY(-3.5px)' }], { duration: 640, easing: 'ease-out' }));
@@ -4087,31 +4102,123 @@ window.addEventListener('load', () => {
       p.animate([{ transform: 'translate(0, 0) scale(.5)', opacity: 0.9 }, { transform: `translate(${lado * 18}px, ${-4 - Math.abs(lado) * 6}px) scale(1.3)`, opacity: 0 }], { duration: 340, delay: cuando });
     });
     polvo(l.left + l.width / 2, l.top + l.height * 0.55, suma(3));   // al despegar
-    polvo(pie + ancho / 2, m.bottom - 4, suma(5));                    // al caer
+    polvo(pie + ancho / 2, m.bottom - 4, suma(6));                    // al caer
+    gato.forEach(el => el.animate([{ transform: 'translateY(-3.5px)' }, { transform: 'translateY(7px)' }], { delay: suma(2) - 150, duration: 150, easing: 'ease-in', fill: 'forwards' }));
     setTimeout(() => {
-      gato.forEach(el => { el.style.visibility = 'hidden'; });
+      gato.forEach(el => { el.style.visibility = 'hidden'; el.getAnimations().forEach(a => a.cancel()); });
       logo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12, .82)' }, { transform: 'scale(.94, 1.08)' }, { transform: 'scale(1)' }], { duration: 320 });
     }, suma(2));
-    setTimeout(() => suelto.querySelector('.boca').setAttribute('opacity', '1'), suma(9));
+    setTimeout(() => {                                               // ya lo tiene en el hocico
+      suelto.querySelector('.boca').setAttribute('opacity', '1');
+      raton.style.visibility = 'hidden';
+    }, suma(10));
+    polvo(xl + ancho / 2, m.bottom - 4 + baja, suma(10));
+    // al atraparlo, el gato bota los botones: caen y se quiebran en el suelo; se reponen cuando vuelve
+    const rotos = [], piezas = document.createElement('div');
+    piezas.className = 'botones-rotos';
+    piezas.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;z-index:1150;pointer-events:none';
+    document.body.append(piezas);
+    // copia fiel del botón (con sus estilos ya calculados) para partirla en dos
+    const copiar = origen => {
+      const copia = origen.cloneNode(true);
+      const de = [origen, ...origen.querySelectorAll('*')], a = [copia, ...copia.querySelectorAll('*')];
+      de.forEach((el, i) => {
+        const cs = getComputedStyle(el);
+        a[i].style.cssText = [...cs].map(p => `${p}:${cs.getPropertyValue(p)}`).join(';');
+        a[i].removeAttribute('id');
+        a[i].style.animation = a[i].style.transition = 'none';
+      });
+      return copia;
+    };
+    const quebrar = (boton, r, dx, y) => {
+      const base = copiar(boton), borde = getComputedStyle(boton).borderTopColor;
+      // grieta en zigzag por el medio
+      const grieta = [[52, -30], [43, 22], [57, 46], [41, 72], [51, 130]];
+      const mitades = [-1, 1].map(lado => {
+        const mitad = base.cloneNode(true);
+        const orilla = lado < 0 ? -10 : 110;
+        Object.assign(mitad.style, { position: 'fixed', left: `${r.left + dx}px`, top: `${y - r.height / 2}px`, width: `${r.width}px`, height: `${r.height}px`,
+          margin: '0', opacity: '1', transform: 'none', clipPath: `polygon(${orilla}% -30%, ${grieta.map(([x, v]) => `${x}% ${v}%`).join(', ')}, ${orilla}% 130%)` });
+        piezas.append(mitad);
+        const fin = `translate(${lado * 10}px, 4px) rotate(${lado * 13}deg)`;
+        mitad.animate([{ transform: 'translate(0, 0) rotate(0deg)' }, { transform: `translate(${lado * 8}px, -7px) rotate(${lado * 7}deg)`, offset: 0.4 }, { transform: fin }],
+          { duration: 380, easing: 'ease-in-out', fill: 'forwards' });
+        return mitad;
+      });
+      // astillas que saltan con el golpe y quedan en el suelo
+      const astillas = [...Array(8)].map((_, i) => {
+        const e = document.createElement('i'), lado = i % 2 ? 1 : -1;
+        const x = r.left + dx + r.width / 2, t = 4 + (i % 3) * 2;
+        e.style.cssText = `position:fixed;left:${x - t / 2}px;top:${y - t / 2}px;width:${t}px;height:${t}px;background:${borde};clip-path:polygon(50% 0,100% 100%,0 70%)`;
+        piezas.append(e);
+        const lejos = lado * (6 + i * 4), piso = r.height / 2 - 1 + (i % 3) * 2;
+        e.animate([{ transform: 'translate(0, 0) rotate(0deg)' }, { transform: `translate(${lejos * 0.6}px, ${-10 - i * 2}px) rotate(${lado * 160}deg)`, offset: 0.4 }, { transform: `translate(${lejos}px, ${piso}px) rotate(${lado * 300}deg)` }],
+          { duration: 480, easing: 'ease-in-out', fill: 'forwards' });
+        return e;
+      });
+      return [...mitades, ...astillas];
+    };
+    ['modo-btn', 'tema'].forEach((id, i) => {
+      const boton = document.getElementById(id);
+      if (!boton) return;
+      const r = boton.getBoundingClientRect();
+      const choque = suma(10) + Math.max(i * 90, (r.left - ancho - xl - 32) * ritmo);   // cuando el gato llega a él
+      const lado = i ? 1 : -1;
+      const y = titulo.closest('header').getBoundingClientRect().bottom + 22;           // el suelo, bajo la barra
+      const piso = y - (r.top + r.height / 2), x = lado * (i ? 6 : 10);
+      const caida = boton.animate([
+        { offset: 0, transform: 'translate(0, 0) rotate(0deg)', easing: 'ease-out' },
+        { offset: 0.3, transform: `translate(${lado * 4}px, -9px) rotate(${lado * 14}deg)`, easing: 'cubic-bezier(.5,0,1,.6)' },
+        { offset: 1, transform: `translate(${x}px, ${piso}px) rotate(0deg)` }
+      ], { delay: choque, duration: 480, fill: 'forwards' });
+      const roto = { boton, caida };
+      roto.reloj = setTimeout(() => {
+        roto.trozos = quebrar(boton, r, x, y);
+        roto.oculto = boton.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: 'forwards' });
+      }, choque + 480);
+      rotos.push(roto);
+    });
+    const levantar = () => {
+      rotos.forEach(({ boton, caida, oculto, trozos, reloj }, i) => {
+        clearTimeout(reloj);
+        caida.cancel();
+        oculto?.cancel();
+        trozos?.forEach(t => t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }));
+        boton.animate([                                          // cae uno nuevo desde arriba
+          { transform: 'translateY(-60px)', opacity: 0, easing: 'ease-in' },
+          { transform: 'translateY(0)', opacity: 1, offset: 0.7, easing: 'ease-out' },
+          { transform: 'translateY(-6px)', offset: 0.85, easing: 'ease-in' },
+          { transform: 'translateY(0)', opacity: 1 }
+        ], { delay: i * 120, duration: 560, fill: 'backwards' });
+      });
+      setTimeout(() => piezas.remove(), 320);
+    };
+    // arco del salto: sube frenando y cae acelerando (se suma al recorrido)
+    suelto.animate([
+      { translate: '0px 0px', easing: 'cubic-bezier(.2,.6,.45,1)' },
+      { translate: '0px -22px', easing: 'cubic-bezier(.55,0,.8,.4)' },
+      { translate: '0px 0px' }
+    ], { delay: suma(8), duration: suma(10) - suma(8) });
     // el ratón entra por la izquierda, va siempre adelante y escapa por la derecha
-    const salida = suma(7), carrera = tramos[7][0];
+    const salida = suma(7);
     const piso = m.bottom - 13 + 1;
     const huye = (cuando, x, dy = 0) => ({ offset: cuando / total, transform: `translate(${x}px, ${piso + dy}px)` });
-    // huye con ventaja y, llegando al borde derecho, el gato lo va alcanzando
-    const desde = pie + 4, hasta = pantalla + 24;                       // recorrido del gato
-    const gatoEn = f => desde + (hasta - desde) * f;
-    const k = Math.min(0.9, Math.max(0.55, (pantalla - 95 - desde) / (hasta - desde)));
+    // huye con ventaja sin detenerse nunca; desde la mitad de la pantalla (antes si es angosta)
+    // el gato le recorta distancia y lo atrapa al vuelo
+    const mitad = Math.max(desde, Math.min(pantalla / 2 - ancho / 2, xl - 270));
     raton.animate([
-      huye(0, -34), huye(260, l.left + 4, -2), huye(salida, pie + 118),
-      huye(salida + carrera * k * 0.55, gatoEn(k * 0.55) + 112),
-      huye(salida + carrera * k, gatoEn(k) + 58, -3),
-      huye(salida + carrera, hasta + 46), huye(total, hasta + 46)
+      huye(0, -34), huye(260, l.left + 4, -2), huye(salida, pie + 142),
+      huye(salida + (mitad - desde) * ritmo, mitad + 136, baja * (mitad - desde) / (xj - desde)),
+      huye(suma(8), xj + 88, baja),                                  // sigue corriendo mientras el gato salta
+      huye(suma(10), xl + 36, baja),
+      huye(suma(11), xl + 56, baja), huye(total, xl + 56, baja)
     ], { duration: total, easing: 'linear', fill: 'forwards' });
-    const inicio = suma(7), fin = suma(11);
+    const inicio = suma(7), fin = suma(16);
     setTimeout(() => suelto.classList.add('corre'), inicio);
     setTimeout(() => suelto.classList.remove('corre'), fin);
     vuelo.onfinish = () => {
       pista.remove();
+      levantar();
       gato.forEach(el => {
         el.style.visibility = '';
         el.animate([{ transform: el.tagName === 'ellipse' ? 'translateY(3px)' : 'translateY(7px)' }, { transform: 'translateY(-1.2px)', offset: 0.7 }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out' });
@@ -4130,6 +4237,163 @@ window.addEventListener('load', () => {
       };
       gato.forEach(el => el.animate([0, 1.3, 0, 1.3, 0, 1.1, 0].map(y => ({ transform: `translateY(${y}px)` })), { duration: 800, delay: 920 + 0 }));
     };
+  });
+});
+</script>
+<script id="gato-dentro-caja">
+// Mientras el gato está dentro de la caja no se ve nada de él bajo el borde: así sale y entra de verdad
+window.dentroDeCaja = (pista, gatoEl, borde, total, salta, sale, entra, dentro) => {
+  const marco = document.createElement('div');
+  marco.className = 'gato-marco';
+  marco.style.cssText = 'position:absolute;inset:0';
+  gatoEl.replaceWith(marco);
+  if (!marco.isConnected) pista.append(marco);
+  marco.append(gatoEl);
+  // dentro de la caja solo se ve lo que queda sobre su boca (ni la cola por los lados ni nada bajo el borde)
+  const c = document.querySelector('header h1 .logo').getBoundingClientRect(), ancho = document.documentElement.clientWidth;
+  const corte = `inset(0px ${ancho - c.left - c.width * 29 / 32}px ${Math.max(0, parseFloat(pista.style.height) - borde)}px ${Math.max(0, c.left + c.width * 3 / 32)}px)`;
+  const libre = 'inset(-60px 0px -60px 0px)';
+  const bajo = `inset(-60px 0px ${Math.max(0, parseFloat(pista.style.height) - borde)}px 0px)`;   // saltando: solo tapa lo de abajo
+  marco.animate([[0, corte], [salta, corte], [salta, bajo], [sale, bajo], [sale, libre], [entra, libre], [entra, bajo], [dentro, bajo], [dentro, corte], [total, corte]]
+    .map(([t, c]) => ({ offset: Math.min(1, t / total), clipPath: c })), { duration: total, fill: 'forwards' });
+};
+</script>
+<script id="gato-zarpazo">
+// Al presionar "Jpbox": sale de la caja, camina lento, araña rápido, mira enojado a la cámara y vuelve
+window.addEventListener('load', () => {
+  const titulo = document.querySelector('header h1'), logo = titulo?.querySelector('.logo'), marca = titulo?.querySelector('.marca');
+  if (!logo || !marca) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  marca.addEventListener('click', () => {
+    if (!window.gatoCuerpo || titulo.classList.contains('paseo') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    titulo.classList.add('paseo');
+    logo.querySelector('.presa')?.remove();
+    const l = logo.getBoundingClientRect(), m = marca.getBoundingClientRect();
+    const ancho = 52, alto = ancho * 40 / 64;
+    const pista = document.createElement('div');
+    pista.className = 'gato-pista';
+    pista.style.height = `${titulo.closest('header').getBoundingClientRect().bottom + 24}px`;
+    const dibujo = (w, h, caja, contenido) => {
+      const e = document.createElementNS(NS, 'svg');
+      e.setAttribute('viewBox', caja); e.setAttribute('width', w); e.setAttribute('height', h);
+      e.setAttribute('aria-hidden', 'true'); e.innerHTML = contenido;
+      e.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
+      pista.append(e); return e;
+    };
+    // brazo que da el zarpazo: nace en el pecho, con pata blanca y garras
+    const brazo = '<g class="brazo" opacity="0" style="transform-box:view-box;transform-origin:42px 27px">' +
+      '<path d="M42 27Q52 25 62 27" stroke="#16161a" stroke-width="6.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M61 22.500C68 21 72 24 72 27.500S68 33 61 31.500C58.500 29 58.500 25 61 22.500z" fill="#fff" stroke="#16161a" stroke-width="1"/>' +
+      '<path d="M71 23q3.500-.5 3.500 2M72.500 27.500q3.500 0 3 2.500M70.500 31.500q3.500 1 2 3.500" stroke="#6e6e73" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>';
+    // la otra pata (la del lado de atrás): algo más clara y dibujada detrás del cuerpo
+    const brazoAtras = brazo.replace('class="brazo"', 'class="brazo2"').replace('42px 27px', '45px 26px').replace('M42 27Q52 25 62 27', 'M45 26Q54 24 62 27')
+      .replace('stroke="#16161a" stroke-width="6.5"', 'stroke="#4a4a55" stroke-width="6.5"').replace('fill="#fff" stroke="#16161a"', 'fill="#e5e5ea" stroke="#4a4a55"');
+    const enojado = '<g class="frente" opacity="0" style="transform-box:view-box;transform-origin:49px 16px">' +
+      '<path d="M37 14L36 0L44.500 6Q49 4.500 53.500 6L62 0L61 14C63.500 23 57 29 49 29S34.500 23 37 14z" fill="#16161a" stroke="#fff" stroke-width=".8"/>' +
+      '<path d="M38.500 4L43 7.500L39 10zM59.500 4L55 7.500L59 10z" fill="#f2788f"/>' +
+      '<path d="M49 12C47.500 17 41 18 41 22.500C42 29.500 56 29.500 57 22.500C57 18 50.500 17 49 12z" fill="#fff"/>' +
+      '<path d="M40 12.500L47 15.500C46.500 19 40.500 18.500 40 12.500zM58 12.500L51 15.500C51.500 19 57.500 18.500 58 12.500z" fill="#ffd43b"/>' +
+      '<path d="M44.200 14.800v2.800M53.800 14.800v2.800" stroke="#16161a" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M39 10.500L47.500 15M59 10.500L50.500 15" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="M47.500 19.500h3L49 21.300z" fill="#f2788f"/>' +
+      '<path d="M45 26.500Q49 21.500 53 26.500Q49 25 45 26.500z" fill="#7a1f2b"/><path d="M46.600 24.800l.7 1.900.9-2.200zM51.400 24.800l-.7 1.900-.9-2.200z" fill="#fff"/>' +
+      '<path d="M41 22l-8-2M41 24l-7.500 1M57 22l8-2M57 24l7.500 1" stroke="#8e8e93" stroke-width=".6" fill="none"/>' +
+      '<path d="M63 1q2.500 2.500 0 5M69 1q-2.500 2.500 0 5M63.500 0q2.500 2.500 5 0M63.500 7q2.500-2.500 5 0" stroke="#ff453a" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>';
+    const gatoS = dibujo(ancho, alto, '0 0 64 40', brazoAtras + window.gatoCuerpo + brazo + enojado);
+    gatoS.setAttribute('class', 'gato-suelto quieto');
+    const cajaX = l.left + l.width / 2 - ancho / 2, cajaY = l.top + l.height / 2 - alto / 2;
+    const inicio = cajaX + 28, px = l.left + 46, suelo = m.bottom - alto + 3;   // cae, camina y se planta
+    const borde = l.top + l.height * 19 / 32;                                   // borde superior de la caja
+    // [ms, x, y, escalaX, escalaY, giro, visible]
+    const tramos = [
+      [0, cajaX - 9, borde + 2, 0.72, 0.72, -20, 0],                        // agachado dentro de la caja
+      [460, cajaX - 9, borde - alto * 0.52, 0.74, 0.74, -12, 1, 'cubic-bezier(.3,1.25,.6,1)'],  // asoma despacio la cabeza
+      [420, cajaX + 6, borde - alto * 0.98, 0.94, 0.98, -30, 1, 'cubic-bezier(.45,-.35,.5,1)'], // se recoge y salta
+      [360, inicio - 2, suelo, 1.02, 0.98, 20, 1, 'cubic-bezier(.5,0,.85,.5)'],                 // cae de manos
+      [240, inicio, suelo + 1, 1.06, 0.9, 0, 1],                             // apoya las traseras
+      [1500, px, suelo, 1, 1, 0, 1],                     // camina lentamente
+      [170, px - 3, suelo, 0.96, 1.02, -9, 1],           // toma impulso
+      [70, px + 8, suelo, 1.08, 0.96, 9, 1],             // zarpazo rápido
+      [70, px + 6, suelo, 1.04, 0.98, 6, 1],
+      [110, px - 3, suelo, 0.96, 1.02, -9, 1],
+      [70, px + 8, suelo, 1.08, 0.96, 9, 1],             // otro, con la otra pata
+      [190, px + 5, suelo, 1.02, 1, 4, 1],
+      [180, px, suelo, 1, 1, 0, 1],                      // se vuelve hacia la cámara
+      [1150, px, suelo, 1, 1, 0, 1],                     // mira enojado
+      [320, px, suelo, -1, 1, 0, 1],                     // se da vuelta
+      [1500, cajaX + 24, suelo, -1, 1, 0, 1],            // regresa caminando lentamente
+      [260, cajaX + 24, suelo + 3, -1.08, 0.84, 6, 1],   // se agazapa mirando la caja
+      [290, cajaX + 7, borde - alto * 0.98, -0.92, 0.98, 18, 1, 'cubic-bezier(.2,.6,.5,1)'],    // salta sobre ella
+      [240, cajaX + 2, borde - alto * 0.5, -0.78, 0.82, -44, 1, 'cubic-bezier(.5,0,.9,.6)'],    // entra de cabeza
+      [200, cajaX - 3, borde + 6, -0.7, 0.7, -62, 1]     // desaparece dentro
+    ];
+    const suma = n => tramos.slice(0, n).reduce((t, q) => t + q[0], 0);
+    const total = suma(tramos.length);
+    let t = 0;
+    gatoS.animate(tramos.map(([d, x, y, ex, ey, giro, ver]) => {
+      t += d;
+      return { offset: Math.min(1, t / total), opacity: ver, transform: `translate(${x}px, ${y}px) rotate(${giro}deg) scale(${ex}, ${ey})` };
+    }).map((k, i) => (tramos[i + 1]?.[7] ? { ...k, easing: tramos[i + 1][7] } : k)), { duration: total, easing: 'linear', fill: 'forwards' });
+    const g1 = suma(8), g2 = suma(11);   // instantes de los dos zarpazos
+    const pose = (ms, giro, largo, opacity = 1) => ({ offset: ms / total, opacity, transform: `rotate(${giro}deg) scaleX(${largo})` });
+    // primer zarpazo con la pata de adelante, segundo con la otra
+    gatoS.querySelector('.brazo').animate([
+      pose(0, 10, 0.4, 0), pose(g1 - 220, 10, 0.4, 0), pose(g1 - 200, 10, 0.6),
+      pose(g1 - 80, -52, 0.95), pose(g1, 24, 1.25), pose(g1 + 70, 18, 1.1),
+      pose(g1 + 130, 30, 0.4, 0), pose(total, 30, 0.4, 0)
+    ], { duration: total, easing: 'linear' });
+    gatoS.querySelector('.brazo2').animate([
+      pose(0, 10, 0.4, 0), pose(g2 - 170, 10, 0.4, 0), pose(g2 - 150, 10, 0.6),
+      pose(g2 - 70, -56, 1.15), pose(g2, 24, 1.45), pose(g2 + 110, 18, 1.3),
+      pose(g2 + 190, 24, 0.4, 0), pose(total, 24, 0.4, 0)
+    ], { duration: total, easing: 'linear' });
+    const ventana = (el, a, b, dentro, fuera) => el?.animate([
+      { offset: 0, opacity: fuera }, { offset: a / total, opacity: fuera }, { offset: a / total, opacity: dentro },
+      { offset: b / total, opacity: dentro }, { offset: b / total, opacity: fuera }, { offset: 1, opacity: fuera }
+    ], { duration: total });
+    // la pata que araña deja de apoyarse en el suelo
+    ventana(gatoS.querySelector('.pata.b.del'), g1 - 200, g1 + 130, 0, 1);
+    ventana(gatoS.querySelector('.pata.a.del'), g2 - 150, g2 + 190, 0, 1);
+    // mira a la cámara: la cabeza de perfil se cambia por la de frente, que tirita de rabia
+    const mira = suma(12), deja = suma(14) - 60;
+    ventana(gatoS.querySelector('path[d^="M38.5 12"]')?.parentNode, mira, deja, 0, 1);
+    const frente = gatoS.querySelector('.frente');
+    ventana(frente, mira, deja, 1, 0);
+    frente.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.3)', offset: 0.18 }, { transform: 'scale(1.22)', offset: 0.28 },
+      ...[...Array(9)].map((_, i) => ({ transform: `translateX(${i % 2 ? 1 : -1}px) scale(1.24)`, offset: 0.34 + i * 0.06 })),
+      { transform: 'scale(1.2)' }], { delay: mira, duration: deja - mira });
+    // dos arañazos cruzados en X sobre las letras
+    const cx = m.width * 0.52;
+    const marcas = dibujo(m.width, 40, `0 0 ${m.width} 40`, ['', ''].map((_, n) => [0, 1, 2].map(i => {
+      const x = cx - 22 + i * 9;
+      const d = n ? `M${x + 26} 4q-7 20 -26 31` : `M${x} 4q19 11 26 31`;
+      return `<path data-n="${n}" d="${d}" stroke="#ff453a" stroke-width="${i === 1 ? 3 : 2.4}" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1.02"/>`;
+    }).join('')).join(''));
+    marcas.style.left = `${m.left}px`; marcas.style.top = `${m.top + m.height / 2 - 20}px`;
+    [...marcas.children].forEach((r, i) => r.animate([{ strokeDashoffset: 1.02 }, { strokeDashoffset: 0 }],
+      { duration: 60, delay: (r.dataset.n === '1' ? g2 : g1) - 35 + (i % 3) * 12, fill: 'forwards' }));
+    marcas.animate([{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 2700, delay: g1 - 60, fill: 'both' });
+    pista.append(gatoS);
+    document.body.append(pista);
+    window.dentroDeCaja(pista, gatoS, borde, total, suma(2), suma(3), suma(18), suma(19));
+    const enCaja = [...logo.children].filter(e => !e.matches('rect, g, clipPath, defs') && !/M6 19/.test(e.getAttribute('d') || ''));
+    const partes = window.gatoPartes?.length ? window.gatoPartes : enCaja;
+    partes.forEach(e => e.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(7px)' }], { duration: 170, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(() => partes.forEach(e => { e.style.visibility = 'hidden'; e.getAnimations().forEach(a => a.cancel()); }), 180);
+    setTimeout(() => gatoS.classList.remove('quieto'), suma(5));    // mueve las patas al caminar
+    setTimeout(() => gatoS.classList.add('quieto'), suma(6));
+    setTimeout(() => gatoS.classList.remove('quieto'), suma(15));   // y al volver
+    setTimeout(() => gatoS.classList.add('quieto'), suma(16));
+    setTimeout(() => {
+      partes.forEach(e => {
+        e.style.visibility = '';                          // vuelve a asomarse desde el fondo de la caja
+        e.animate([{ transform: 'translateY(7px)' }, { transform: 'translateY(-1.2px)', offset: 0.7 }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out' });
+      });
+      logo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12, .82)' }, { transform: 'scale(.94, 1.08)' }, { transform: 'scale(1)' }], { duration: 300 });
+      gatoS.remove();
+      titulo.classList.remove('paseo');
+    }, total + 60);
+    setTimeout(() => pista.remove(), total + 450);
   });
 });
 </script>
