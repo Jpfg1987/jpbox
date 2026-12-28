@@ -720,8 +720,8 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     <div class="prec-bar">
       <strong>Precisión / Paso</strong>
       <div class="prec-btns" id="prec-btns">
-        <button type="button" class="prec-btn" data-step="1">1</button>
-        <button type="button" class="prec-btn active" data-step="0.1">0.1</button>
+        <button type="button" class="prec-btn active" data-step="1">1</button>
+        <button type="button" class="prec-btn" data-step="0.1">0.1</button>
         <button type="button" class="prec-btn" data-step="0.01">0.01</button>
       </div>
     </div>
@@ -850,7 +850,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
 const $ = id => document.getElementById(id);
 const v = id => $(id).value;
 
-let activeStep = 0.1;
+let activeStep = 1;
 
 function getThickness() {
   return parseFloat(v('tc')) || 0;
@@ -3914,6 +3914,10 @@ window.addEventListener('load', () => {
   // refleja el zoom hecho con la rueda o los dedos
   ['click', 'wheel', 'pointerup', 'pointermove'].forEach(n => cont.addEventListener(n, () => requestAnimationFrame(() => pares.forEach(([b, c]) => { b.value = c.value; })), { passive: true }));
 });
+</script>
+<script id="paso-inicial">
+// Precisión / Paso parte en 1 en las dos pestañas
+window.addEventListener('load', () => applyPrecisionStep(1));
 </script>
 </body>
 </html>
