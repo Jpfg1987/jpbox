@@ -695,7 +695,13 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
 <header>
   <h1><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><path d="M8.5 19V5.5l5 4.3h5l5-4.3V19z" fill="#16161a"/><path d="M10 8l2.6 2.3L10 12zM22 8l-2.6 2.3L22 12z" fill="#f2788f"/><path d="M16 11.500c-.6 2.500-1.4 3.300-3.6 4.500-1.6 1-.9 3 .8 3h5.6c1.7 0 2.4-2 .8-3-2.2-1.200-3-2-3.600-4.500z" fill="#fff"/><circle cx="12.700" cy="13.400" r="1.600" fill="#ffd43b"/><circle cx="19.300" cy="13.400" r="1.600" fill="#ffd43b"/><circle cx="12.700" cy="13.400" r=".7" fill="#16161a"/><circle cx="19.300" cy="13.400" r=".7" fill="#16161a"/><path d="M14.900 15.600h2.200L16 16.900z" fill="#f2788f"/><path d="M6 19h20v8.500H6z" fill="#e0ad6b"/><path d="M6 19l-3-3h7l3 3zM26 19l3-3h-7l-3 3z" fill="#f3cf98"/><ellipse cx="11.500" cy="19.500" rx="2.300" ry="1.700" fill="#fff"/><ellipse cx="20.500" cy="19.500" rx="2.300" ry="1.700" fill="#fff"/></svg>Jpbox</h1>
   <div style="display:flex;align-items:center;gap:12px">
-    <span class="subtitle">Corte láser</span>
+    <div class="modo">
+    <button id="modo-btn" class="subtitle" type="button" aria-haspopup="true" aria-expanded="false"><span id="modo-txt">Corte láser</span><svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="modo-menu" hidden>
+      <button type="button" data-modo="laser" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M12 12l-3 3M12 12l3 3M4 20h16M7 17l-2-1M17 17l2-1"/></svg><span>Corte Láser</span></button>
+      <button type="button" data-modo="bastidor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM9 5v14M15 5v14"/></svg><span>Bastidores</span></button>
+    </div>
+  </div>
   </div>
 </header>
 
@@ -2545,6 +2551,622 @@ html.oscuro button.primary { background: #0071e3 !important; color: #fff !import
   pintar();
   (cab.querySelector('.subtitle')?.parentElement || cab).append(b);
   new ResizeObserver(() => raiz.style.setProperty('--cab', cab.offsetHeight + 'px')).observe(cab);
+})();
+</script>
+<style id="bastidores">
+body #bastidor summary { font-family: JpDinBold, 'DIN Offc Cond', 'Barlow Condensed', sans-serif !important; font-style: italic !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+body #bastidor details[open] > summary { color: #0071e3; }
+html.oscuro #bastidor .panel, html.oscuro #modo-menu, html.oscuro #modo-btn { background: var(--card) !important; color: var(--fg) !important; border-color: var(--line) !important; }
+html.oscuro #modo-menu button { color: var(--fg); }
+html.oscuro #modo-menu button:hover { background: #3a3a3c; }
+html.oscuro #b-form input, html.oscuro #b-form select { background: #1c1c1e !important; color: var(--fg) !important; border-color: var(--line) !important; }
+html.oscuro #b-svg text.cota { fill: #f5f5f7; }
+#b-form input, #b-form select { height: 36px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+html.oscuro #b-pdf { background: #f5f5f7; color: #1d1d1f; }
+.modo { position: relative; }
+#modo-btn { width: auto; min-height: 0; padding: 6px 14px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #1d1d1f; cursor: pointer; }
+#modo-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1100; min-width: 230px; padding: 4px; background: #fff; border: 1px solid #d2d2d7; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+#modo-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: #1d1d1f; text-align: left; cursor: pointer; }
+#modo-menu button:hover { background: #f0f0f2; }
+#modo-menu[hidden], #bastidor { display: none; }
+body.bastidor main { display: none !important; }
+body.bastidor #bastidor { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; align-items: flex-start; }
+#bastidor .panel { background: #fff; border: 1px solid #e3e3e8; border-radius: 14px; padding: 12px; }
+#b-form { flex: 1 1 260px; max-width: 420px; display: flex; flex-direction: column; gap: 6px; }
+.b-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; }
+#b-form label { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; }
+#b-form input, #b-form select { width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid #d2d2d7; border-radius: 10px; background: #fff; color: #1d1d1f; }
+#b-vista { flex: 3 1 340px; min-width: 0; }
+#b-vista svg { width: 100%; height: auto; max-height: 65vh; }
+#b-pdf { width: 100%; margin-top: 8px; padding: 12px; border: 0; border-radius: 999px; background: #1d1d1f; color: #fff; cursor: pointer; }
+#b-pdf:disabled { opacity: .4; }
+#b-msg { color: #b3261e; }
+#b-3d canvas { display: block; width: 100%; height: min(60vh, 520px); touch-action: none; cursor: grab; border-radius: 12px; background: linear-gradient(#fbfbfd, #dfe2e8); }
+#b-3d.full { position: fixed; inset: 0; z-index: 1200; background: #fff; padding: 8px; display: flex; flex-direction: column; }
+#b-3d.full canvas { flex: 1; height: 0; }
+.b-ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 0; font-size: .85rem; }
+.b-ctl label { display: flex; align-items: center; gap: 6px; }
+.b-ctl button { width: auto; min-height: 0; padding: 6px 12px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #1d1d1f; cursor: pointer; }
+#b-svg[hidden], #b-form label[hidden] { display: none; }
+body header #modo-btn { display: flex; align-items: center; gap: 8px; height: 34px; white-space: nowrap; letter-spacing: .05em !important; padding: 0 10px 0 14px !important; border: 0 !important; border-radius: 999px; background: #0071e3 !important; color: #fff !important; box-shadow: 0 2px 8px rgba(0,113,227,.35); }
+body header #modo-btn:hover { filter: brightness(1.08); }
+body header .modo { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+@media (max-width: 420px) { body header h1 { font-size: 1.25rem; } body header #modo-btn { font-size: .78rem !important; gap: 5px; } }
+#modo-btn .flecha { width: 16px; height: 16px; transition: transform .2s; }
+#modo-btn[aria-expanded="true"] .flecha { transform: rotate(180deg); }
+#modo-btn svg, #modo-menu svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#modo-menu svg { width: 20px; height: 20px; flex: none; }
+body #modo-menu button { display: flex; align-items: center; gap: 10px; }
+body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; }
+</style>
+<section id="bastidor" aria-label="Bastidores">
+  <div id="b-form">
+    <details class="panel" open><summary>Medidas</summary><div class="b-g">
+      <label>Largo (cm)<input data-b="w" type="number" min="1" step="0.1" value="500"></label>
+      <label>Alto (cm)<input data-b="h" type="number" min="1" step="0.1" value="230"></label>
+    </div></details>
+    <details class="panel" open><summary>Perfil</summary><div class="b-g">
+      <label>Tipo<select data-b="tipo"><option value="cuadrado">Perfil cuadrado</option><option value="rectangular">Perfil rectangular</option><option value="redondo">Tubo redondo</option><option value="angulo">Ángulo</option><option value="canal">Canal</option></select></label>
+      <label>Material<select data-b="mat"><option value="acero">Acero al carbono</option><option value="inox">Acero inoxidable</option><option value="alu">Aluminio</option></select></label>
+      <label>Cara visible (mm)<input data-b="a" type="number" min="5" step="1" value="20"></label>
+      <label>Fondo / ala (mm)<input data-b="b" type="number" min="5" step="1" value="20"></label>
+      <label>Espesor (mm)<input data-b="e" type="number" min="0.5" step="0.1" value="1.5"></label>
+    </div></details>
+    <details class="panel" open><summary>Estructura</summary><div class="b-g">
+      <label>Columnas extra<input data-b="col" type="number" min="0" max="20" step="1" value="2"></label>
+      <label>Filas extra<input data-b="fil" type="number" min="0" max="20" step="1" value="1"></label>
+      <label>Ubicación de las filas<select data-b="zona"><option value="lat">Solo laterales</option><option value="todo">Todos los espacios</option></select></label>
+      <label>Separación columnas (cm, 0 = repartir)<input data-b="sc" type="number" min="0" step="0.1" value="190"></label>
+      <label>Separación filas (cm, 0 = repartir)<input data-b="sf" type="number" min="0" step="0.1" value="0"></label>
+      <label>Esquinas<select data-b="union"><option value="45">Inglete 45°</option><option value="90" selected>Rectas a tope</option></select></label>
+      <label>Ancho del disco de corte (mm)<input data-b="kerf" type="number" min="0" step="0.5" value="3"></label>
+    </div></details>
+    <details class="panel" open><summary>Informe</summary><div class="b-g">
+      <label>Proyecto<input data-b="proy" type="text" maxlength="40" value="Bastidor DHL ATACAMA"></label>
+      <label>Cliente<input data-b="cli" type="text" maxlength="40" value="DHL Supply Chain"></label>
+    </div></details>
+  </div>
+  <div id="b-vista" class="panel">
+    <div id="b-3d">
+      <canvas role="img" aria-label="Vista 3D del bastidor"></canvas>
+      <div class="b-ctl">
+        <label>Separar piezas<input data-v="exp" type="range" min="0" max="60" value="0"></label>
+        <label>Zoom<input data-v="zoom" type="range" min="0.5" max="6" step="0.1" value="1"></label>
+        <label><input data-v="mover" type="checkbox"> Mover</label>
+        <label><input data-v="cotas" type="checkbox" checked> Cotas</label>
+        <button data-v="frente" type="button">Frente</button><button data-v="full" type="button">Pantalla completa</button><button data-v="png" type="button">PNG</button>
+      </div>
+    </div>
+    <div id="b-svg"></div>
+    <div id="b-res"></div>
+    <p id="b-msg" role="status"></p>
+    <button id="b-pdf" type="button">Descargar PDF de despiece</button>
+  </div>
+</section>
+<script>
+(() => {
+  const sec = document.getElementById('bastidor'), el = k => sec.querySelector(`[data-b="${k}"]`);
+  const MAT = { acero: ['Acero al carbono', 6000, 7850], inox: ['Acero inoxidable', 3000, 7930], alu: ['Aluminio', 3000, 2700] };
+  const TIPO = { cuadrado: 'Perfil cuadrado', rectangular: 'Perfil rectangular', redondo: 'Tubo redondo', angulo: 'Ángulo', canal: 'Canal' };
+  const r1 = n => +n.toFixed(1);
+  let dato = null;
+
+  function calcular() {
+    const num = k => parseFloat(el(k).value) || 0, entero = k => Math.max(0, Math.min(20, Math.round(num(k))));
+    const w = num('w') * 10, h = num('h') * 10, L = Math.max(w, h), A = Math.min(w, h);
+    const tipoSel = el('tipo').value, a = num('a'), b = tipoSel === 'cuadrado' || tipoSel === 'redondo' ? a : num('b'), e = num('e'), nc = entero('col'), nf = entero('fil'), inglete = el('union').value === '45';
+    const tipo = el('tipo').value, [material, barra, densidad] = MAT[el('mat').value];
+    el('b').closest('.fld, label').hidden = b === a && (tipoSel === 'cuadrado' || tipoSel === 'redondo');
+    // Separaciones libres entre piezas; con 0 se reparte el espacio por igual
+    const ubicar = (n, total, sepCm) => {
+      const hueco = sepCm > 0 ? sepCm * 10 : (total - 2 * a - n * a) / (n + 1);
+      const ini = a + (total - 2 * a - n * a - Math.max(0, n - 1) * hueco) / 2;
+      return Array.from({ length: n }, (_, i) => ini + i * (a + hueco));
+    };
+    const soloLat = el('zona').value === 'lat';
+    const cols = ubicar(nc, L, num('sc')), filas = soloLat && !nc ? [] : ubicar(nf, A, num('sf'));
+    const tramos = (pos, total) => [a, ...pos.flatMap(c => [c, c + a]), total - a].reduce((r, v, i, l) => (i % 2 ? r : [...r, [v, l[i + 1] - v]]), []);
+    if (!(a > 0 && b > 0 && e > 0 && A > 0)) return { error: 'Completa todas las medidas.' };
+    if (2 * e >= a || e >= b) return { error: 'El espesor es demasiado grande para esa medida.' };
+    if ([...tramos(cols, L), ...tramos(filas, A)].some(q => q[1] <= 0)) return { error: 'No caben tantas columnas o filas en esa medida.' };
+    const piezas = [], pieza = (nom, largo, corte, pts) => piezas.push({ nom, largo, corte, pts });
+    const caja = (x, y, W, H) => [[x, y], [x + W, y], [x + W, y + H], [x, y + H]];
+    const c = inglete ? '45° / 45°' : '90° / 90°';
+    pieza('Marco superior', L, c, inglete ? [[0, 0], [L, 0], [L - a, a], [a, a]] : caja(0, 0, L, a));
+    pieza('Marco inferior', L, c, inglete ? [[a, A - a], [L - a, A - a], [L, A], [0, A]] : caja(0, A - a, L, a));
+    pieza('Marco izquierdo', inglete ? A : A - 2 * a, c, inglete ? [[0, 0], [a, a], [a, A - a], [0, A]] : caja(0, a, a, A - 2 * a));
+    pieza('Marco derecho', inglete ? A : A - 2 * a, c, inglete ? [[L, 0], [L, A], [L - a, A - a], [L - a, a]] : caja(L - a, a, a, A - 2 * a));
+    for (let i = 0; i < nc; i++) pieza(`Columna ${i + 1}`, A - 2 * a, '90° / 90°', caja(cols[i], a, a, A - 2 * a));
+    filas.forEach((fy, j) => tramos(cols, L).forEach(([x, largo], i, l) => (!soloLat || i === 0 || i === l.length - 1) && pieza(`Fila ${j + 1}, tramo ${i + 1}`, largo, '90° / 90°', caja(x, fy, largo, a))));
+    if (piezas.some(p => p.largo > barra)) return { error: `Hay piezas más largas que la tira de ${barra / 1000} m. Reduce la medida (la app no calcula empalmes).` };
+    // Reparto en tiras: primero las piezas largas, en la primera tira donde quepan
+    const kerf = Math.max(0, num('kerf')), tiras = [], grupos = new Map();
+    for (const p of [...piezas].sort((x, y) => y.largo - x.largo)) {
+      let t = tiras.find(t => t.usado + p.largo <= barra + 0.001);
+      if (!t) tiras.push(t = { usado: 0, cortes: [] });
+      t.usado += p.largo + kerf; t.cortes.push(p);
+    }
+    piezas.forEach(p => {
+      const k = `${r1(p.largo)}|${p.corte}`;
+      if (!grupos.has(k)) grupos.set(k, { letra: '', largo: p.largo, corte: p.corte, n: 0, usos: [] });
+      const g = grupos.get(k); g.n++; g.usos.push(p.nom); p.g = g;
+    });
+    [...grupos.values()].forEach((g, i) => { g.letra = String.fromCharCode(65 + i); });
+    const total = piezas.reduce((s, p) => s + p.largo, 0);
+    const area = tipo === 'redondo' ? Math.PI / 4 * (a * a - (a - 2 * e) ** 2) : tipo === 'cuadrado' || tipo === 'rectangular' ? a * b - (a - 2 * e) * (b - 2 * e) : tipo === 'angulo' ? e * (a + b - e) : e * a + 2 * e * (b - e);
+    return { L, A, a, b, e, tipo, material, barra, kerf, piezas, tiras, grupos: [...grupos.values()], total,
+      kg: area * total * densidad / 1e9, girado: h > w, cols, filas, sinFilas: soloLat && !nc && nf > 0 };
+  }
+
+  function ver() {
+    const d = dato = calcular();
+    sec.querySelector('#b-pdf').disabled = !!d.error;
+    sec.querySelector('#b-msg').textContent = d.error || (d.sinFilas ? 'Para poner filas solo en los laterales, agrega al menos una columna.' : d.girado ? 'El bastidor se muestra acostado: el lado mayor va horizontal.' : '');
+    cont.style.display = d.error ? 'none' : '';
+    if (d.error) { sec.querySelector('#b-svg').innerHTML = sec.querySelector('#b-res').textContent = ''; return; }
+    const m = d.L * 0.07, f = d.L / 45;
+    sec.querySelector('#b-svg').innerHTML = `<svg viewBox="${-m} ${-m} ${d.L + 2 * m} ${d.A + 2 * m}" role="img" aria-label="Vista frontal del bastidor">`
+      + d.piezas.map(p => {
+        const cx = p.pts.reduce((s, q) => s + q[0], 0) / 4, cy = p.pts.reduce((s, q) => s + q[1], 0) / 4;
+        return `<polygon points="${p.pts.join(' ')}" fill="#c9ced6" stroke="#3a3f47" stroke-width="${d.L / 700}"/><text x="${cx}" y="${cy}" font-size="${f}" text-anchor="middle" dominant-baseline="middle" ${p.pts[2][1] - p.pts[0][1] > p.pts[1][0] - p.pts[0][0] ? `transform="rotate(-90 ${cx} ${cy})"` : ''}>${p.g.letra} · ${r1(p.largo / 10)} cm</text>`;
+      }).join('')
+      + `<text class="cota" x="${d.L / 2}" y="${-m / 3}" font-size="${f}" text-anchor="middle">${r1(d.L / 10)} cm</text><text class="cota" transform="translate(${-m / 3} ${d.A / 2}) rotate(-90)" font-size="${f}" text-anchor="middle">${r1(d.A / 10)} cm</text></svg>`;
+    cont.style.display = '';
+    sec.querySelector('#b-svg').hidden = armar(d);
+    if (!sec.querySelector('#b-svg').hidden) cont.style.display = 'none';
+    const cortes = d.tiras.reduce((n, t) => n + t.cortes.length - (d.barra - (t.usado - d.kerf) < 0.5 ? 1 : 0), 0);
+    sec.querySelector('#b-res').innerHTML = [['Piezas', d.piezas.length], [`Tiras totales (${d.barra / 1000} m)`, d.tiras.length], ['Cantidad de cortes', cortes],
+      ['Peso total aprox.', `${d.kg.toFixed(2)} kg`], ['Material neto', `${(d.total / 1000).toFixed(2)} m`]].map(([n, v]) => `<span class="it"><span>${n}</span><strong>${v}</strong></span>`).join('');
+  }
+
+  // Visor 3D: perfiles con su sección real, giro, desplazamiento, zoom y despiece
+  const cont = sec.querySelector('#b-3d'), lienzo = cont.querySelector('canvas');
+  let ren, escena, camara, grupo, rx = 0, ry = 0, px = 0, py = 0, radio = 1;
+  const ctl = k => sec.querySelector(`[data-v="${k}"]`);
+  function seccion(d) {
+    const { a, b, e } = d, s = new THREE.Shape(), poli = (o, p) => p.forEach(([u, v], i) => o[i ? 'lineTo' : 'moveTo'](u, v));
+    if (d.tipo === 'redondo') {
+      s.absarc(a / 2, a / 2, a / 2, 0, Math.PI * 2, false);
+      const h = new THREE.Path(); h.absarc(a / 2, a / 2, a / 2 - e, 0, Math.PI * 2, true); s.holes.push(h);
+    } else if (d.tipo === 'angulo') poli(s, [[0, 0], [a, 0], [a, e], [e, e], [e, b], [0, b]]);
+    else if (d.tipo === 'canal') poli(s, [[0, 0], [a, 0], [a, b], [a - e, b], [a - e, e], [e, e], [e, b], [0, b]]);
+    else {
+      // Tubo comercial: cantos redondeados, como el perfil real
+      const rect = (o, m, w, h, q) => {
+        o.moveTo(m + q, m); o.lineTo(m + w - q, m); o.quadraticCurveTo(m + w, m, m + w, m + q);
+        o.lineTo(m + w, m + h - q); o.quadraticCurveTo(m + w, m + h, m + w - q, m + h);
+        o.lineTo(m + q, m + h); o.quadraticCurveTo(m, m + h, m, m + h - q);
+        o.lineTo(m, m + q); o.quadraticCurveTo(m, m, m + q, m);
+      };
+      const q = Math.min(e * 1.8, Math.min(a, b) / 5);
+      rect(s, 0, a, b, q);
+      const h = new THREE.Path(); rect(h, e, a - 2 * e, b - 2 * e, Math.max(0.3, q - e)); s.holes.push(h);
+    }
+    return s;
+  }
+  // Estudio fotográfico simulado: es lo que el metal refleja
+  function entorno(motor) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+    const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512);
+    [[0, '#ffffff'], [0.3, '#b9c0ca'], [0.48, '#eef0f3'], [0.56, '#4a4e55'], [0.8, '#8d8a85'], [1, '#2c2d30']].forEach(p => g.addColorStop(...p));
+    x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+    for (const [px0, ancho, tono] of [[60, 90, '#fff'], [300, 26, '#fff'], [430, 110, '#30343a'], [640, 60, '#fff'], [820, 30, '#2a2d33'], [900, 70, '#fff']]) {
+      x.fillStyle = tono; x.globalAlpha = 0.85; x.fillRect(px0, 40, ancho, 340);
+    }
+    const tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping;
+    const gen = new THREE.PMREMGenerator(motor), mapa = gen.fromEquirectangular(tex).texture;
+    gen.dispose(); tex.dispose();
+    return mapa;
+  }
+  function pintar() {
+    if (!ren || !lienzo.clientWidth) return;
+    const w = lienzo.clientWidth, h = lienzo.clientHeight, z = +ctl('zoom').value, asp = w / h;
+    const medio = Math.max(radio / asp, radio * 0.7) / z;
+    ren.setSize(w, h, false);
+    Object.assign(camara, { left: -medio * asp, right: medio * asp, top: medio, bottom: -medio });
+    camara.updateProjectionMatrix();
+    grupo.rotation.set(rx, ry, 0); grupo.position.set(px, py, 0);
+    // El texto de las cotas mantiene el mismo tamaño en pantalla con cualquier zoom
+    for (const t of grupo.children) if (t.userData.px) { const alto = t.userData.px * 2 * medio / h; t.scale.set(alto * 4, alto, 1); }
+    ren.render(escena, camara);
+  }
+  // Misma cota que el visor de corte láser: línea, extensiones, marcas y texto sin fondo
+  function cota3d(p1, p2, e1, e2, mm, dir, escala, px) {
+    const V = p => new THREE.Vector3(...p), marca = V(dir).normalize().multiplyScalar(Math.max(2.5, escala * 0.032));
+    const pts = [V(p1), V(p2), V(e1), V(p1), V(e2), V(p2)];
+    for (const p of [p1, p2]) pts.push(V(p).sub(marca), V(p).add(marca));
+    const lineas = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0.5, depthTest: false, depthWrite: false }));
+    lineas.renderOrder = 100;
+    const texto = makeDimLabel(fmtCm(+(mm / 10).toFixed(2)), 200, 320);
+    texto.position.copy(V(p1).add(V(p2)).multiplyScalar(0.5));
+    texto.userData.px = px;
+    grupo.add(lineas, texto);
+  }
+  function armar(d) {
+    if (typeof THREE === 'undefined') return false;
+    try {
+      if (!ren) {
+        ren = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, preserveDrawingBuffer: true });
+        ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        escena = new THREE.Scene(); grupo = new THREE.Group();
+        camara = new THREE.OrthographicCamera(-1, 1, 1, -1, -100000, 100000);
+        escena.add(grupo, new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.25));
+        escena.environment = entorno(ren);
+        for (const [x, y, z, f] of [[1, 1, 1, 0.55], [-1, 0.3, 0.5, 0.2], [0, -1, -1, 0.15]]) { const l = new THREE.DirectionalLight(0xffffff, f); l.position.set(x, y, z); escena.add(l); }
+      }
+      grupo.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+      grupo.clear();
+      const sep = +ctl('exp').value / 100, color = { acero: 0x8b9098, inox: 0xdadde1, alu: 0xeef0f2 }[el('mat').value];
+      for (const p of d.piezas) {
+        const horizontal = /superior|inferior|Fila/.test(p.nom), lejos = /inferior|derecho/.test(p.nom);
+        const xs = p.pts.map(q => q[0]), ys = p.pts.map(q => q[1]);
+        const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+        const inglete = p.corte.startsWith('45');
+        const geo = new THREE.ExtrudeGeometry(seccion(d), { depth: 1, bevelEnabled: false, curveSegments: 8 });
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const u = pos.getX(i), v = pos.getY(i), t = pos.getZ(i), corte = inglete ? u : 0;
+          const s = corte + t * (p.largo - 2 * corte), cruz = lejos ? (horizontal ? y2 : x2) - u : (horizontal ? y1 : x1) + u;
+          const X = horizontal ? x1 + s : cruz, Y = horizontal ? cruz : y1 + s;
+          pos.setXYZ(i, X - d.L / 2, d.A / 2 - Y, d.b / 2 - v);
+        }
+        geo.computeVertexNormals();
+        const malla = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, metalness: 0.92, roughness: { acero: 0.36, inox: 0.2, alu: 0.42 }[el('mat').value], envMapIntensity: 1.15 }));
+        malla.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x23262c, transparent: true, opacity: 0.35 })));
+        malla.position.set(((x1 + x2) / 2 - d.L / 2) * sep, (d.A / 2 - (y1 + y2) / 2) * sep, 0);
+        grupo.add(malla);
+        // Cota propia de cada pieza (armado, el marco a inglete ya queda dado por las cotas generales)
+        const esMarco = p.nom.startsWith('Marco');
+        if (ctl('cotas').checked && (sep > 0 || !esMarco || (!inglete && !horizontal))) {
+          const dx = malla.position.x - d.L / 2, dy = malla.position.y + d.A / 2, z = d.b / 2;
+          const o = Math.max(d.a * 0.8, d.L * 0.035);
+          if (horizontal) {
+            const borde = dy - (lejos ? y2 : y1), y = borde + (lejos ? -o : o);
+            cota3d([x1 + dx, y, z], [x2 + dx, y, z], [x1 + dx, borde, z], [x2 + dx, borde, z], p.largo, [0, 1, 0], d.L * 0.5, 19);
+          } else {
+            const izq = p.nom === 'Marco izquierdo', borde = dx + (izq ? x1 : x2), x = borde + (izq ? -o : o);
+            cota3d([x, dy - y2, z], [x, dy - y1, z], [borde, dy - y2, z], [borde, dy - y1, z], p.largo, [1, 0, 0], d.L * 0.5, 19);
+          }
+        }
+      }
+      if (ctl('cotas').checked && !sep) {
+        const X = d.L / 2, Y = d.A / 2, o = d.L * 0.09, z = d.b / 2;
+        cota3d([-X, Y + o, z], [X, Y + o, z], [-X, Y, z], [X, Y, z], d.L, [0, 1, 0], d.L, 26);
+        cota3d([X + o, -Y, z], [X + o, Y, z], [X, -Y, z], [X, Y, z], d.A, [1, 0, 0], d.L, 26);
+      }
+      radio = d.L * (0.62 + sep / 2);
+      pintar();
+      return true;
+    } catch (err) { console.error('Visor de bastidores:', err); return false; }
+  }
+  const dedos = new Map();
+  let pinza = 0;
+  const zoomA = z => { ctl('zoom').value = Math.min(6, Math.max(0.5, z)); pintar(); };
+  lienzo.addEventListener('pointerdown', e => { dedos.set(e.pointerId, [e.clientX, e.clientY]); lienzo.setPointerCapture(e.pointerId); pinza = 0; });
+  lienzo.addEventListener('pointermove', e => {
+    const antes = dedos.get(e.pointerId);
+    if (!antes) return;
+    dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    if (dedos.size > 1) {
+      const [p, q] = [...dedos.values()], dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      if (pinza) zoomA(+ctl('zoom').value * dist / pinza);
+      pinza = dist; return;
+    }
+    const dx = e.clientX - antes[0], dy = e.clientY - antes[1];
+    if (ctl('mover').checked || e.shiftKey) { const k = (camara.right - camara.left) / lienzo.clientWidth; px += dx * k; py -= dy * k; }
+    else { ry += dx * 0.008; rx += dy * 0.008; }
+    pintar();
+  });
+  ['pointerup', 'pointercancel'].forEach(n => lienzo.addEventListener(n, e => { dedos.delete(e.pointerId); pinza = 0; }));
+  lienzo.addEventListener('wheel', e => { e.preventDefault(); zoomA(+ctl('zoom').value * (e.deltaY < 0 ? 1.1 : 0.9)); }, { passive: false });
+  ctl('frente').onclick = () => { rx = ry = px = py = 0; ctl('zoom').value = 1; pintar(); };
+  ctl('full').onclick = () => { cont.classList.toggle('full'); pintar(); };
+  ctl('png').onclick = () => { pintar(); const a = document.createElement('a'); a.href = lienzo.toDataURL('image/png'); a.download = 'bastidor-3d.png'; a.click(); };
+  window.addEventListener('resize', () => pintar());
+
+  // Informe en formato de plano: marco, rótulo, elevación acotada, sección y cuadros
+  function pdf(d) {
+    const paginas = []; let ops;
+    const F = n => +n.toFixed(2);
+    const txt = (x, y, s, t = 8, f = 1) => ops.push(`BT /F${f} ${t} Tf ${F(x)} ${F(y)} Td (${String(s).replace(/[\\()]/g, '\\$&')}) Tj ET`);
+    const centro = (x, y, s, t = 8, f = 1) => txt(x - String(s).length * t * 0.26, y, s, t, f);
+    const lin = (x1, y1, x2, y2, g = 0.5) => ops.push(`${g} w ${F(x1)} ${F(y1)} m ${F(x2)} ${F(y2)} l S`);
+    const rec = (x, y, w, h, g = 0.5) => ops.push(`${g} w ${F(x)} ${F(y)} ${F(w)} ${F(h)} re S`);
+    const poli = (p, gris) => ops.push(`0.5 w ${gris} g ${p.map(([x, y], i) => `${F(x)} ${F(y)} ${i ? 'l' : 'm'}`).join(' ')} h B 0 g`);
+    const nueva = titulo => { ops = []; paginas.push({ ops, titulo }); };
+    const tabla = (x, y, anchos, filas, al) => {
+      filas.forEach((f, j) => { let cx = x; anchos.forEach((w, i) => { rec(cx, y - (j + 1) * al, w, al); txt(cx + 4, y - (j + 1) * al + al * 0.3, f[i], Math.min(8, al * 0.65), j ? 1 : 2); cx += w; }); });
+    };
+    const cota = (x1, y1, x2, y2, texto) => {
+      lin(x1, y1, x2, y2, 0.35);
+      for (const [x, y] of [[x1, y1], [x2, y2]]) lin(x - 3, y - 3, x + 3, y + 3, 0.8);
+      if (y1 === y2) centro((x1 + x2) / 2, y1 + 3, texto, 7);
+      else ops.push(`BT /F1 7 Tf 0 1 -1 0 ${F(x1 - 3)} ${F((y1 + y2) / 2 - String(texto).length * 1.8)} Tm (${texto}) Tj ET`);
+    };
+
+    // Lámina 1: elevación y sección
+    nueva('Elevación frontal y sección');
+    const n = [1, 2, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100].find(k => d.L * 2.8346 / k <= 500 && d.A * 2.8346 / k <= 320) || 200;
+    const esc = 2.8346 / n, x0 = 90, y0 = 500, X = v => x0 + v * esc, Y = v => y0 - v * esc;
+    for (const p of d.piezas) {
+      poli(p.pts.map(([x, y]) => [X(x), Y(y)]), 0.88);
+      const cx = p.pts.reduce((s, q) => s + X(q[0]), 0) / 4, cy = p.pts.reduce((s, q) => s + Y(q[1]), 0) / 4;
+      const marca = `${p.g.letra} = ${r1(p.largo)}`;
+      // La marca va junto al perfil, sin encimarse con las líneas
+      const medio = d.a * esc / 2;
+      if (/izquierdo|derecho|Columna/.test(p.nom)) {
+        const tx = /derecho/.test(p.nom) ? cx - medio - 3 : cx + medio + 7;
+        ops.push(`BT /F2 6 Tf 0 1 -1 0 ${F(tx)} ${F(cy + p.largo * esc * 0.22 - marca.length * 1.5)} Tm (${marca}) Tj ET`);
+      } else centro(cx, cy + medio + 3, marca, 6, 2);
+    }
+    const cadena = (cortes, horizontal) => cortes.slice(1).forEach((c, i) => {
+      const ant = cortes[i];
+      if (horizontal) cota(X(ant), Y(d.A) - 18, X(c), Y(d.A) - 18, r1(c - ant));
+      else cota(X(0) - 18, Y(c), X(0) - 18, Y(ant), r1(c - ant));
+    });
+    cadena([0, d.a, ...d.cols.flatMap(c => [c, c + d.a]), d.L - d.a, d.L], true);
+    cadena([0, d.a, ...d.filas.flatMap(c => [c, c + d.a]), d.A - d.a, d.A], false);
+    cota(X(0), Y(d.A) - 36, X(d.L), Y(d.A) - 36, r1(d.L));
+    cota(X(0) - 40, Y(d.A), X(0) - 40, Y(0), r1(d.A));
+    centro(X(d.L / 2), Y(d.A) - 54, `ELEVACIÓN FRONTAL - escala 1:${n} - cotas en mm`, 9, 2);
+    // Sección del perfil
+    const k = 90 / Math.max(d.a, d.b), sx = 660, sy = 470;
+    const S = (u, v) => [sx + u * k, sy - v * k];
+    const { a, b, e } = d;
+    if (d.tipo === 'redondo') {
+      for (const r of [a / 2, a / 2 - e]) {
+        const cx = sx + a * k / 2, cy = sy - a * k / 2, R = r * k, c = R * 0.5523;
+        ops.push(`0.8 w ${F(cx + R)} ${F(cy)} m ${[[R, c, c, R, 0, R], [-c, R, -R, c, -R, 0], [-R, -c, -c, -R, 0, -R], [c, -R, R, -c, R, 0]].map(q => q.map((v, i) => F(v + (i % 2 ? cy : cx))).join(' ') + ' c').join(' ')} S`);
+      }
+    } else if (d.tipo === 'angulo') poli([S(0, 0), S(a, 0), S(a, e), S(e, e), S(e, b), S(0, b)], 0.75);
+    else if (d.tipo === 'canal') poli([S(0, 0), S(a, 0), S(a, b), S(a - e, b), S(a - e, e), S(e, e), S(e, b), S(0, b)], 0.75);
+    else { poli([S(0, 0), S(a, 0), S(a, b), S(0, b)], 0.75); poli([S(e, e), S(a - e, e), S(a - e, b - e), S(e, b - e)], 1); }
+    cota(sx, sy + 14, sx + a * k, sy + 14, a);
+    if (d.tipo !== 'redondo') cota(sx - 14, sy - b * k, sx - 14, sy, b);
+    centro(sx + a * k / 2, sy - b * k - 18, `SECCIÓN - espesor ${e} mm`, 9, 2);
+
+    // Lámina 2: cuadro de despiece y especificaciones
+    nueva('Cuadro de despiece');
+    const al = Math.min(14, 220 / (d.grupos.length + 1));
+    tabla(40, 560, [40, 40, 80, 60, 540], [['Marca', 'Cant.', 'Largo (mm)', 'Cortes', 'Ubicación'],
+      ...d.grupos.map(g => [g.letra, g.n, r1(g.largo), g.corte, g.usos.slice(0, 7).join(', ') + (g.usos.length > 7 ? ' y otras' : '')])], al);
+    let y = 560 - al * (d.grupos.length + 1) - 16;
+    txt(40, y, 'ESPECIFICACIONES', 9, 2);
+    for (const s of [`Sección: ${TIPO[d.tipo]} ${d.a}${d.tipo === 'redondo' ? '' : ' x ' + d.b} x ${d.e} mm. Material: ${d.material}.`,
+      `Suministro: ${d.tiras.length} tira(s) de ${d.barra / 1000} m. Largo neto ${(d.total / 1000).toFixed(2)} m. Peso teórico ${d.kg.toFixed(2)} kg.`,
+      'Con inglete, el largo indicado es la medida por el lado exterior. Verificar medidas en obra antes de cortar.', ...(d.tipo === 'redondo' ? ['Tubo redondo: los travesaños requieren destaje curvo (boca de pez) en sus extremos.'] : [])]) txt(40, y -= 11, s, 8);
+
+    // Plan de corte en la misma lámina: las tiras idénticas se agrupan
+    const iguales = new Map();
+    d.tiras.forEach((t, i) => {
+      const clave = t.cortes.map(p => `${p.g.letra}${r1(p.largo)}`).join('|');
+      if (!iguales.has(clave)) iguales.set(clave, { t, nums: [] });
+      iguales.get(clave).nums.push(i + 1);
+    });
+    y -= 20;
+    txt(40, y, `PLAN DE CORTE (${d.tiras.length} tiras de ${d.barra / 1000} m, disco ${d.kerf} mm)`, 9, 2);
+    const lista = [...iguales.values()], alto = y - 108;
+    const columnas = Math.max(1, Math.ceil(lista.length * 24 / alto)), porCol = Math.ceil(lista.length / columnas);
+    const paso = Math.min(34, alto / porCol), ancho = (760 - (columnas - 1) * 14) / columnas, h = Math.max(5, Math.min(15, paso - 11));
+    lista.forEach(({ t, nums }, i) => {
+      let x = 40 + Math.floor(i / porCol) * (ancho + 14);
+      const yy = y - 4 - (i % porCol + 1) * paso, e2 = ancho / d.barra;
+      const cuales = nums.length > 6 ? `${nums.slice(0, 5).join(', ')}... (x${nums.length})` : nums.join(', ') + (nums.length > 1 ? ` (x${nums.length})` : '');
+      txt(x, yy + h + 2, `Tira ${cuales} - sobrante ${r1(Math.max(0, d.barra - t.usado))} mm`, 7, 2);
+      rec(x, yy, ancho, h);
+      for (const p of t.cortes) {
+        const w = p.largo * e2;
+        poli([[x, yy], [x + w, yy], [x + w, yy + h], [x, yy + h]], 0.88);
+        if (w > 16) centro(x + w / 2, yy + h / 2 - 2, w > 56 ? `${p.g.letra}  ${r1(p.largo)}` : p.g.letra, Math.min(7, h));
+        x += w + d.kerf * e2;
+      }
+    });
+
+    const fecha = new Date().toLocaleDateString('es-CL');
+    paginas.forEach((p, i) => {
+      ops = p.ops;
+      rec(20, 20, 802, 555, 1.5);
+      const x = 482, limpio = s => s.slice(0, 48);
+      rec(x, 20, 340, 80, 1); [40, 60, 80].forEach(yy => lin(x, yy, 822, yy)); lin(x + 200, 20, x + 200, 60);
+      txt(x + 6, 87, limpio(`PROYECTO: ${el('proy').value || 'Bastidor'}`), 9, 2);
+      txt(x + 6, 67, limpio(`CLIENTE: ${el('cli').value || '-'}`));
+      txt(x + 6, 47, p.titulo.toUpperCase(), 8, 2); txt(x + 206, 47, `LÁMINA ${i + 1} de ${paginas.length}`, 8, 2);
+      txt(x + 6, 27, limpio(d.material)); txt(x + 206, 27, `FECHA ${fecha}`);
+    });
+    const obj = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>'];
+    const hijos = paginas.map(p => {
+      const c = p.ops.join('\n'), id = obj.length + 1;
+      obj.push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id} 0 R >>`);
+      return `${id + 1} 0 R`;
+    });
+    obj[1] = `<< /Type /Pages /Kids [${hijos.join(' ')}] /Count ${hijos.length} >>`;
+    let out = '%PDF-1.4\n'; const pos = obj.map((o, i) => { const q = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return q; });
+    const xref = out.length;
+    out += `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n` + pos.map(q => `${String(q).padStart(10, '0')} 00000 n \n`).join('') + `trailer\n<< /Size ${obj.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    return new Blob([Uint8Array.from(out, ch => ch.charCodeAt(0) & 255)], { type: 'application/pdf' });
+  }
+
+  sec.querySelector('#b-pdf').onclick = () => {
+    const url = URL.createObjectURL(pdf(dato)), link = document.createElement('a');
+    link.href = url; link.download = 'bastidor-despiece.pdf';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+  const guardar = () => { try { localStorage.setItem('jpbox-bastidor-v2', JSON.stringify([...sec.querySelectorAll('[data-b]')].map(i => [i.dataset.b, i.value]))); } catch (err) {} };
+  try { JSON.parse(localStorage.getItem('jpbox-bastidor-v2') || '[]').forEach(([k, val]) => { if (el(k)) el(k).value = val; }); } catch (err) {}
+  if (!el('tipo').value) el('tipo').value = 'cuadrado';
+  // Los cambios del bastidor no deben redibujar la caja
+  ['input', 'change'].forEach(n => sec.addEventListener(n, ev => { ev.stopPropagation(); ver(); guardar(); }));
+
+  const btn = document.getElementById('modo-btn'), menu = document.getElementById('modo-menu');
+  document.addEventListener('click', ev => {
+    const op = ev.target.closest('[data-modo]');
+    if (op) {
+      const bast = op.dataset.modo === 'bastidor';
+      document.body.classList.toggle('bastidor', bast);
+      document.getElementById('modo-txt').textContent = bast ? 'Bastidores' : 'Corte láser';
+      menu.querySelectorAll('[data-modo]').forEach(o => o.setAttribute('aria-current', String(o === op)));
+      if (bast) ver(); else window.dispatchEvent(new Event('resize'));
+    }
+    menu.hidden = !(ev.target.closest('#modo-btn') && menu.hidden);
+    btn.setAttribute('aria-expanded', String(!menu.hidden));
+  });
+})();
+</script>
+<style id="bastidores-v2">
+/* Botón de modo: discreto, del mismo alto que el de tema */
+body header #modo-btn { height: 29px; min-height: 0; gap: 4px; padding: 0 8px 0 11px !important; border: 1px solid #d2d2d7 !important; background: #fff !important; color: #1d1d1f !important; box-shadow: none; font-size: .76rem !important; letter-spacing: .03em !important; }
+body header #modo-btn > svg.flecha { width: 13px; height: 13px; color: #86868b; }
+html.oscuro body header #modo-btn { background: #2c2c2e !important; color: #f5f5f7 !important; border-color: #48484a !important; }
+/* Ajustes de bastidores con el mismo estilo que Corte láser */
+#b-form .prec-bar { position: sticky; top: var(--cab, 52px); z-index: 20; background: #fff; margin: 0 !important; }
+#b-form .b-g { gap: 8px; align-items: end; }
+#b-form .fld { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-width: 0; font-size: .74rem; }
+#b-form .fld[hidden] { display: none; }
+#b-form .fld.full { grid-column: 1 / -1; }
+#b-form .fld .lb { white-space: normal; }
+#b-form .step-btn { width: 24px; height: 24px; }
+body #b-form input[type=number] { height: 28px !important; flex: 1; min-width: 0; border: 0; background: #f5f5f7; text-align: center; padding: 0 4px; }
+body #b-form input[type=range] { height: 18px !important; border: 0; padding: 0; background: transparent !important; }
+body #b-form select, body #b-form input[type=text] { height: 30px !important; border-radius: 8px; }
+#b-form .b-undo { display: grid; place-items: center; width: 26px; height: 22px; flex: none; min-height: 0; padding: 0; border: 0; background: none; color: #0071e3; cursor: pointer; }
+#b-form .b-undo:disabled { color: #b0b0b5; cursor: default; }
+#b-form .b-undo svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html.oscuro #b-form .prec-bar { background: #1c1c1e !important; }
+@media (max-width: 700px) { #b-form { max-width: none !important; flex-basis: 100% !important; } }
+</style>
+<script>
+(() => {
+  const form = document.getElementById('b-form'), el = k => form.querySelector(`[data-b="${k}"]`);
+  const avisar = i => i.dispatchEvent(new Event('input', { bubbles: true }));
+  const barra = document.createElement('div');
+  barra.className = 'prec-bar';
+  barra.innerHTML = '<strong>Precisión / Paso</strong><div class="prec-btns">' + [1, 0.1, 0.01].map(p => `<button type="button" class="prec-btn" data-step="${p}">${p}</button>`).join('') + '</div>';
+  form.prepend(barra);
+  barra.addEventListener('click', e => {
+    const b = e.target.closest('.prec-btn');
+    if (b) { applyPrecisionStep(+b.dataset.step); saveLocal(); }
+  });
+
+  const RANGOS = { w: [10, 600], h: [10, 600], a: [10, 150], b: [10, 150], e: [0.8, 6], col: [0, 20], fil: [0, 20], sc: [0, 300], sf: [0, 300], kerf: [0, 5] };
+  const entero = k => k === 'col' || k === 'fil';
+  const historial = new Map();
+  const anotar = (k) => {
+    const h = historial.get(k), val = el(k).value;
+    if (h.pila[h.pila.length - 1] !== val) h.pila.push(val);
+    h.boton.disabled = h.pila.length < 2;
+  };
+  // Cada campo: nombre + deshacer, botones −/+, y barra deslizante
+  form.querySelectorAll('.b-g > label').forEach(label => {
+    const campo = label.querySelector('[data-b]'), k = campo.dataset.b, texto = label.firstChild.textContent.trim();
+    const fld = document.createElement('div');
+    fld.className = 'fld' + (campo.type === 'text' || ['sc', 'sf', 'tipo', 'mat'].includes(k) ? ' full' : '');
+    fld.innerHTML = `<div class="fld-head"><span class="lb"><span>${texto}</span></span></div>`;
+    label.replaceWith(fld);
+    campo.setAttribute('aria-label', texto);
+    if (campo.type !== 'number') { fld.append(campo); return; }
+    const [min, max] = RANGOS[k];
+    const undo = document.createElement('button');
+    undo.type = 'button'; undo.className = 'b-undo'; undo.disabled = true; undo.title = 'Deshacer ' + texto;
+    undo.setAttribute('aria-label', undo.title);
+    undo.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    fld.firstChild.append(undo);
+    const fila = document.createElement('div'), rango = document.createElement('input');
+    fila.className = 'ctrl-row';
+    rango.type = 'range'; rango.min = min; rango.max = max; rango.value = campo.value;
+    rango.setAttribute('aria-label', texto);
+    const paso = signo => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'step-btn'; b.textContent = signo > 0 ? '+' : '−';
+      b.setAttribute('aria-label', signo > 0 ? 'Sumar' : 'Restar');
+      b.onclick = () => {
+        const p = entero(k) ? 1 : activeStep;
+        campo.value = +Math.min(max, Math.max(min, (+campo.value || 0) + signo * p)).toFixed(2);
+        rango.value = campo.value; avisar(campo); anotar(k);
+      };
+      return b;
+    };
+    fila.append(paso(-1), campo, paso(1));
+    fld.append(fila, rango);
+    historial.set(k, { pila: [campo.value], boton: undo });
+    const ajustarPaso = () => { rango.step = entero(k) ? 1 : activeStep; };
+    ajustarPaso(); rango.value = campo.value;
+    rango.addEventListener('pointerdown', ajustarPaso);
+    rango.addEventListener('input', () => { ajustarPaso(); campo.value = +(+rango.value).toFixed(2); });
+    rango.addEventListener('change', () => anotar(k));
+    campo.addEventListener('input', () => { if (document.activeElement === campo) rango.value = campo.value; });
+    campo.addEventListener('change', () => anotar(k));
+    undo.onclick = () => {
+      const h = historial.get(k);
+      h.pila.pop(); campo.value = rango.value = h.pila[h.pila.length - 1];
+      undo.disabled = h.pila.length < 2; avisar(campo);
+    };
+  });
+
+  // Medidas comerciales habituales en Chile: [cara visible, fondo] en mm
+  const MEDIDAS = {
+    cuadrado: [[15, 15], [20, 20], [25, 25], [30, 30], [40, 40], [50, 50], [75, 75], [100, 100]],
+    rectangular: [[20, 10], [20, 30], [20, 40], [30, 50], [40, 60], [40, 80], [50, 100], [50, 150]],
+    redondo: [[15.9, 15.9], [19.1, 19.1], [25.4, 25.4], [31.8, 31.8], [38.1, 38.1], [50.8, 50.8]],
+    angulo: [[20, 20], [25, 25], [30, 30], [40, 40], [50, 50]],
+    canal: [[50, 25], [80, 40], [100, 50]]
+  };
+  const caja = document.createElement('div');
+  caja.className = 'fld full';
+  caja.innerHTML = '<div class="fld-head"><span class="lb"><span>Perfil comercial (mm)</span></span></div><select aria-label="Perfil comercial"></select>';
+  const lista = caja.querySelector('select'), tipo = el('tipo');
+  tipo.closest('.fld').after(caja);
+  const sinB = () => tipo.value === 'cuadrado' || tipo.value === 'redondo';
+  const sincronizar = () => {
+    const a = +el('a').value, b = sinB() ? a : +el('b').value;
+    const i = MEDIDAS[tipo.value].findIndex(m => m[0] === a && m[1] === b);
+    lista.value = i < 0 ? 'x' : String(i);
+  };
+  const llenar = () => {
+    lista.innerHTML = MEDIDAS[tipo.value].map((m, i) => `<option value="${i}">${tipo.value === 'redondo' ? 'Ø ' + m[0] : m[0] + ' × ' + m[1]}</option>`).join('') + '<option value="x">Personalizado</option>';
+    sincronizar();
+  };
+  const elegir = i => {
+    const m = MEDIDAS[tipo.value][i];
+    if (!m) return;
+    ['a', 'b'].forEach((k, j) => {
+      el(k).value = m[j];
+      el(k).closest('.fld').querySelector('input[type=range]').value = m[j];
+      anotar(k);
+    });
+    avisar(el('a'));
+  };
+  lista.addEventListener('change', () => elegir(+lista.value));
+  tipo.addEventListener('change', () => { llenar(); elegir({ cuadrado: 3, rectangular: 2, redondo: 2, angulo: 2, canal: 1 }[tipo.value]); sincronizar(); });
+  form.addEventListener('input', e => { if (e.target !== lista && e.target !== tipo) sincronizar(); });
+  llenar();
+  document.addEventListener('DOMContentLoaded', () => applyPrecisionStep(activeStep));
+})();
+</script>
+<style id="bastidores-v3">
+#modo-menu svg { display: none !important; }
+#b-res { display: flex; flex-direction: column; margin: 10px 0; }
+#b-res .it { display: flex; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: .85rem; }
+#b-reset { width: 100%; }
+</style>
+<script>
+(() => {
+  const b = document.createElement('button');
+  b.id = 'b-reset'; b.type = 'button'; b.className = 'secondary'; b.textContent = 'Restablecer ajustes';
+  document.getElementById('b-form').append(b);
+  b.onclick = () => {
+    try { localStorage.removeItem('jpbox-bastidor-v2'); sessionStorage.setItem('jpbox-abrir', 'bastidor'); } catch (e) {}
+    location.reload();
+  };
+  document.querySelectorAll('#b-form [data-b]').forEach(i => i.setAttribute('autocomplete', 'off'));
+  window.addEventListener('load', () => {
+    try {
+      if (sessionStorage.getItem('jpbox-abrir') !== 'bastidor') return;
+      sessionStorage.removeItem('jpbox-abrir');
+      document.querySelector('[data-modo="bastidor"]').click();
+    } catch (e) {}
+  });
 })();
 </script>
 </body>
