@@ -747,7 +747,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
 
     <div style="margin: 14px 0 6px; display: flex; flex-direction: column; gap: 6px;">
       <button id="reset" type="button" class="secondary">Restablecer ajustes</button>
-      <p id="nube" role="status" style="font-size: 0.74rem; color: var(--muted); margin: 0;">Ajustes guardados en este navegador.</p>
+      <p id="nube" role="status" style="font-size: 0.74rem; color: var(--muted); margin: 0;">Al abrir la página, los ajustes vuelven a sus valores iniciales.</p>
     </div>
   </section>
 
@@ -3495,9 +3495,6 @@ header h1 .marca > span { display: inline-block; animation: armar .7s cubic-bezi
     [logo, marca].forEach(x => x.classList.remove('quieto'));
     fin = Date.now() + duracion;
   };
-  // pointerenter cubre el mouse; pointerdown, el dedo
-  titulo.addEventListener('pointerenter', repetir);
-  titulo.addEventListener('pointerdown', repetir);
 })();
 </script>
 <style id="tipografia-pestanas">
@@ -3944,6 +3941,185 @@ window.addEventListener('load', () => {
   }));
   material.addEventListener('change', () => { lista.value = material.value; });
   png.onclick = () => cont.querySelector('.b-ctl [data-v="png"]').click();
+});
+</script>
+<style id="logo-quieto">
+header { z-index: 1100 !important; }
+header h1 { position: relative; }
+header h1 .marca > span { position: relative; }
+</style>
+<style id="gato-paseo">
+header h1 .marca > span { z-index: 2; }
+header h1 .gato-suelto { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+/* halo para distinguir las letras cuando el gato pasa por detrás */
+header h1.paseo .marca > span { text-shadow: 1.5px 0 #fff, -1.5px 0 #fff, 0 1.5px #fff, 0 -1.5px #fff; }
+html.oscuro header h1.paseo .marca > span { text-shadow: 1.5px 0 #000, -1.5px 0 #000, 0 1.5px #000, 0 -1.5px #000; }
+.gato-suelto .pata { transform-box: view-box; animation: zancada .42s ease-in-out infinite alternate; }
+.gato-suelto .pata.b { animation-delay: -.42s; }
+@keyframes zancada { from { transform: rotate(28deg); } to { transform: rotate(-28deg); } }
+.gato-suelto .cola { transform-box: view-box; transform-origin: 13px 22px; animation: meneo .6s ease-in-out infinite alternate; }
+@keyframes meneo { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+.gato-suelto .tronco { animation: trote .21s ease-in-out infinite alternate; }
+@keyframes trote { from { transform: translateY(0); } to { transform: translateY(-1.1px); } }
+.gato-suelto .rafagas { opacity: 0; }
+/* galope: las patas traseras y delanteras empujan por pares, el lomo se estira */
+.gato-suelto.corre .pata.tras { animation: galope-tras .26s ease-in-out infinite alternate; }
+.gato-suelto.corre .pata.del { animation: galope-del .26s ease-in-out infinite alternate; }
+.gato-suelto.corre .pata.b { animation-delay: -.04s; }
+.gato-suelto.corre .tronco { transform-box: view-box; transform-origin: 30px 26px; animation: galope-lomo .26s ease-in-out infinite alternate; }
+.gato-suelto.corre .cola { animation: meneo .26s ease-in-out infinite alternate; }
+.gato-suelto.corre .rafagas { animation: estela .13s linear infinite alternate; }
+@keyframes galope-tras { from { transform: rotate(62deg); } to { transform: rotate(-34deg); } }
+@keyframes galope-del { from { transform: rotate(-62deg); } to { transform: rotate(34deg); } }
+@keyframes galope-lomo { from { transform: translateY(-3.5px) rotate(-5deg) scaleX(1.07); } to { transform: translateY(.5px) rotate(4deg) scaleX(.95); } }
+@keyframes estela { from { opacity: .25; transform: translateX(2px); } to { opacity: .8; transform: translateX(-3px); } }
+header h1 .logo > .presa { animation: none; }
+.gato-pista .gato-suelto { position: absolute; left: 0; top: 0; overflow: visible; }
+.gato-pista .raton { position: absolute; left: 0; top: 0; overflow: visible; }
+.gato-pista .raton .paso { transform-box: view-box; animation: zancada .09s ease-in-out infinite alternate; }
+.gato-pista .raton .paso.b { animation-delay: -.09s; }
+.gato-pista .raton .rabo { transform-box: view-box; transform-origin: 9px 14px; animation: meneo .2s ease-in-out infinite alternate; }
+.gato-pista { position: fixed; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 1200; }
+</style>
+<script id="gato-paseo-js">
+// Al presionar el icono, el gato salta de su caja, camina por delante de "Jpbox", vuelve por detrás y se mete
+window.addEventListener('load', () => {
+  const titulo = document.querySelector('header h1'), logo = titulo?.querySelector('.logo'), marca = titulo?.querySelector('.marca');
+  if (!logo || !marca) return;
+  const hijos = [...logo.children];
+  const caja = hijos.findIndex(e => (e.getAttribute('d') || '').startsWith('M6 19h20'));
+  const gato = [...hijos.slice(1, caja), ...hijos.filter(e => e.tagName === 'ellipse')];
+  if (caja < 2) return;
+  // gato tuxedo de cuerpo entero, de perfil y mirando a la derecha
+  const pata = (x, clase, color) => `<g class="pata ${clase} ${x < 30 ? 'tras' : 'del'}" style="transform-origin:${x}px 26px">` +
+    `<path d="M${x} 26V35" stroke="${color}" stroke-width="4.6" stroke-linecap="round" fill="none"/>` +
+    `<ellipse cx="${x + 1.2}" cy="36" rx="3.2" ry="2.1" fill="#fff" stroke="#16161a" stroke-width=".6"/></g>`;
+  const CUERPO = '<g class="rafagas" stroke="#8e8e93" stroke-width="1.4" stroke-linecap="round"><path d="M-12 16h11M-16 24h13M-10 31h9"/></g>' + pata(19, 'b', '#3a3a42') + pata(39, 'a', '#3a3a42') +
+    '<g class="tronco">' +
+    '<g class="cola"><path d="M14 22C6 21 3 15 6 7" stroke="#16161a" stroke-width="4.2" stroke-linecap="round" fill="none"/><path d="M5.8 9.5L6 7" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></g>' +
+    '<ellipse cx="27" cy="23" rx="16" ry="8.5" fill="#16161a"/>' +
+    '<path d="M27 30.5C34 31.5 43 28 43 20C39 24 33 25 27 30.5z" fill="#fff"/>' +
+    '<g><path d="M38.5 12L39.5 2.5L46 8.5L52 8.5L58.5 2.5L59 13C62 22 54 25 49 25C40 25 36 19 38.5 12z" fill="#16161a"/>' +
+    '<path d="M40.8 5.8L44 9L41 10.5zM57 5.8L54 9L57 10.5z" fill="#f2788f"/>' +
+    '<path d="M52 12C51 16 45 17 44 20.5C44 24 58 24 59.5 19.5C59 16.5 54 16 52 12z" fill="#fff"/>' +
+    '<circle cx="46.5" cy="14" r="2.3" fill="#ffd43b"/><circle cx="55.5" cy="14" r="2.3" fill="#ffd43b"/>' +
+    '<circle cx="47.2" cy="14" r="1.05" fill="#16161a"/><circle cx="56.2" cy="14" r="1.05" fill="#16161a"/>' +
+    '<path d="M51.3 18.2h3l-1.5 1.8z" fill="#f2788f"/>' +
+    '<path d="M57 20l6-1M57 21.5l5.5 1.2M47 20.5l-5 .2" stroke="#8e8e93" stroke-width=".5" fill="none"/></g></g>' +
+    pata(16, 'a', '#16161a') + pata(36, 'b', '#16161a');
+  const PRESA = '<path d="M9 14C2 15 1 20 4 24" stroke="#f2a0ae" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M8 13C10 5 21 4 29 8C34 9 40 12 43 15C40 18 34 19 28 19H14C11 19 8 16 8 13z" fill="#9a9ca3" stroke="#fff" stroke-width="1"/>' +
+    '<circle cx="31" cy="8" r="4" fill="#8b8d94"/><circle cx="31.3" cy="8.2" r="2.2" fill="#f2a0ae"/>' +
+    '<path d="M35 11.5l3 3M38 11.5l-3 3" stroke="#16161a" stroke-width="1.2"/><circle cx="43" cy="15" r="1.5" fill="#f2788f"/>' +
+    '<path d="M17 19v4M25 19v4" stroke="#f2a0ae" stroke-width="2" stroke-linecap="round"/>';
+  logo.addEventListener('pointerdown', e => e.stopPropagation());
+  logo.addEventListener('click', e => {
+    e.stopPropagation();
+    if (titulo.classList.contains('paseo') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    titulo.classList.add('paseo');
+    logo.querySelector('.presa')?.remove();
+    const l = logo.getBoundingClientRect(), m = marca.getBoundingClientRect(), pantalla = document.documentElement.clientWidth;
+    const ancho = 52, alto = ancho * 40 / 64;
+    // pista fija: el gato puede salir de la pantalla sin generar desplazamiento
+    const pista = document.createElement('div');
+    pista.className = 'gato-pista';
+    pista.style.height = `${titulo.closest('header').getBoundingClientRect().bottom + 14}px`;
+    const suelto = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    suelto.setAttribute('class', 'gato-suelto');
+    suelto.setAttribute('viewBox', '0 0 64 40');
+    suelto.setAttribute('width', ancho); suelto.setAttribute('height', alto);
+    suelto.setAttribute('aria-hidden', 'true');
+    suelto.innerHTML = CUERPO + `<g class="boca" opacity="0"><g transform="translate(44 17) scale(.46)">${PRESA}</g></g>`;
+    // el ratón gris pasa corriendo y el gato sale tras él
+    const raton = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    raton.setAttribute('class', 'raton');
+    raton.setAttribute('viewBox', '0 0 44 22');
+    raton.setAttribute('width', 26); raton.setAttribute('height', 13);
+    raton.setAttribute('aria-hidden', 'true');
+    const pie2 = (x, clase) => `<path class="paso ${clase}" style="transform-origin:${x}px 17px" d="M${x} 17v4" stroke="#f2a0ae" stroke-width="2.2" stroke-linecap="round"/>`;
+    raton.innerHTML = '<path class="rabo" d="M10 15C3 16 0 11 2 6" stroke="#f2a0ae" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+      pie2(14, 'a') + pie2(19, 'b') + pie2(27, 'b') + pie2(32, 'a') +
+      '<path d="M8 15C9 6 21 4 29 8C34 9 40 12 43 15C40 17 34 19 28 19H14C11 19 8 17 8 15z" fill="#9a9ca3"/>' +
+      '<circle cx="28" cy="7" r="4.6" fill="#8b8d94"/><circle cx="28.3" cy="7.2" r="2.6" fill="#f2a0ae"/>' +
+      '<circle cx="35" cy="12.6" r="1.3" fill="#16161a"/><circle cx="43" cy="15" r="1.4" fill="#f2788f"/>' +
+      '<path d="M39 15.5l5 2.5M38.5 16.5l3 4" stroke="#6e6e73" stroke-width=".6"/>';
+    pista.append(raton, suelto); document.body.append(pista);
+    const cajaX = l.left + l.width / 2 - ancho / 2, cajaY = l.top + l.height * 0.6 - alto * 0.8;
+    const suelo = m.bottom - alto + 1, pie = l.right - 8;
+    // cada tramo: [duración, x, y, escalaX, escalaY, giro, visible]
+    const salto = (cajaX + pie) / 2 + 4;
+    const tramos = [
+      [0, cajaX, cajaY + 7, 0.4, 0.4, 0, 0],
+      [640, cajaX, cajaY + 7, 0.5, 0.5, 0, 0],       // en la caja: ve pasar al ratón
+      [120, cajaX, cajaY + 3, 0.8, 0.6, 0, 1],       // toma impulso
+      [200, salto, cajaY + 2, 0.92, 1.12, -28, 1],   // gran salto estirado
+      [190, pie - 4, suelo - 8, 1.08, 0.98, 24, 1],  // cae de cabeza
+      [90, pie, suelo + 1, 1.18, 0.76, 4, 1],        // se amortigua
+      [100, pie + 4, suelo - 2, 0.95, 1.06, -5, 1],
+      [Math.min(2400, Math.max(1000, (pantalla - pie) * 3.2)), pantalla + 24, suelo, 1, 1, 0, 1], // persigue
+      [1, -ancho - 24, suelo, 1, 1, 0, 1],
+      [380, -ancho - 24, suelo, 1, 1, 0, 1],         // vuelve por la izquierda con su presa
+      [620, -14, suelo, 1, 1, 0, 1],
+      [220, -10, suelo + 3, 1.1, 0.8, 8, 1],         // se agazapa
+      [260, cajaX - 6, cajaY - 6, 0.92, 1.06, -20, 1],
+      [250, cajaX, cajaY + 1, 0.66, 0.66, 26, 1],
+      [130, cajaX, cajaY + 9, 0.4, 0.4, 8, 1]        // se mete en la caja
+    ];
+    const suma = n => tramos.slice(0, n).reduce((t, q) => t + q[0], 0);
+    const total = suma(tramos.length);
+    let t = 0;
+    const vuelo = suelto.animate(tramos.map(([d, x, y, ex, ey, giro, ver]) => {
+      t += d;
+      return { offset: Math.min(1, t / total), opacity: ver, transform: `translate(${x}px, ${y}px) rotate(${giro}deg) scale(${ex}, ${ey})` };
+    }), { duration: total, easing: 'linear', fill: 'forwards' });
+    // aviso: la caja tiembla, el gato se asoma atento y aparece un "!"
+    logo.animate([0, -7, 7, -6, 6, -3, 0].map(g => ({ transform: `rotate(${g}deg)` })), { duration: 380, delay: 160 });
+    gato.forEach(el => el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(2px)', offset: 0.25 }, { transform: 'translateY(-3.5px)', offset: 0.55 }, { transform: 'translateY(-3.5px)' }], { duration: 640, easing: 'ease-out' }));
+    const aviso = document.createElement('b');
+    aviso.textContent = '!';
+    aviso.style.cssText = `position:absolute;left:${l.right - 7}px;top:${Math.max(3, l.top - 5)}px;font:italic 900 18px/1 sans-serif;color:#ff453a`;
+    pista.append(aviso);
+    aviso.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.4)', offset: 0.3 }, { transform: 'scale(1)', offset: 0.45 }, { transform: 'scale(1)', opacity: 1 }, { transform: 'translateY(-4px)', opacity: 0 }], { duration: 480, delay: 260, fill: 'both' });
+    const polvo = (x, y, cuando) => [-1, -0.4, 0.4, 1].forEach(lado => {
+      const p = document.createElement('i');
+      p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:7px;height:7px;border-radius:50%;background:#c7c7cc;opacity:0`;
+      pista.append(p);
+      p.animate([{ transform: 'translate(0, 0) scale(.5)', opacity: 0.9 }, { transform: `translate(${lado * 18}px, ${-4 - Math.abs(lado) * 6}px) scale(1.3)`, opacity: 0 }], { duration: 340, delay: cuando });
+    });
+    polvo(l.left + l.width / 2, l.top + l.height * 0.55, suma(3));   // al despegar
+    polvo(pie + ancho / 2, m.bottom - 4, suma(5));                    // al caer
+    setTimeout(() => {
+      gato.forEach(el => { el.style.visibility = 'hidden'; });
+      logo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12, .82)' }, { transform: 'scale(.94, 1.08)' }, { transform: 'scale(1)' }], { duration: 320 });
+    }, suma(2));
+    setTimeout(() => suelto.querySelector('.boca').setAttribute('opacity', '1'), suma(9));
+    // el ratón entra por la izquierda, va siempre adelante y escapa por la derecha
+    const salida = suma(7), carrera = tramos[7][0];
+    const piso = m.bottom - 13 + 1;
+    const huye = (cuando, x, dy = 0) => ({ offset: cuando / total, transform: `translate(${x}px, ${piso + dy}px)` });
+    // va justo delante del hocico del gato
+    raton.animate([
+      huye(0, -34), huye(260, l.left + 4, -2), huye(salida, pie + 60), huye(salida + carrera, pantalla + 80), huye(total, pantalla + 80)
+    ], { duration: total, easing: 'linear', fill: 'forwards' });
+    // galopa mientras va por el suelo y por fuera de la pantalla
+    const inicio = suma(7), fin = suma(11);
+    setTimeout(() => suelto.classList.add('corre'), inicio);
+    setTimeout(() => suelto.classList.remove('corre'), fin);
+    vuelo.onfinish = () => {
+      pista.remove();
+      gato.forEach(el => {
+        el.style.visibility = '';
+        el.animate([{ transform: el.tagName === 'ellipse' ? 'translateY(3px)' : 'translateY(7px)' }, { transform: 'translateY(-1.2px)', offset: 0.7 }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out' });
+      });
+      // ya en su caja, con el ratón en el hocico; a los pocos segundos lo guarda
+      const presa = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      presa.setAttribute('class', 'presa');
+      presa.innerHTML = `<g transform="translate(7.6 12.6) scale(.37)">${PRESA}</g>`;
+      logo.append(presa);
+      presa.animate([{ opacity: 1 }, { opacity: 1, offset: 0.92 }, { opacity: 0 }], { duration: 5000, fill: 'forwards' }).onfinish = () => presa.remove();
+      titulo.classList.remove('paseo');
+    };
+  });
 });
 </script>
 </body>
