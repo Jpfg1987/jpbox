@@ -2481,15 +2481,15 @@ body > main { overflow-x: clip; }
   body main > section#viewer-sec { display: contents; }
   body main > section#viewer-sec > * { order: -1; }
   body main > :not(#menu):not(#viewer-sec) { order: 1; }
-  body:not(.visor-completo) #v3-wrap { position: sticky !important; top: var(--cab, 52px); z-index: 25; order: -2 !important; flex: none; height: clamp(170px, 34vh, 280px) !important; min-height: 0 !important; box-shadow: 0 0 0 6px var(--bg); }
-  body #menu .prec-bar { top: calc(var(--cab, 52px) + clamp(170px, 34vh, 280px) + 6px); }
+  body:not(.visor-completo) #v3-wrap { position: sticky !important; top: var(--cab, 52px); z-index: 25; order: -2 !important; flex: none; height: clamp(220px, 42vh, 360px) !important; min-height: 0 !important; box-shadow: 0 0 0 6px var(--bg); }
+  body #menu .prec-bar { top: calc(var(--cab, 52px) + clamp(220px, 42vh, 360px) + 6px); }
 }
 @media (max-width: 820px) { body main > section#viewer-sec { top: var(--cab, 96px) !important; } }
 @media (min-width: 821px) { body #menu { top: calc(var(--cab, 96px) + 8px) !important; max-height: calc(100vh - var(--cab, 96px) - 20px) !important; } }
 /* Espesores: mismo desplegable que Material */
 #menu .combo { display: none !important; }
 #menu select#t, #menu select#divT_sel { display: block !important; height: 30px !important; font-size: .84rem !important; }
-#tema { flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; font-size: 1.05rem; cursor: pointer; }
+#tema { flex: none; width: 29px; height: 29px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; font-size: 1.05rem; cursor: pointer; }
 /* Nombres del plano sin trazo blanco */
 #view svg text { stroke: none !important; }
 /* Espesor y su valor personalizado: un gris suave, más oscuro que el fondo */
@@ -2498,6 +2498,20 @@ html:not(.oscuro) #menu .tc-panel { background: #e5e5ea !important; border: 0 !i
 /* Plano 2D y sus opciones con el mismo ancho que el visor 3D */
 body #plan-sec, html.oscuro body #plan-sec { padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; min-width: 0; }
 @media (min-width: 821px) { body main > #plan-sec { grid-column: 2 !important; } }
+/* Escritorio: visor más alto y sin separación entre Zoom 3D, Zoom del plano y plano 2D */
+@media (min-width: 821px) {
+  body:not(.visor-completo) main > section#viewer-sec #v3-wrap { height: clamp(380px, 68vh, 720px) !important; max-height: none !important; }
+  body > main { row-gap: 0 !important; grid-template-rows: auto 1fr; align-content: start; }
+  body main > #menu { grid-column: 1 !important; grid-row: 1 / span 2 !important; align-self: start; }
+  body main > section#viewer-sec { grid-column: 2 !important; grid-row: 1 !important; }
+  body main > #plan-sec { grid-row: 2 !important; align-self: start; }
+  body main > section#viewer-sec > :last-child { margin-bottom: 0 !important; padding-bottom: 0; }
+  body main > #plan-sec { gap: 7px !important; margin-top: 7px !important; }
+  body #plan-sec > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  body #plan-sec #view ~ * { margin-top: 8px !important; }
+}
+/* Modo oscuro: la unidad (mm/cm) va sin fondo en todas las pestañas */
+html.oscuro #menu button.unidad { background: transparent !important; border: 0 !important; color: var(--muted) !important; }
 /* Modo oscuro (los visores 3D y 2D siguen claros) */
 html.oscuro { --bg: #000; --fg: #f5f5f7; --fg-soft: #d2d2d7; --card: #2c2c2e; --line: #3a3a3c; --muted: #98989d; color-scheme: dark; }
 html.oscuro, html.oscuro body, html.oscuro body > header { background: #000 !important; color: #f5f5f7; }
@@ -2517,7 +2531,7 @@ html.oscuro button.primary { background: #0071e3 !important; color: #fff !import
   b.id = 'tema'; b.type = 'button';
   const pintar = () => {
     const osc = raiz.classList.contains('oscuro');
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto">' + (osc
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto">' + (osc
       ? '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/>'
       : '<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/>') + '</svg>';
     b.setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
