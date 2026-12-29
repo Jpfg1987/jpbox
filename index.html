@@ -756,7 +756,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     <p id="msg" role="status"></p>
     <div id="v3-wrap">
       <button id="ampliar-visor" type="button" aria-label="Ver en pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="21" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
+      <div id="barras-completo" hidden><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9L3 3M3 8V3h5M15 15l6 6M21 16v5h-5M15 9l6-6M16 3h5v5M9 15l-6 6M3 16v5h5"/></svg><button type="button" data-barra="exp" data-paso="-5" aria-label="Separar piezas: menos">−</button><input id="barra-exp" type="range" min="0" max="60" step="1" value="12" aria-label="Separar piezas"><button type="button" data-barra="exp" data-paso="5" aria-label="Separar piezas: más">+</button></div><div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4"/></svg><button type="button" data-barra="z3" data-paso="-0.5" aria-label="Zoom: menos">−</button><input id="barra-z3" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><button type="button" data-barra="z3" data-paso="0.5" aria-label="Zoom: más">+</button></div></div>
       <button id="cerrar-visor" type="button" aria-label="Cerrar pantalla completa" hidden>✕</button>
       <canvas id="v3" role="img" aria-label="Vista 3D de la caja"></canvas>
       <div id="v3-fallback">No se pudo iniciar la vista 3D en este navegador.</div>
@@ -788,7 +788,8 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
     </div>
     <div class="zm">
       <span>Separar piezas</span>
-      <input id="exp" type="range" min="0" max="60" value="21" aria-label="Separar piezas">
+      <input id="exp" type="range" min="0" max="60" value="12" aria-label="Separar piezas">
+      <label class="chk-inline sw-tapa sw-girar">Girar<input id="girar" type="checkbox" checked></label>
     </div>
     <div class="zm">
       <span>Zoom 3D</span>
@@ -1932,12 +1933,13 @@ function madera() {
   return veta;
 }
 
-function materiales(k = v('mat')) {
+function materiales(k = v('mat'), macizo = false) {
   const base = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
   const M = (T, o) => new T({ ...base, ...o });
   if (k === 'acrilico') {
-    const o = { transparent: true, depthWrite: false, shininess: 140, specular: 0xffffff };
-    return [M(THREE.MeshPhongMaterial, { ...o, color: 0x9fd8f5, opacity: 0.6 }), M(THREE.MeshPhongMaterial, { ...o, color: 0x4fb4e8, opacity: 0.6 })];
+    // las paredes de la caja van macizas; los separadores siguen translúcidos
+    const o = { shininess: 140, specular: 0xffffff, ...(macizo ? {} : { transparent: true, depthWrite: false, opacity: 0.6 }) };
+    return [M(THREE.MeshPhongMaterial, { ...o, color: 0x9fd8f5 }), M(THREE.MeshPhongMaterial, { ...o, color: 0x4fb4e8 })];
   }
   if (k === 'plastico') {
     const p = M(THREE.MeshPhongMaterial, { color: 0xf4f4f4, shininess: 45, specular: 0x333333 });
@@ -1971,7 +1973,7 @@ function makeDimLabel(text, worldHeight, viewH) {
 }
 
 function addDimLine(p1, p2, ext1, ext2, label, tickDir, scaleUnit, worldHeight, viewH) {
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0.5, depthTest: false, depthWrite: false });
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0.5, depthWrite: false }); // las paredes las tapan
   const pts = [
     new THREE.Vector3(...p1), new THREE.Vector3(...p2),
     new THREE.Vector3(...ext1), new THREE.Vector3(...p1),
@@ -2010,6 +2012,22 @@ function cotasPorPieza(worldHeight, viewH) {
     linea(p(x1 + o, y0), p(x1 + o, y1), p(x1, y0), p(x1, y1), y1 - y0, p(x1 + o, y0).sub(p(x1, y0)));
   });
   dimGroup.rotation.set(rx, ry, 0);
+}
+
+// Un número de cota que queda detrás de una pared no se dibuja (las líneas ya las recorta la profundidad)
+function ocultarCotasTapadas() {
+  if (!dimGroup.children.length) return;
+  scene.updateMatrixWorld(true);
+  cam.updateMatrixWorld(true);
+  const mira = cam.getWorldDirection(new THREE.Vector3()), rayo = new THREE.Raycaster();
+  const macizas = [];                                    // los separadores translúcidos no tapan
+  box.traverse(o => { if (o.isMesh && !o.material.transparent) macizas.push(o); });
+  dimGroup.children.forEach(o => {
+    if (!o.isSprite) return;
+    const punto = o.getWorldPosition(new THREE.Vector3());
+    rayo.set(punto.clone().addScaledVector(mira, -1), mira.clone().negate());   // desde la etiqueta hacia la cámara
+    o.visible = !rayo.intersectObjects(macizas, false).length;
+  });
 }
 
 function updateCotas3D(worldHeight, viewH) {
@@ -2157,7 +2175,7 @@ function view3d() {
           [0, 0, -1, W + x, 0, -1, 0, H, 1, 0, 0, 0],
           [1, 0, 0, 0,   0, 0, -1, H + x + tapa, 0, 1, 0, 0]
         ][i];
-        const m = new THREE.Mesh(g, materiales());
+        const m = new THREE.Mesh(g, materiales(v('mat'), true));
         m.add(new THREE.LineSegments(aristas(forma, t), new THREE.LineBasicMaterial({ color: edgeCol })));
         m.matrixAutoUpdate = false;
         m.matrix.set(...M, 0, 0, 0, 1);
@@ -2307,6 +2325,7 @@ function spin() {
     Object.assign(cam, { left: m.x - ancho - px, right: m.x + ancho - px, top: m.y + alto + py, bottom: m.y - alto + py, near: -20000, far: 20000 });
     updateCotas3D(cam.top - cam.bottom, h);
     cam.updateProjectionMatrix();
+    ocultarCotasTapadas();
     ren.render(scene, cam);
   } catch (e) {
     console.error('Error en spin:', e);
@@ -2737,6 +2756,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
         <label>Zoom<input data-v="zoom" type="range" min="0.5" max="6" step="0.1" value="1"></label>
         <label><input data-v="mover" type="checkbox"> Mover</label>
         <label><input data-v="cotas" type="checkbox" checked> Cotas</label>
+        <label><input data-v="girar" type="checkbox" checked> Girar</label>
         <label>Texto cotas<input data-v="dimT" type="range" min="60" max="250" step="5" value="155"></label>
         <label>Distancia cotas<input data-v="dimD" type="range" min="50" max="250" step="5" value="80"></label>
         <button data-v="frente" type="button">Frente</button><button data-v="full" type="button">Pantalla completa</button><button data-v="png" type="button">PNG</button>
@@ -2976,6 +2996,20 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && cont.classList.contains('full')) ctl('full').click(); });
   // Al entrar a Bastidores la vista siempre parte plana y de frente
   document.addEventListener('click', e => { if (e.target.closest('[data-modo="bastidor"]')) setTimeout(() => ctl('frente').click(), 0); });
+  // Girar: vuelta lenta (20 s), igual que en Corte láser; "Frente" la detiene para ver el marco de frente
+  let antesGiro = performance.now();
+  const girar = ahora => {
+    requestAnimationFrame(girar);
+    const dt = ahora - antesGiro;
+    if (dt < 33) return;
+    antesGiro = ahora;
+    const r = lienzo.getBoundingClientRect();
+    if (!ctl('girar').checked || !ren || dedos.size || !r.width || r.bottom < 0 || r.top > innerHeight) return;
+    ry = (ry + 2 * Math.PI / 20000 * Math.min(dt, 100)) % (2 * Math.PI);
+    pintar();
+  };
+  requestAnimationFrame(girar);
+  ctl('frente').addEventListener('click', e => { if (e.isTrusted) ctl('girar').checked = false; });
   ctl('png').onclick = () => { pintar(); const a = document.createElement('a'); a.href = lienzo.toDataURL('image/png'); a.download = 'bastidor-3d.png'; a.click(); };
   window.addEventListener('resize', () => pintar());
 
@@ -3685,7 +3719,7 @@ window.addEventListener('load', () => {
 window.addEventListener('load', () => {
   try {
     if (localStorage.getItem('jpbox-vista-35')) return;
-    for (const [id, valor] of [['exp', 21], ['showDim', true], ['dimT', 155], ['dimD', 80], ['matDiv', 'acrilico']]) {
+    for (const [id, valor] of [['exp', 12], ['showDim', true], ['dimT', 155], ['dimD', 80], ['matDiv', 'acrilico']]) {
       const e = document.getElementById(id);
       if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
       e.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3843,7 +3877,7 @@ window.addEventListener('load', () => {
       sessionStorage.removeItem(MARCA);
     } catch (e) { return; }
     // sin separadores ni manilla: no caben o sobran en una caja de este tamaño
-    for (const [id, valor] of [['exp', 0], ['manSi', false], ['divX', 0], ['divY', 0], ['dimInt', false], ['lid', true], ['t', '8'], ['W', 10], ['D', 10], ['H', 10]]) {
+    for (const [id, valor] of [['girar', false], ['exp', 0], ['manSi', false], ['divX', 0], ['divY', 0], ['dimInt', false], ['lid', true], ['t', '8'], ['W', 10], ['D', 10], ['H', 10]]) {
       const e = document.getElementById(id);
       if (e.type === 'checkbox') e.checked = valor; else e.value = valor;
       e.dispatchEvent(new Event('input', { bubbles: true }));
@@ -3862,6 +3896,8 @@ window.addEventListener('load', () => {
       if (!sessionStorage.getItem(MARCA)) return;
       sessionStorage.removeItem(MARCA);
     } catch (e) { return; }
+    const giro = document.querySelector('#b-3d [data-v="girar"]');
+    if (giro) giro.checked = false;
     // sin travesaños: solo el marco
     for (const [k, valor] of [['w', 100], ['h', 100], ['col', 0], ['fil', 0], ['sc', 0], ['sf', 0]]) {
       const campo = document.querySelector(`#b-form [data-b="${k}"]`), rango = campo.closest('.fld').querySelector('input[type=range]');
@@ -4417,6 +4453,99 @@ window.addEventListener('load', () => {
     }, total + 60);
     setTimeout(() => pista.remove(), total + 450);
   });
+});
+</script>
+<style id="giro-3d">
+.zm > .sw-girar { flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; }
+</style>
+<script id="giro-3d-js">
+// Interruptor "Girar": la caja da vueltas lentamente en el visor 3D
+window.addEventListener('load', () => {
+  const sw = document.getElementById('girar');
+  if (!sw) return;
+  const VEL = 2 * Math.PI / 20000;            // una vuelta cada 20 segundos
+  let cuadro = 0, antes = 0;
+  const paso = ahora => {
+    cuadro = requestAnimationFrame(paso);
+    const dt = ahora - antes;
+    if (dt < 33) return;                      // 30 cuadros por segundo bastan y gastan menos batería
+    antes = ahora;
+    const r = V.getBoundingClientRect();
+    // se detiene mientras la arrastras o si el visor no está a la vista
+    if (dedos.size || !r.width || r.bottom < 0 || r.top > innerHeight) return;
+    ry = (ry + VEL * Math.min(dt, 100)) % (2 * Math.PI);
+    spin();
+  };
+  const aplicar = () => {
+    cancelAnimationFrame(cuadro);
+    if (sw.checked) { antes = performance.now(); cuadro = requestAnimationFrame(paso); }
+  };
+  sw.addEventListener('change', aplicar);
+  aplicar();                                  // parte encendido
+});
+</script>
+<style id="menu-visor-compacto">
+/* Menú de los visores 3D más pequeño (no afecta la pantalla completa) */
+html body #viewer-sec { row-gap: 0 !important; }
+html body #viewer-sec > .zm, html body #b-3d:not(.full) > #b-fila.zm { min-height: 0 !important; height: auto; margin: 3px 0 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; gap: 6px !important; flex-wrap: nowrap; }
+html body #viewer-sec > .zm :is(span, label), html body #b-3d:not(.full) > #b-fila span { font-size: .68rem !important; line-height: 1; white-space: nowrap; }
+html body #viewer-sec > .zm :is(select, button), html body #b-3d:not(.full) > #b-fila :is(select, button) { height: 23px !important; min-height: 0 !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: .68rem !important; line-height: 1; }
+html body #viewer-sec > .zm select { flex: 1 1 0; width: 0; min-width: 0; padding-left: 8px !important; padding-right: 16px !important; background-position: right 5px center; }
+html body #viewer-sec > .zm #png, html body #b-3d:not(.full) > #b-fila #b-png { flex: none; width: auto; padding-left: 8px !important; padding-right: 9px !important; gap: 4px; }
+html body #viewer-sec > .zm #png svg, html body #b-3d:not(.full) > #b-fila #b-png svg { width: 13px; height: 13px; }
+html body #viewer-sec > .zm input[type=range], html body #b-3d:not(.full) .b-ctl input[type=range] { height: 16px !important; margin-top: 0 !important; margin-bottom: 0 !important; }
+html body #viewer-sec input[type=checkbox], html body #b-3d:not(.full) .b-ctl input[type=checkbox] { zoom: .78; }
+html body #viewer-sec > .zm > label { gap: 4px; margin: 0; }
+html body #b-3d:not(.full) .b-ctl { gap: 3px 8px !important; padding: 3px 0 0 !important; font-size: .68rem !important; }
+html body #b-3d:not(.full) .b-ctl label { gap: 4px; margin: 0; min-height: 0; line-height: 1; font-size: .68rem !important; }
+html body #b-3d:not(.full) .b-ctl button { height: 21px; min-height: 0; padding: 0 8px !important; font-size: .68rem !important; }
+html body #viewer-sec > .zm #png svg { display: none; }
+/* Bastidores: deslizadores en la primera fila, interruptores y botones en la segunda */
+html body #b-3d:not(.full) .b-ctl label:has([data-v="exp"]), html body #b-3d:not(.full) .b-ctl label:has([data-v="zoom"]) { flex: 1 1 42%; min-width: 0; white-space: nowrap; }
+html body #b-3d:not(.full) .b-ctl label:has([data-v="exp"]) input, html body #b-3d:not(.full) .b-ctl label:has([data-v="zoom"]) input { flex: 1; width: 0 !important; min-width: 0; }
+/* interruptores y botones en una sola fila; texto y distancia de cotas al final */
+html body #b-3d:not(.full) .b-ctl label:has([data-v="dimT"]), html body #b-3d:not(.full) .b-ctl label:has([data-v="dimD"]) { order: 2; }
+</style>
+<script id="menu-visor-compacto-js">
+// Los dos materiales comparten la primera fila
+window.addEventListener('load', () => {
+  const sel = document.getElementById('matDiv'), png = document.getElementById('png');
+  if (!sel || !png) return;
+  const fila = png.closest('.zm'), vieja = sel.closest('.zm');
+  if (fila === vieja) return;
+  const rotulo = vieja.querySelector('span');
+  if (rotulo) { rotulo.textContent = 'Separadores'; fila.insertBefore(rotulo, png); }
+  fila.querySelector('span').textContent = 'Caja';
+  const ampliar = document.querySelector('#b-3d .b-ctl [data-v="full"]');
+  if (ampliar) ampliar.textContent = 'Ampliar';
+  fila.insertBefore(sel, png);
+  if (!vieja.querySelector('input, select, button')) vieja.remove();
+});
+</script>
+<style id="pct-separar">
+.pct-sep { flex: none; min-width: 30px; text-align: right; font: 600 .68rem/1 Inter, sans-serif; font-variant-numeric: tabular-nums; color: #515154; }
+html.oscuro .pct-sep { color: #d1d1d6; }
+#barras-completo .pct-sep, #b-barras .pct-sep { width: 34px; min-width: 0; text-align: center; color: #515154; }
+</style>
+<script id="pct-separar-js">
+// Porcentaje junto a "Separar piezas": en las dos pestañas y en pantalla completa
+window.addEventListener('load', () => {
+  const pares = [];
+  const poner = (ctl, despues, padre) => {
+    if (!ctl || !(despues || padre)) return;
+    const o = document.createElement('output');
+    o.className = 'pct-sep';
+    despues ? despues.after(o) : padre.append(o);
+    pares.push([ctl, o]);
+  };
+  const laser = document.getElementById('exp'), bast = document.querySelector('#b-3d .b-ctl [data-v="exp"]');
+  poner(laser, laser);
+  poner(bast, bast);
+  poner(laser, null, document.querySelector('#barras-completo > div'));
+  poner(bast, null, document.querySelector('#b-barras > div'));
+  const pintar = () => pares.forEach(([c, o]) => { o.textContent = `${Math.round((c.value - c.min) / (c.max - c.min) * 100)}%`; });
+  ['input', 'change', 'click'].forEach(n => document.addEventListener(n, () => requestAnimationFrame(pintar), true));
+  pintar();
 });
 </script>
 </body>
