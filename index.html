@@ -4548,5 +4548,81 @@ window.addEventListener('load', () => {
   pintar();
 });
 </script>
+<style id="girar-completo">
+body .girar-full { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 10px; border-radius: 16px; background: rgba(255,255,255,.88); font: 600 .68rem/1 Inter, sans-serif; color: #515154; cursor: pointer; }
+body #barras-completo input.girar-full-sw, body #b-barras input.girar-full-sw { flex: none; width: 36px !important; height: 20px !important; min-height: 0; margin: 0; padding: 0; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; background: #d2d2d7 radial-gradient(circle at 10px 50%, #fff 8px, transparent 8.5px); cursor: pointer; transform: none; }
+body #barras-completo input.girar-full-sw:checked, body #b-barras input.girar-full-sw:checked { background: #1d1d1f radial-gradient(circle at 26px 50%, #fff 8px, transparent 8.5px); }
+</style>
+<script id="girar-completo-js">
+// Interruptor "Girar" también en la pantalla completa de las dos pestañas
+window.addEventListener('load', () => {
+  const pares = [];
+  [['barras-completo', '#girar'], ['b-barras', '#b-3d .b-ctl [data-v="girar"]']].forEach(([id, sel]) => {
+    const barras = document.getElementById(id), principal = document.querySelector(sel);
+    if (!barras || !principal) return;
+    const rotulo = document.createElement('label');
+    rotulo.className = 'girar-full';
+    rotulo.innerHTML = 'Girar<input type="checkbox" class="girar-full-sw">';
+    barras.append(rotulo);
+    const copia = rotulo.querySelector('input');
+    copia.addEventListener('change', e => {
+      e.stopPropagation();
+      principal.checked = copia.checked;
+      principal.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    copia.addEventListener('input', e => e.stopPropagation());
+    pares.push([principal, copia]);
+  });
+  // refleja cambios hechos fuera (restablecer, "Frente", el interruptor normal)
+  const igualar = () => pares.forEach(([a, b]) => { b.checked = a.checked; });
+  ['change', 'click'].forEach(n => document.addEventListener(n, () => requestAnimationFrame(igualar), true));
+  igualar();
+});
+</script>
+<style id="completa-como-laser">
+/* Bastidores: mismos botones y fondo de pantalla completa que Corte láser */
+html body #b-3d .b-ctl [data-v="full"] { display: none !important; }
+html body #b-barras input.girar-full-sw { zoom: .78; }
+html body #b-3d #b-ampliar { position: absolute; right: 8px; z-index: 5; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+html body #b-3d.full #b-ampliar { display: none; }
+html body #b-3d.full #b-x { display: block; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 5; }
+html body #b-3d.full canvas { background: radial-gradient(120% 90% at 50% 25%, #f4f4f6, #e8e8ea 60%, #dedee2) !important; }
+</style>
+<script id="completa-como-laser-js">
+window.addEventListener('load', () => {
+  const cont = document.getElementById('b-3d'), x = document.getElementById('b-x');
+  const abrir = document.getElementById('ampliar-visor'), cerrar = document.getElementById('cerrar-visor');
+  const original = cont?.querySelector('.b-ctl [data-v="full"]'), lienzo = cont?.querySelector('canvas');
+  if (!cont || !x || !abrir || !cerrar || !original || !lienzo) return;
+  const boton = abrir.cloneNode(true);
+  boton.id = 'b-ampliar'; boton.hidden = false;
+  cont.append(boton);
+  boton.onclick = () => original.click();
+  x.textContent = cerrar.textContent;
+  // copia el aspecto exacto de los botones de Corte láser
+  const vestir = (de, a) => {
+    const cs = getComputedStyle(de);
+    for (const p of ['width', 'height', 'min-width', 'min-height', 'padding', 'border', 'border-radius', 'background', 'box-shadow', 'color', 'font-family', 'font-size', 'font-weight', 'line-height'])
+      a.style.setProperty(p, cs.getPropertyValue(p), 'important');
+  };
+  const ubicar = () => {
+    vestir(abrir, boton); vestir(cerrar, x);
+    const icono = boton.querySelector('svg');
+    icono.style.cssText = 'width:16px;height:16px;flex:none';
+    // barras verticales y "Girar": mismos estilos que las de Corte láser
+    const laser = document.getElementById('barras-completo'), barras = document.getElementById('b-barras');
+    if (laser && barras) {
+      const partes = 'button, .girar-full, output';
+      const de = [...laser.querySelectorAll(partes)], a = [...barras.querySelectorAll(partes)];
+      de.forEach((el, i) => a[i] && vestir(el, a[i]));
+      for (const p of ['background-color', 'border', 'border-radius', 'box-shadow', 'padding', 'gap'])
+        barras.style.setProperty(p, getComputedStyle(laser).getPropertyValue(p), 'important');
+    }
+    boton.style.top = `${lienzo.offsetTop + lienzo.offsetHeight - boton.offsetHeight - 8}px`;
+  };
+  new ResizeObserver(ubicar).observe(lienzo);
+  ubicar();
+});
+</script>
 </body>
 </html>
