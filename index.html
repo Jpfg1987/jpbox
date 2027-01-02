@@ -738,7 +738,7 @@ body header .subtitle { font-family: JpDinBlack, 'DIN Offc Cond Black', 'Barlow 
       </div>
     </div>
 
-    <details open>
+    <details>
       <summary>Caja</summary>
       <div style="display:flex;justify-content:flex-end;padding:2px 0 8px"><label class="chk-inline" style="text-transform:none;letter-spacing:0"><em><strong>Tapa&nbsp; </strong></em>
         <input id="lid" type="checkbox">
@@ -1038,7 +1038,7 @@ function buildUI() {
     ['y', 'Laterales'],
     ['z', 'Esquinas']
   ].map(([d, label]) => `
-    <details ${d === 'x' ? 'open' : ''}>
+    <details>
       <summary>${label}</summary>
       <div class="g">
         <h4 class="sub full">Dedos</h4>
@@ -2733,15 +2733,15 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
 </style>
 <section id="bastidor" aria-label="Bastidores">
   <div id="b-form">
-    <details class="panel" open><summary>Informe</summary><div class="b-g">
+    <details class="panel"><summary>Informe</summary><div class="b-g">
       <label>Proyecto<input data-b="proy" type="text" maxlength="40" value="Bastidor DHL ATACAMA"></label>
       <label>Cliente<input data-b="cli" type="text" maxlength="40" value="DHL Supply Chain"></label>
     </div></details>
-    <details class="panel" open><summary>Medidas</summary><div class="b-g">
+    <details class="panel"><summary>Medidas</summary><div class="b-g">
       <label>Largo (cm)<input data-b="w" type="number" min="1" step="0.1" value="500"></label>
       <label>Alto (cm)<input data-b="h" type="number" min="1" step="0.1" value="230"></label>
     </div></details>
-    <details class="panel" open><summary>Perfil</summary><div class="b-g">
+    <details class="panel"><summary>Perfil</summary><div class="b-g">
       <label>Tipo<select data-b="tipo"><option value="cuadrado">Perfil cuadrado</option><option value="rectangular">Perfil rectangular</option><option value="redondo">Tubo redondo</option><option value="angulo">Ángulo</option><option value="canal">Canal</option></select></label>
       <label>Material<select data-b="mat"><option value="acero">Acero al carbono</option><option value="inox">Acero inoxidable</option><option value="alu">Aluminio</option></select></label>
       <label>Ancho perfil (mm)<input data-b="a" type="number" min="5" step="1" value="20"></label>
@@ -2750,7 +2750,7 @@ body #modo-menu button[aria-current="true"] { background: #0071e3; color: #fff; 
       <label>Largo del perfil (cm)<input data-b="largo" type="number" min="100" step="10" value="600"></label>
       <input data-b="custom" type="hidden" value="0">
     </div></details>
-    <details class="panel" open><summary>Estructura</summary><div class="b-g">
+    <details class="panel"><summary>Estructura</summary><div class="b-g">
       <label>Columnas extra<input data-b="col" type="number" min="0" max="20" step="1" value="2"></label>
       <label>Filas extra<input data-b="fil" type="number" min="0" max="20" step="1" value="1"></label>
       <label>Ubicación de las filas<select data-b="zona"><option value="lat">Solo laterales</option><option value="todo">Todos los espacios</option></select></label>
@@ -5179,7 +5179,39 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #gMat .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}#gMat .sw button{width:auto;min-height:0;padding:3px 3px 5px;font-size:10.8px;border-color:var(--bb);background:var(--bot)}#gMat .sw i{height:34px}#gMat .sw button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 #puDib{display:block;width:100%;height:250px;touch-action:none;background:light-dark(#fff,#2c2c2e);border-radius:12px;box-shadow:0 0 0 1px light-dark(#0000000f,#3a3a3c)}#puDib text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:#0059b3;stroke:#fff;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}#panel [hidden]{display:none!important}#panel #chPos,#panel #col .row{display:flex;gap:6px}#panel #chPos button,#panel #col .row button{flex:1;min-width:0;padding:0 6px;font-size:12.4px;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
 
-#exL .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}#exL a{flex:1;color:inherit}#exL b{min-width:20px;text-align:center}#exL .step-btn{flex:0 0 32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}/* visor 3D arriba y plano 2D debajo, como en Corte láser */
+.ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
+.ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
+#foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
+#fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
+#fotoT{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));font-size:16px;text-align:center}#fotoL{color:#7cc0ff;padding:8px 0}
+#fotoX{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}#fotoX svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}#fotoX:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+/* una línea por opción: nombre, valor del ancho de su contenido y deshacer */
+#panel .g{gap:0 8px;padding-bottom:2px}#panel .sec-u{margin:3px 0}#panel .sec-u button{padding:1px 9px}#panel .sub{margin:8px 0 2px}
+#panel .lin,#panel .fila-manilla{min-height:32px;margin:0;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel .lin{display:grid;grid-template-columns:auto minmax(0,1fr) 22px;align-items:center;column-gap:6px}#panel .lin[hidden]{display:none}#panel .lin .fld-head{display:contents}
+#panel .lin .lb{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;font-size:13px;color:var(--ink)}#panel .lin .undo-btn{grid-column:3;grid-row:1}#panel .sw-tapa{font-size:13px;color:var(--ink)}#panel .lin>:is(select,input,.con-foto){grid-column:2;grid-row:1;justify-self:end}
+#panel .lin select,#panel .lin input[type=text]{width:auto;min-width:0;max-width:100%;height:26px;margin:0;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);color:var(--ink)}
+#panel .lin select{flex:0 1 auto;field-sizing:content;padding:0 4px 0 8px;font-size:13px;text-align:left;text-align-last:left;text-overflow:ellipsis}
+#panel .lin input[type=text]{width:108px;padding:0 8px;font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;cursor:ew-resize;touch-action:pan-y}#panel .lin input[type=text]:focus{border-color:#0071e3;outline:0;cursor:text}#panel .lin input.des{border-color:#0071e3;background:light-dark(#e8f2fd,#0a3257)}
+#panel .con-foto{display:flex;justify-content:flex-end;gap:5px;max-width:100%;min-width:0}#panel .lin .mini{flex:0 0 28px;width:28px;height:28px;border-radius:7px}#panel .g .note{margin:0;padding:3px 0 4px}
+#panel .mue .fld-head{grid-template-columns:minmax(0,1fr) 22px;min-height:28px}#panel .mue .lb{grid-column:1;justify-content:flex-start;font-size:13px;color:var(--ink)}#panel .mue .undo-btn{grid-column:2}#gMat .sw{margin:0 0 6px!important;gap:5px!important}#gMat .sw i{height:24px!important}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;padding-right:37px;border-bottom:1px solid light-dark(#0000000d,#ffffff14);font-size:13px;line-height:1.25}.pp a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px;padding:4px 0}.pp span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#panel .lin select,#panel .lin input[type=text]{height:30px;font-size:16px!important}}
+:host([data-escribe]) main #v3:not(.full){position:relative!important}:host([data-escribe]) .prec-bar{position:static!important}:host([data-escribe]) main{overscroll-behavior:contain}
+
+/* Productos Provelcar: filas bajas, con el precio a la derecha */
+#gPro .lin>label{cursor:pointer}#cat{max-height:236px;margin-top:5px;padding:0 6px}#gPro .ex{padding:3px 0;gap:7px;min-height:36px;font-size:12.5px;line-height:1.2}#gPro .ex a{text-decoration-color:light-dark(#0003,#fff4);text-underline-offset:2px}#gPro .ex span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}#panel #gPro .ex .mini{flex:0 0 32px;width:32px;height:32px;border-radius:7px}#panel #gPro .ex .step-btn{flex:0 0 28px;width:28px;height:28px}
+#panel #gPro #nPro,#panel #gPro #nFot{padding:5px 0 2px;text-align:left}
+#panel .fila-manilla{padding:2px 0}#panel .fila-manilla .sw-tapa:only-child{flex:1;justify-content:space-between}#panel #gMat .sw{grid-template-columns:repeat(5,minmax(0,1fr))}#panel #gMat .sw button{font-size:10.4px;padding:3px 2px 4px;line-height:1.15}#panel .g .row{margin:6px 0}
+/* − valor +, en un solo recuadro */
+#panel .lin>.pm{grid-column:2;grid-row:1;justify-self:end;display:flex;width:152px;height:30px;border:1px solid light-dark(#d9d9de,#48484a);border-radius:9px;background:light-dark(#fff,#2c2c2e);overflow:hidden}#panel .pm:has(input:focus),#panel .pm:has(.des){border-color:#0071e3}
+#panel .lin .pm input[type=text]{flex:1;width:0;min-width:0;height:100%;padding:0 2px;border:0;border-radius:0;background:none;text-align:center}
+#panel .pm button{flex:none;width:30px;min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-size:18px;font-weight:500;line-height:1;display:grid;place-items:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#panel .pm button:first-child{border-right:1px solid light-dark(#d9d9de,#48484a)}#panel .pm button:last-child{border-left:1px solid light-dark(#d9d9de,#48484a)}#panel .pm button:active{background:#0071e3;color:#fff}#panel .pm button:focus-visible{outline:2px solid #0071e3;outline-offset:-2px}
+#panel .lin,#panel .fila-manilla{min-height:36px}#panel .lin select{height:30px;border-radius:9px}#panel .pp{padding-right:28px}
+@media(max-width:800px){#panel .lin>.pm{width:170px;height:32px}#panel .pm button{width:36px;font-size:20px}#panel .lin .pm input[type=text]{height:100%}}
+#panel .lin{grid-template-columns:minmax(0,1fr) auto 22px}#panel .lin .lb{line-height:1.2}#panel .lin>select{max-width:205px}#panel .lin>.con-foto{max-width:232px}
+/* visor 3D arriba y plano 2D debajo, como en Corte láser */
 #work:not(.hoja){display:block;overflow-y:auto;scrollbar-width:thin;padding-bottom:10px}#work:not(.hoja) #v3:not(.full){height:clamp(320px,62dvh,760px)}#work.hoja #plano{display:none}
 #plano{display:flex;flex-direction:column;gap:7px;margin-top:10px}#work:not(.hoja) #avis{max-height:none}
 .zm{display:flex;align-items:center;gap:6px;padding:7px 10px;min-height:42px;border-radius:10px;background:var(--campo);box-shadow:0 0 0 1px light-dark(#0000000f,#2c2c2e);font-size:12.6px;color:light-dark(#515154,#f5f5f7);white-space:nowrap;margin:0 1px}.zm input[type=range]{flex:1;width:0;height:18px}.zm input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}
@@ -5206,7 +5238,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 <div class="app"><nav id="bar" aria-label="Menú de Mueblería"><div id="menus"></div><div id="tabs"></div></nav>
 <main>
 <section id="panel" aria-label="Diseño"><div class="prec-bar" id="prec"></div>
-<details id="sMod" open><summary>Modelo</summary><div class="mods" id="mods"></div></details>
+<details id="sMod"><summary>Modelo</summary><div class="mods" id="mods"></div></details>
 <details id="sMed"><summary>Medidas</summary><div class="g" id="gMed"></div></details>
 <details id="sInt"><summary>Interior y frentes</summary><div class="g" id="gInt"><p class="note">Toca un módulo para editarlo.</p><svg id="elev" role="img" aria-label="Vista frontal de los módulos"></svg>
 <div class="row"><button type="button" id="mAdd">Agregar</button><button type="button" id="mDup">Duplicar</button><button type="button" id="mDel">Quitar</button></div><div class="g" id="col"></div></div></details>
@@ -5233,6 +5265,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 </section></section>
 </main>
 </div>
+<dialog id="foto" aria-label="Foto del producto"><button type="button" id="fotoX" aria-label="Cerrar la foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="fotoC"><img id="fotoI" alt="" referrerpolicy="no-referrer"><p id="fotoM" hidden></p></div><div id="fotoT"><b id="fotoN"></b><span id="fotoP"></span><a id="fotoL" target="_blank" rel="noopener">Ver en Provelcar</a></div></dialog>
 <dialog id="dlg"><h2>Mis proyectos</h2><div class="guarda"><label>Nombre del proyecto<input id="nom" maxlength="80"></label><button id="dg">Guardar</button></div><p class="note" id="dn"></p><ul id="dl"></ul><button id="dx">Cerrar</button></dialog>
 <input type="file" id="file" accept=".json" hidden><div id="toast" role="status" hidden></div>
 
@@ -5441,6 +5474,175 @@ Tapa Adhesiva Negro 50 und.|329
 Tapa Adhesiva Haya 50 und.|329
 Tapa Adhesiva Peral 50 und.|329
 Tapa Adhesiva Nogal Amazónico 50 und.|329`.split('\n')){if(l[0]=='#'){PCAT[c=l.slice(1)]=[];continue}const[n,$,g]=l.split('|'),k=g||n.normalize('NFD').replace(/[\u0300-\u036f/"°&]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');PC[k]={n,$:+$,c};PCAT[c].push(k)}}
+// foto de cada producto, servida por la propia tienda; los que no están aquí no tienen foto en provelcar.cl
+const PFOT=Object.fromEntries(`zocalo-de-pvc-color-negro-15-cm-3-metros|ZOC_0008-2.jpg?v=1762310918
+tope-de-puerta-autoadhesivo-grande-50-und|tope_autoadhesivo.jpg?v=1776178156
+expulsador-gris-con-cabeza-de-iman|expulsador_iman_gris.jpg?v=1771963236
+cerradura-para-cajon-redonda|cerradura-redonda-015.jpg?v=1764071307
+patin-hilo-14-base-negra-und|PATIN_0006.jpg?v=1762309902
+salva-sifon-blanco|SALV_0001-2.jpg?v=1762351123
+pata-regulable-negra-870-mm-x-60-mm|1632829774.jpg?v=1764072938
+pasacable-metalico-rectangular-80-mm-x-160-mm|PASAC_0008.jpg?v=1762309902
+tapa-adhesiva-nogal-amazonico-50-und|Tapa-Adhesiva-Nogal-Amazonico.jpg?v=1764087539
+rueda-base-goma-50-mm-cfreno|RUEDA_0015.jpg?v=1762309903
+pata-regulable-satin-nickel-100-mm-x-50-mm|PATA_0008.jpg?v=1762309902
+soporte-percha-extraible-allora|Allora_Amb.jpg?v=1770120375
+juego-de-4-und-pata-plastica-100-mm-para-zocalo|PATA_0009.jpg?v=1762309901
+tapa-adhesiva-blanca-50-und|tapas_blister_1x1_sin_edicion.png?v=1766066525
+zocalo-de-pvc-color-aluminio-10-cm-3-metros|ZOC_0004.jpg?v=1762309913
+zocalo-de-pvc-color-negro-10-cm-3-metros|ZOC_0007-2.jpg?v=1762310940
+tapacanto-blanco-04-x-22-mm-300-mts|tapa-canto8906.jpg?v=1772456511
+perfil-negro-led-embutido-3-mts|perfil_led_embutir_negro.png?v=1766407271
+juego-de-4-und-pata-plastica-150-mm-para-zocalo|PATA_0011.jpg?v=1762309902
+expulsador-blanco-con-cabeza-de-goma|expulsador_blanco_goma.jpg?v=1771963289
+perfil-aluminio-para-led-embutido-3-mts|LED_24.5_X_7.jpg?v=1762309888
+zocalo-de-pvc-color-aluminio-15-cm-3-metros|ZOC_0001.jpg?v=1762309913
+pasacable-redondo-metalico-negro|PASAC_0012.jpg?v=1762309903
+expulsador-blanco-con-cabeza-de-iman|expulsador_blanco_iman.jpg?v=1771963270
+expulsador-gris-con-cabeza-de-goma|expulsador_goma_gris.jpg?v=1771963252
+pasacable-redondo-metalico-satin-nickel|PASAC_0011.jpg?v=1762309903
+picaporte-70-mm-niquelado-recto-und|picaporte-recto-006.jpg?v=1764072532
+tapa-adhesiva-negro-50-und|Tapa-Adhesiva-Negro.jpg?v=1764087523
+kit-kardex-500-mm-csoportes|KITK_0002.jpg?v=1762309887
+cerradura-de-boton|cerradura-boton-005.jpg?v=1764071274
+reten-magnetico-blanco-und|reten-magnetico-blanco-004.jpg?v=1764072758
+pasacable-metalico-cuadrado-80-mm-x-80-mm|PASAC_0007.jpg?v=1762309902
+zocalo-pvc-color-blanco-10-cm-3-metros|zocalo_color_blanco.jpg?v=1787764109
+tapa-hoyo-bisagras-35-mm-blanco|tapa_hoyo_blanco.jpg?v=1776178287
+picaporte-70-mm-niquelado-curvo-und|picaporte-curvo-003.jpg?v=1764072546
+pata-regulable-satin-nickel-710-mm-x-60-mm|PATA_0002.jpg?v=1762309901
+reten-rodillo-zinc-und|reten-rodillo-002.jpg?v=1764072787
+patin-hilo-38-base-negra-und|PATIN_0008.jpg?v=1762309902
+pata-regulable-negra-710-mm-x-60-mm|PATA_0016.jpg?v=1762309900
+tapacanto-pvc-verde-glaciar-23-x-1-5-metro-lineal|Tapacanto_Verde_Glaciar_e7befbb2-5fea-4a3c-b51f-11d690395594.jpg?v=1772454883
+rueda-base-nylon-50-mm-cfreno|RUEDA_0021.jpg?v=1762309901
+pasacable-plastico-negro|PASAC_0015.jpg?v=1762309901
+rueda-pu-transparente-50-mm-cfreno|IMG_2410.jpg?v=1776177283
+pata-regulable-negra-100-mm-x-50-mm|PATA_0018.jpg?v=1762309901
+tapacanto-negro-50-x-0-45-metro-lineal|tapacanto_negro.jpg?v=1772455107
+rueda-base-goma-40-mm-cfreno|RUEDA_0014.jpg?v=1762309903
+tapa-adhesiva-peral-50-und|Tapa-Adhesiva-Peral.jpg?v=1764087555
+pasacable-redondo-plastico-blanco|PASAC_0002.jpg?v=1762309901
+reten-magnetico-cafe-und|reten-magnetico-cafe-006.jpg?v=1764072743
+patin-hilo-38-base-blanca-und|PATIN_0007.jpg?v=1762309903
+cerradura-para-vidrio-doble-cromada|cerradura-vidrio-doble-cromada-001.jpg?v=1764071360
+tapacanto-blanco-22-x-1-5-metro-lineal|TAPACANTOBLANCO.png?v=1777925855
+tapacanto-pvc-castano-blanco-23-x-1-5-metro-lineal|tapacanto_castano_blanco.jpg?v=1772454239
+tapacanto-pvc-acacia-arena-23-x-1-5-metro-lineal|tapacanto_acacia_arena.jpg?v=1772454156
+tapacanto-pvc-carvalho-23-x-1-5-metro-lineal|Tapacanto_Carvalho_606ffc9d-95aa-43a6-b085-0d9703b78cdc.jpg?v=1772453606
+tapa-adhesiva-haya-50-und|Tapa-Adhesiva-Haya.jpg?v=1764087450
+rueda-base-nylon-40mm-cfreno|RUEDA_0020.jpg?v=1762309903
+pata-regulable-satin-nickel-870-mm-x-60-mm|PATA_0003.jpg?v=1762309902
+cerradura-para-vidrio-doble-negra|cerradura-vidrio-doble-negra-003.jpg?v=1764071391
+tapacanto-pvc-roble-rustico-23-x-1-5-metro-lineal|tapacanto_roble_rustico.jpg?v=1772454724
+tapacanto-pvc-negro-listo-22-x-0-4-metro-lineal|Tapacanto_Negro_Liso.jpg?v=1771866829
+rueda-de-pvc-gris-50-mm-cfreno|RUEDA_PVCGRIS50.png?v=1784733310
+rueda-pu-transparente-40-mm-cfreno|rueda_transparente_40.jpg?v=1776177321
+tapacanto-pvc-verde-glaciar-22-x-0-45-metro-lineal|Tapacanto_Verde_Glaciar.jpg?v=1771955310
+zocalo-pvc-color-blanco-15-cm-3-metros|zocalo_color_blanco_c0c73872-c0eb-4a01-bc43-faeb20f02951.jpg?v=1787764184
+tapacanto-pvc-aluminio-23-x-1-5-metro-lineal|tapacanto_aluminio_f4341733-b3c5-4c47-836e-753d4d619251.jpg?v=1777495120
+tapacanto-pvc-peral-22-x-0-4-metro-lineal|Tapacanto_Peral.jpg?v=1771954852
+tapacanto-pvc-lino-chiaro-22-x-0-45-metro-lineal|Tapacanto_Lino_Chiaro.jpg?v=1771954445
+tapacanto-pvc-gris-humo-22-x-0-45-metro-lineal|Tapacanto_Gris_Humo.jpg?v=1771954315
+pata-regulable-satin-nickel-140-mm-x-50-mm|PATA_0006.jpg?v=1762309902
+cerradura-para-vidrio-sencilla-negra|cerradura-vidrio-sencilla-negra-004.jpg?v=1764071459
+tapacanto-pvc-aluminio-22-x-0-40-metro-lineal|tapacanto_aluminio.jpg?v=1777495023
+tapacanto-alto-brillo-1-5-x-22-blanco-metro-lineal|TAPACANTOALTOBRILLO_2248db98-d2c0-4375-bb76-8d363e96525b.png?v=1777925755
+tapacanto-sahara-22-x-0-45-metro-lineal|tapacanto_sahara.jpg?v=1772653746
+tapacanto-pvc-marmara-23-x-1-5-metro-lineal|tapacanto_marmara.jpg?v=1772454605
+tapacanto-pvc-magma-23-x-1-5-metro-lineal|tapacanto_magma.jpg?v=1772454490
+tapacanto-pvc-legno-venezia-23-x-1-5-metro-lineal|tapacanto_legno.jpg?v=1772453998
+tapacanto-pvc-carvalho-22-x-0-45-metro-lineal|Tapacanto_Carvalho.jpg?v=1771867171
+tapacanto-pvc-espresso-22-x-0-45-metro-lineal|Tapacanto_Espresso.jpg?v=1771865719
+cerradura-para-vidrio-sencilla-cromada|cerradura-sencilla-vidrio-cromada-002.jpg?v=1764071338
+tapacanto-titanio-23-x-1-5-metro-lineal|tapacanto_titanio.jpg?v=1777494736
+tapacanto-rojo-22-x-0-4-metro-lineal|tapacanto_rojo.jpg?v=1777495701
+tapacanto-tokai-23-x-1-5-metro-lineal|Tapacanto_Tokai_18913dc6-513e-4593-a9ef-8f4075298b39.jpg?v=1777495831
+tapacanto-alto-brillo-0-4-x-22-metro-lineal|TAPACANTOALTOBRILLO.png?v=1777925631
+tapacanto-pvc-humo-velvet-23-x-1-5-metro-lineal|Tapacanto_Gris_Humo_8dbba774-7fa8-47aa-b069-5e2dc0f995cb.jpg?v=1772454368
+tapacanto-pvc-alaska-23-x-1-5-metro-lineal|tapacanto_alaska_acdf79ed-64bc-4e28-8474-8aa102d2ebd9.jpg?v=1772453883
+tapacanto-pvc-tokai-22-x-0-45-metro-lineal|Tapacanto_Tokai.jpg?v=1771955157
+tapacanto-pvc-seda-notte-22-x-0-4-metro-lineal|Tapacanto_Seda_notte.jpg?v=1771955025
+tapacanto-pvc-nougat-22-x-0-45-metro-lineal|Tapacanto_Nougat.jpg?v=1771954691
+tapacanto-pvc-maple-22-x-0-4-metro-lineal|Tapacanto_Maple.jpg?v=1771954580
+tapacanto-pvc-coigue-chocolate-22-x-0-4-metro-lineal|Tapacanto_Coigue_Chocolate.jpg?v=1771954087
+rueda-de-pvc-gris-65-mm-cfreno|RUEDAPVCGRIS60.png?v=1784732898
+pata-regulable-negra-140-mm-x-50-mm|PATA_0019.jpg?v=1762309901
+bisagra-recta-3d-cierre-suave-par|BISA_0020.jpg?v=1762309875
+bisagra-165-cierre-suave-unidad|BISA_0005.jpg?v=1762309874
+bisagra-recta-cierre-ama-suave-par|BIS_004.jpg?v=1762309875
+bisagra-prove-cierre-suave-recta-par|0114_baf080b1-dcc5-4f70-b470-3bdca52aaa11.jpg?v=1764336855
+bisagra-recta-push-soft-par|BIS_0020.jpg?v=1762309875
+bisagra-semi-curva-3d-cierre-suave-par|BISA_0023.jpg?v=1762309875
+bisagra-costado-falso-cierre-suave-par|bisagra-costado-falso-cierre-suave-002.jpg?v=1764070888
+bisagra-165-con-reten-unidad|bisagra-165-002.jpg?v=1764070860
+bisagra-curva-3d-cierre-suave-par|BISA_0022.jpg?v=1762309875
+bisagra-semi-curva-cierre-suave-ama-par|BIS_009.jpg?v=1762309876
+bisagra-negra-recta-cierre-suave-par|BKH01-A.jpg?v=1762309876
+bisagra-prove-cierre-suave-semi-curva-par|0115_8185d459-b74e-4f72-9efb-81410469de31.jpg?v=1764336883
+bisagra-despensa-155-cierre-suave-unidad|bisagra-despensa-013.jpg?v=1764070939
+bisagra-recta-sin-reten-par|recta_sin_reten.jpg?v=1771963217
+bisagra-intermedia-ducasse-par|BISA_0041.jpg?v=1762309876
+placa-de-reparacion-para-bisagras|Gemini_Generated_Image_9tqs5y9tqs5y9tqs.png?v=1784733973
+bisagra-recta-con-reten-par|BIS021.jpg?v=1764088910
+bisagra-super-curva-cierre-suave-ama-par|BIS_013.jpg?v=1762309877
+juego-de-bisagras-para-vidrio-negras|bisagra-vidrio-negra-003.jpg?v=1764070966
+bisagra-costado-falso-3d-cierre-suave-par|T90-3D-2.jpg?v=1762309901
+bisagra-negra-curva-cierre-suave-par|BKH01-C.jpg?v=1762309875
+bisagra-negra-semi-curva-cierre-suave-par|BKH01-B.jpg?v=1762309875
+bisagra-semi-curva-sin-reten-par|semi_curva_sin_reten.jpg?v=1771963183
+juego-de-bisagras-para-vidrio-cromadas|bisagra-vidrio-cromada-005.jpg?v=1764070984
+bisagra-curva-sin-reten-par|curva_sin_reten.jpg?v=1771963167
+bisagra-semi-curva-con-reten-par|BIS_016-2.jpg?v=1762351123
+bisagra-prove-cierre-suave-curva-par|0116_050c3fa1-d0b9-4446-b1fd-716ab56267a4.jpg?v=1764336909
+bisagra-super-curva-con-reten-par|BIS016.jpg?v=1787317231
+corredera-telescopica-cierre-suave|390-500.jpg?v=1762309734
+corredera-oculta-cierre-suave|CORRE_356-500.jpg?v=1762309875
+corredera-telescopica-push-soft|CORRE_380-500.jpg?v=1762309874
+corredera-telescopica-normal-h45|CORRE_245-500.jpg?v=1762309875
+corredera-oculta-cierre-suave-3d|810-450.jpg?v=1762309734
+corredera-telescopica-normal-h35|CORRE_257-500.jpg?v=1762309875
+corredera-telescopica-heavy-duty|1050-500.jpg?v=1762309734
+corredera-oculta-push-to-open|780-500.jpg?v=1762309734
+corredera-telescopica-push-to-open|telescopica_push_1.jpg?v=1787317499
+corredera-polin-blanca-sbp|CORRE_320-450.jpg?v=1762309875
+tirador-forza-negro|BK_3975-128.jpg?v=1762309875
+tirador-gola-tipo-j-negro|GOLA_BK175.jpg?v=1762309887
+tirador-forza-satin-nickel|3975-128.jpg?v=1762309734
+tirador-punta-bola-negro|BK_261-128.jpg?v=1762309875
+tirador-madrid-satin-nickel|3971-128.jpg?v=1762309734
+tirador-gola-tipo-u-negro|GOLA-BK176.jpg?v=1762309887
+tirador-gola-tipo-j-aluminio|GOLA175.jpg?v=1762309887
+tirador-balin-satin-nickel|3996-20.jpg?v=1762309734
+tirador-tokyo-negro|BK_262-128.jpg?v=1762309874
+tirador-madrid-negro|BK_3971-128.jpg?v=1762309874
+tirador-balin-negro|BK_3996-20.jpg?v=1762309874
+tirador-gola-tipo-u-aluminio|GOLA176.jpg?v=1762309887
+tirador-madrid-dorado|GD_3971-128.jpg?v=1762309887
+tirador-tokyo-aluminio|262-128.jpg?v=1762309734
+tirador-tokyo-dorado|GD_262-128.jpg?v=1762309886
+asa-embutida-redonda-satin-nickel|ASA_040.jpg?v=1762309876
+tirador-punta-bola-aluminio|261-128.jpg?v=1762309734
+tirador-balin-dorado-20x28|balin-dorado-005.jpg?v=1764070824
+tirador-venecia-negro-128-mm|BK-3911-128.jpg?v=1762309875
+tirador-corrido-modelo-curvo-1636-aluminio-3-metros|GOLA1636.jpg?v=1762309887
+tirador-corrido-punta-bola-negro-3-metros|1955_negro.jpg?v=1787763330
+manilla-riel-negro|Manilla_Riel_1.jpg?v=1776177034
+tirador-corrido-modelo-curvo-1636-negro-3-metros|1636_negro.png?v=1785765406
+asa-embutida-ovalada-satin-nickel|ASA_037.jpg?v=1762309875
+tirador-corrido-punta-bola-aluminio-3-metros|GOLA1955.jpg?v=1762309887
+tirador-corrido-tokyo-negro-3-metros|Tokyo_negro.jpg?v=1787763162
+manilla-riel-aluminio|manilla_riel_aluminio_9b786aad-168a-41b4-b714-0dd1c5a0480e.jpg?v=1776177162
+tirador-venecia-satin-nickel-128-mm|tirador_venecia.jpg?v=1775828429
+asa-embutida-ovalada-negra|asa-ovalada-negra-001.jpg?v=1764070664
+tirador-corrido-tokyo-aluminio-3-metros|262-3M.jpg?v=1762309734
+asa-pequena-35mm-satin-nickel|264-SN.jpg?v=1762309734
+asa-pequena-35mm-negra|264-BK.jpg?v=1762309734
+tirador-tipo-l-25-mm-x-25-mm|X_tiradores-tipo-l-0449815.jpg?v=1764088600
+asa-plastica-negra|TIRAD_0095.jpg?v=1762309902
+asa-plastica-blanca|TIRAD_0090.jpg?v=1762309902
+tirador-tipo-concha-antique|263-64.jpg?v=1762309734
+asa-pequena-35mm-dorada|264-GD.jpg?v=1762309734`.split('\n').map(l=>l.split('|'))),PFU=(k,w)=>`https://cdn.shopify.com/s/files/1/0626/4324/1023/files/${PFOT[k]}&width=${w}`;
 const pTrio=(a,b,c)=>({recta:a,semi:b,super:c}),pIg=a=>pTrio(a,a,a);
 // bisagras: [nombre, producto por codo, 2 si se vende por par, modelo que se dibuja, 1 si es negra]
 const PBIS={ret:['Con retén',pTrio('bisagra-recta-con-reten-par','bisagra-semi-curva-con-reten-par','bisagra-super-curva-con-reten-par'),2,'norm'],prove:['Prove cierre suave',pTrio('bisagra-prove-cierre-suave-recta-par','bisagra-prove-cierre-suave-semi-curva-par','bisagra-prove-cierre-suave-curva-par'),2,'suave'],ama:['Ama cierre suave',pTrio('bisagra-recta-cierre-ama-suave-par','bisagra-semi-curva-cierre-suave-ama-par','bisagra-super-curva-cierre-suave-ama-par'),2,'suave'],d3:['3D cierre suave',pTrio('bisagra-recta-3d-cierre-suave-par','bisagra-semi-curva-3d-cierre-suave-par','bisagra-curva-3d-cierre-suave-par'),2,'clip'],negra:['Negra cierre suave',pTrio('bisagra-negra-recta-cierre-suave-par','bisagra-negra-semi-curva-cierre-suave-par','bisagra-negra-curva-cierre-suave-par'),2,'suave',1],sin:['Sin retén, para puertas push',pTrio('bisagra-recta-sin-reten-par','bisagra-semi-curva-sin-reten-par','bisagra-curva-sin-reten-par'),2,'norm'],b165:['165° con retén',pIg('bisagra-165-con-reten-unidad'),1,'gran'],b165s:['165° cierre suave',pIg('bisagra-165-cierre-suave-unidad'),1,'gran']};
@@ -5687,7 +5889,7 @@ function nest(p,k,gs){
   if(!best||sc<best.sc)best={sc,sh}}
  const used=it.reduce((s,g)=>s+g.cL*g.cA,0),ns=best.sh.length;
  return{SL,SA,sheets:best.sh,no,uso:ns?used/(ns*SL*SA):0}}
-if(typeof module!='undefined')module.exports={CHAPA,PC,PCAT,PBIS,PRIE,PTIR,PRUE,PPAT,PTAP,PTAP15,PU,RIEL,BISM,perfEn,gen,norm,PRE,C,BASE,anchos};
+if(typeof module!='undefined')module.exports={CHAPA,PFOT,PC,PCAT,PBIS,PRIE,PTIR,PRUE,PPAT,PTAP,PTAP15,PU,RIEL,BISM,perfEn,gen,norm,PRE,C,BASE,anchos};
 {
 const host=document.getElementById('muebleria'),root=host.attachShadow({mode:'open'});root.append(document.getElementById('muebleria-tpl').content.cloneNode(true));
 const $=i=>root.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -5727,6 +5929,7 @@ addEventListener('pointerdown',e=>{const c=e.composedPath();if(drop&&!c.includes
 for(const n of['input','change'])host.addEventListener(n,e=>e.stopPropagation());
 addEventListener('keydown',e=>{
  if(!host.clientWidth)return;
+ if($('foto').open)return; // Escape cierra la foto y nada más
  if(e.key=='Escape'&&!drop&&full())return completa();
  if(drop){if(e.key=='Escape')return cerrar(1);if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();const l=[...drop.d.querySelectorAll('button:not(:disabled)')],i=l.indexOf(root.activeElement);l[(i+(e.key=='ArrowDown'?1:-1)+l.length)%l.length]?.focus()}return}
  if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
@@ -5746,7 +5949,7 @@ function elegir(k){cargar(de(k));if(!calm)verDemo()}
 // Por dentro todo sigue en mm: la unidad solo cambia cómo se muestra y se escribe
 const SECU={lmX:'sCha',lmY:'sCha',lmD:'sCha',lmS:'sCha',chX:'sCha',chY:'sCha',chD:'sCha',puU:'sHer',puV:'sHer',W:'sMed',H:'sMed',D:'sMed',baseH:'sMed',w:'sInt',dh:'sInt',dw:'sInt',manD:'sInt',manS:'sInt',manX:'sInt',manY:'sInt',bisK:'sHer',bisF:'sHer',bisE:'sHer',hol:'sHer',rielY:'sHer',rielD:'sHer',SL:'sMat',SA:'sMat',BL:'sMat',BA:'sMat',kerf:'sCor',trim:'sCor'};
 const LC={w:[0,3000],dh:[90,500],dw:[150,4000],manD:[2,20],manS:[16,600],manX:[-600,600],manY:[-300,300],shelves:[0,12],drawers:[0,8],bisN:[0,8]};
-const BARRA={lmX:[15,300],lmY:[-300,300],chX:[12,300],chY:[-300,300],lmS:[16,320],pcha:[0,2e4],prue:[0,1e4],baseH:[30,300],pc:[0,2e5],pf:[0,2e5],pb:[0,1e5],pcanto:[0,3000],pbis:[0,1e4],pcor:[0,5e4],ptir:[0,3e4],ppata:[0,1e4],mano:[0,1e6],rec:[0,200]}; // recorrido de la barra en los precios
+
 const PASO={prue:10,pcha:100,pc:1000,pf:1000,pb:1000,mano:1000,pcor:100,ptir:100,pbis:100,ppata:100,pcanto:10}; // cuánto vale "1" de Precisión / Paso en cada precio
 const uni={};{const g=LS.get('jpm-unidades')||{};for(const s of Object.values(SECU))uni[s]=g[s]=='cm'?'cm':'mm'}
 let paso=1;
@@ -5754,55 +5957,85 @@ const campo=k=>k.replace('c*.',''),fU=k=>uni[SECU[k]]=='cm'?10:1,ver1=(k,v)=>+(v
 const cota=v=>`${ver1('W',v)} ${uni.sMed}`.replace('.',',');
 const entero=f=>['shelves','drawers','bisN','lf','lc'].includes(f),pasoDe=f=>entero(f)?1:PASO[f]?Math.max(1,PASO[f]*paso):paso;
 const limite=k=>k=='lc'?[1,8]:k=='c*.dw'?[150,maxCajon()]:LC[campo(k)]||LIM[k];
-const barra1=k=>BARRA[k]||(k=='c*.w'?[0,Math.max(300,p.W-(p.cols.length+1)*p.t-200*(p.cols.length-1))]:limite(k));
 
-/* ---------- manejadores: los mismos de Corte láser ---------- */
+
+/* ---------- manejadores: una línea por opción, como en Precios ---------- */
 const UNDO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
-const ICO={ancho:'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4',fondo:'M5 19L19 5M10 5h9v9M5 10v9h9',alto:'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4',esp:'M3 8h18M3 16h18M12 8v8',kerf:'M3 5h7v14H3zM14 5h7v14h-7zM12 2v20',margen:'M3 3v18M21 3v18M5 17h4V8h6v9h4',repisa:'M4 4v16M20 4v16M4 9h16M4 15h16',cajon:'M4 4h16v16H4zM4 12h16M10 8h4M10 16h4'};
-const ico=i=>i?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg>`:'';
-const cab=(k,t,i,u)=>`<div class="fld-head">${u?`<span class="unidad"${u=='u'?` data-un="${SECU[campo(k)]}"`:''}>${u=='u'?'':u}</span>`:''}<span class="lb">${ico(i)}<span>${t}</span></span><button type="button" class="undo-btn" data-undo="${k}" title="Deshacer ${t}" aria-label="Deshacer ${t}">${UNDO}</button></div>`;
-// número con − y +, barra y deshacer. u: 'u' muestra mm/cm; otro texto se muestra tal cual
-const num=(id,k,t,{i='',u=SECU[campo(k)]?'u':'',full=0,eq=0}={})=>`<div class="fld${full?' full':''}">${cab(k,t,i,u)}<div class="ctrl-row"><button type="button" class="step-btn" data-dec="${k}" aria-label="Restar ${t}">−</button><input id="${id}" type="number" inputmode="decimal" step="any" data-n="${k}" aria-label="${t}"><button type="button" class="step-btn" data-inc="${k}" aria-label="Sumar ${t}">+</button></div><input id="${id}_r" type="range" data-r="${k}" aria-label="${t}">${eq?`<span class="eq-mm" data-eq="${k}"></span>`:''}</div>`;
-const lista1=(id,k,t,op,{i='',full=0,gris=0}={})=>`<div class="fld${full?' full':''}${gris?' gris':''}">${cab(k,t,i,'')}<select id="${id}" data-l="${k}" aria-label="${t}">${op.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></div>`;
+
+
+const cab=(k,t)=>`<div class="fld-head"><span class="lb"><span>${t}</span></span><button type="button" class="undo-btn" data-undo="${k}" title="Deshacer ${t}" aria-label="Deshacer ${t}">${UNDO}</button></div>`;
+// nombre a la izquierda; valor con su unidad y deshacer a la derecha. Se escribe, o se desliza el dedo sobre él según Precisión / Paso
+const DIN=['pc','pf','pb','pcanto','pbis','pcor','ptir','pcha','ppata','prue','mano'],esDin=k=>DIN.includes(k),CERO={'c*.w':'Automático','c*.bisN':'Automático'};
+const num=(id,k,t)=>`<div class="fld full lin">${cab(k,t)}<div class="pm" role="group" aria-label="${t}"><button type="button" data-pm="${k}" data-d="-1" aria-label="Restar ${t}">−</button><input id="${id}" type="text" inputmode="${esDin(k)||entero(campo(k))?'numeric':/^(rielY|lmY|chY|c\*\.man[XY])$/.test(k)?'text':'decimal'}" autocomplete="off" data-n="${k}" aria-label="${t}"><button type="button" data-pm="${k}" data-d="1" aria-label="Sumar ${t}">+</button></div></div>`;
+const crudo=k=>String(ver1(campo(k),tomar(k))).replace('.',','),texto=k=>{const f=campo(k),v=tomar(k);return esDin(k)?clp(v):k=='rec'?crudo(k)+'%':CERO[k]&&!v?CERO[k]:ver1(f,v).toLocaleString('es-CL',{maximumFractionDigits:3})+(SECU[f]?' '+uni[SECU[f]]:'')};
+// "1.830" es mil ochocientos treinta; "4.5" y "4,5" son cuatro y medio
+const leido=(k,t)=>{if(esDin(k))return parseInt(t.replace(/\D/g,''),10);const f=campo(k),[a]=limite(k),x=t.replace(/[^\d.,-]/g,''),v=leer(f,parseFloat(x.replace(',','.')));return/^\d{1,3}(\.\d{3})+$/.test(x)&&v<Math.max(a,20)?leer(f,+x.replace(/\./g,'')):entero(f)?Math.round(v):v};
+const lista1=(id,k,t,op)=>`<div class="fld full lin">${cab(k,t)}<select id="${id}" data-l="${k}" aria-label="${t}">${op.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></div>`;
 const opP=(k,$)=>`${PC[k].n.replace(/ (Par|Metro Lineal|und\.?)$/,'').replace(/\.$/,'')}, ${clp($||PC[k].$)}`;
 const inter=(id,k,t)=>`<label class="sw-tapa">${t}<input id="${id}" type="checkbox" data-c="${k}"></label>`;
 const fila=(...x)=>`<div class="fila-manilla">${x.join('')}</div>`,sub=t=>`<h4 class="sub full">${t}</h4>`;
 const colores=Object.entries(COL).map(([k,[n]])=>[k,n]);
-Object.assign(ICO,{bisagra:'M4 3v18M4 7h6a4 4 0 010 10H4M10 12h10',riel:'M3 8h18v8H3zM7 12h.01M12 12h.01M17 12h.01',perfo:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 11v2M11 12h2'});
+
 const uds=s=>`<div class="sec-u" data-s="${s}"><span>Unidades</span><button type="button" data-u="mm">mm</button><button type="button" data-u="cm">cm</button></div>`;
-$('gMed').innerHTML=num('W','W','Ancho',{i:'ancho',eq:1})+num('D','D','Profundidad',{i:'fondo',eq:1})+num('H','H','Alto',{i:'alto',eq:1})+num('baseH','baseH','Alto de base',{i:'alto'})+
- lista1('top','top','Cubierta superior',[['entre','Entre los costados'],['sobre','Sobre los costados']])+lista1('base','base','Base',[['no','Sin base'],['zocalo','Zócalo'],['patas','Patas'],['ruedas','Ruedas']])+lista1('patM','patM','Pata',[['','Sin producto'],...PCAT['Patas y zócalos'].filter(k=>PPAT[k]).map(k=>[k,opP(k)])],{full:1})+lista1('rueM','rueM','Rueda',Object.keys(PRUE).map(k=>[k,opP(k).replace(/\.? c\/Freno/,'')]),{full:1})+lista1('rueF','rueF','Freno',[['todas','Todas con freno'],['dos','Dos con freno, adelante'],['no','Todas sin freno']],{full:1})+'<p class="note full" id="nRue"></p>';
-$('gMat').innerHTML=lista1('tab','tab','Tablero',[['mel','Melamina'],['mdf','MDF'],['ter','Terciado']])+lista1('t','t','Espesor predefinido (mm)',[[15,'15 mm'],[18,'18 mm']],{i:'esp',gris:1})+lista1('colc','colc','Color del cuerpo',colores,{full:1})+lista1('colf','colf','Color de puertas y cajones',colores,{full:1})+
- sub('Plancha')+num('SL','SL','Largo plancha',{i:'ancho'})+num('SA','SA','Ancho plancha',{i:'alto'})+sub('Fondo trasero')+fila(inter('back','back','Lleva fondo'),inter('veta','veta','Respetar veta al cortar'))+num('BL','BL','Largo plancha fondo',{i:'ancho'})+num('BA','BA','Ancho plancha fondo',{i:'alto'})+lista1('bT','bT','Espesor fondo (mm)',[[3,'3 mm'],[5,'5 mm'],[9,'9 mm']],{i:'esp',gris:1,full:1});
-$('gCor').innerHTML=lista1('union','union','Unión',[['soberbio','Tornillo soberbio 4×50'],['minifix','Minifix con tarugo'],['tarugo','Tarugo 8×30 y cola']],{full:1})+lista1('canto','canto','Tapacanto',[[0,'Delgado, sin descuento'],[1,'1 mm, se descuenta'],[1.5,'1,5 mm, se descuenta'],[2,'2 mm, se descuenta']],{full:1})+lista1('pvT','pvT','Tapacanto de Provelcar',[['auto','Según el color del tablero'],...[.4,1.5].flatMap(e=>tapML.filter(k=>tapE(k)==e).map(k=>[k,opP(k).replace(/^Tapacanto (PVC )?/,'')]))],{full:1})+'<p class="note full" id="nTap"></p>'+num('kerf','kerf','Kerf (ancho del corte)',{i:'kerf'})+num('trim','trim','Despunte de orilla',{i:'margen'});
-$('gCos').innerHTML=[['pc','Plancha cuerpo'],['pf','Plancha frentes'],['pb','Plancha fondo'],['pcanto','Tapacanto por metro'],['pbis','Bisagra'],['pcor','Par de correderas'],['ptir','Tirador'],['pcha','Chapa con llave'],['ppata','Pata'],['prue','Rueda sin freno'],['mano','Mano de obra'],['rec','Recargo']].map(([k,t])=>num(k,k,t,{u:k=='rec'?'%':'$'})).join('');
-$('gHer').innerHTML=sub('Bisagras')+fila(inter('bisH','bisH','Perf. para bisagras'),inter('bisV','bisV','Ver bisagra en 3D'))+lista1('pvB','pvB','Bisagra de Provelcar',[['','Ninguna de la lista'],...Object.entries(PBIS).map(([k,b])=>[k,`${b[0]}, ${clp(PC[b[1].recta].$)} ${b[2]==2?'el par':'c/u'}`])],{full:1})+lista1('bisM','bisM','Modelo',Object.entries(BISM).map(([k,v])=>[k,v[0]]),{i:'bisagra',full:1})+num('bisK','bisK','Canto a la cazoleta',{i:'margen'})+num('bisF','bisF','Profundidad',{i:'alto'})+num('bisE','bisE','Desde los extremos',{i:'alto'})+lista1('bisP','bisP','Tornillos de cazoleta',Object.entries(BISP).map(([a,b])=>[a,`${a} × ${String(b).replace('.',',')} mm`]))+num('puU','puU','Del frente a la placa',{i:'margen'})+num('puV','puV','Del costado a la placa',{i:'margen'})+lista1('puG','puG','Placa grande en',[['puerta','La puerta'],['costado','El costado']])+'<p class="note full" id="nBis"></p>'+
- sub('Rieles de cajón')+lista1('riel','riel','Modelo',Object.entries(RIEL).map(([k,v])=>[k,`${v[0]}, ${v[1].kg} kg`]),{i:'riel',full:1})+'<p class="note full" id="nRiP"></p>'+lista1('rielL','rielL','Largo',[0,250,300,350,400,450,500,550,600].map(v=>[v,v?v+' mm':'Automático']))+num('hol','hol','Holgura por lado',{i:'ancho'})+num('rielY','rielY','Altura (0 = centro)',{i:'alto'})+num('rielD','rielD','Perf. en el costado',{i:'perfo'})+'<p class="note full" id="nRie"></p>';
+$('gMed').innerHTML=num('W','W','Ancho')+num('H','H','Alto')+num('D','D','Profundidad')+lista1('top','top','Cubierta',[['entre','Entre los costados'],['sobre','Sobre los costados']])+lista1('base','base','Base',[['no','Sin base'],['zocalo','Zócalo'],['patas','Patas'],['ruedas','Ruedas']])+lista1('patM','patM','Pata',[['','Sin producto'],...PCAT['Patas y zócalos'].filter(k=>PPAT[k]).map(k=>[k,opP(k).replace(/^Pata /,'').replace('Satin Nickel','Satin')])])+lista1('rueM','rueM','Rueda',Object.keys(PRUE).map(k=>[k,opP(k).replace(/\.? c\/Freno/,'').replace(/^Rueda (de |Base )?/,'')]))+lista1('rueF','rueF','Freno',[['todas','Todas con freno'],['dos','Dos adelante'],['no','Sin freno']])+num('baseH','baseH','Alto de base')+'<p class="note full" id="nRue"></p><p class="note full">Mantén apretado − o + para avanzar más rápido. Cada toque suma lo que marque Precisión / Paso.</p>';
+$('gMat').innerHTML=lista1('tab','tab','Tablero',[['mel','Melamina'],['mdf','MDF'],['ter','Terciado']])+lista1('t','t','Espesor',[[15,'15 mm'],[18,'18 mm']],{i:'esp',gris:1})+lista1('colc','colc','Color del cuerpo',colores,{full:1})+lista1('colf','colf','Color de puertas y cajones',colores,{full:1})+
+ sub('Plancha')+num('SL','SL','Largo plancha',{i:'ancho'})+num('SA','SA','Ancho plancha',{i:'alto'})+sub('Fondo trasero')+fila(inter('back','back','Lleva fondo'),inter('veta','veta','Respetar veta'))+num('BL','BL','Largo plancha',{i:'ancho'})+num('BA','BA','Ancho plancha',{i:'alto'})+lista1('bT','bT','Espesor fondo',[[3,'3 mm'],[5,'5 mm'],[9,'9 mm']],{i:'esp',gris:1,full:1});
+$('gCor').innerHTML=lista1('union','union','Unión',[['soberbio','Tornillo soberbio 4×50'],['minifix','Minifix con tarugo'],['tarugo','Tarugo 8×30 y cola']],{full:1})+lista1('canto','canto','Tapacanto',[[0,'Delgado'],[1,'1 mm'],[1.5,'1,5 mm'],[2,'2 mm']],{full:1})+lista1('pvT','pvT','Producto',[['auto','Según el color'],...[.4,1.5].flatMap(e=>tapML.filter(k=>tapE(k)==e).map(k=>[k,opP(k).replace(/^Tapacanto (PVC )?/,'')]))],{full:1})+'<p class="note full" id="nTap"></p>'+num('kerf','kerf','Kerf',{i:'kerf'})+num('trim','trim','Despunte',{i:'margen'});
+
+$('kerf').closest('.fld').title='Ancho que se come el disco en cada corte';$('trim').closest('.fld').title='Lo que se recorta en las orillas de la plancha'
+
+
+$('gCos').innerHTML=sub('Planchas')+num('pc','pc','Precio plancha cuerpo')+num('pf','pf','Precio plancha puertas')+num('pb','pb','Precio plancha fondo')+'<h4 class="sub full" id="hHer">Herrajes</h4>'+[['pcanto','Tapacanto por metro'],['pbis','Bisagra'],['pcor','Par de correderas'],['ptir','Tirador'],['pcha','Chapa con llave'],['ppata','Pata'],['prue','Rueda sin freno']].map(([k,t])=>num(k,k,t)).join('')+'<div id="pPro" class="full"></div>'+sub('Trabajo')+num('mano','mano','Mano de obra')+num('rec','rec','Recargo');
+$('gHer').innerHTML=sub('Bisagras')+fila(inter('bisH','bisH','Perforaciones'),inter('bisV','bisV','Ver en 3D'))+lista1('pvB','pvB','Producto',[['','Sin producto'],...Object.entries(PBIS).map(([k,b])=>[k,`${b[0]}, ${clp(PC[b[1].recta].$)} ${b[2]==2?'par':'c/u'}`])],{full:1})+lista1('bisM','bisM','Modelo',Object.entries(BISM).map(([k,v])=>[k,v[0]]),{i:'bisagra',full:1})+num('bisK','bisK','Del canto a la cazoleta',{i:'margen'})+num('bisF','bisF','Profundidad',{i:'alto'})+num('bisE','bisE','Desde los extremos',{i:'alto'})+lista1('bisP','bisP','Tornillos',Object.entries(BISP).map(([a,b])=>[a,`${a} × ${String(b).replace('.',',')} mm`]))+num('puU','puU','Del frente a la placa',{i:'margen'})+num('puV','puV','Del costado a la placa',{i:'margen'})+lista1('puG','puG','Placa grande en',[['puerta','La puerta'],['costado','El costado']])+'<p class="note full" id="nBis"></p>'+
+ sub('Rieles de cajón')+lista1('riel','riel','Modelo',Object.entries(RIEL).map(([k,v])=>[k,`${v[0]}, ${v[1].kg} kg`]),{i:'riel',full:1})+'<p class="note full" id="nRiP"></p>'+lista1('rielL','rielL','Largo',[0,250,300,350,400,450,500,550,600].map(v=>[v,v?v+' mm':'Automático']))+num('hol','hol','Holgura por lado',{i:'ancho'})+num('rielY','rielY','Altura desde el centro',{i:'alto'})+num('rielD','rielD','Perforación',{i:'perfo'})+'<p class="note full" id="nRie"></p>';
 // locker: manilla y chapa, con un dibujo de la puerta para ubicarlas con el dedo
-$('gCha').innerHTML='<p class="note full">Arrastra la chapa o la manilla en el dibujo, o usa los controles. Vale para todas las puertas del locker.</p><svg id="puDib" class="full" role="img" aria-label="Posición de la manilla y la chapa en la puerta"></svg>'+sub('Chapa con llave')+fila(inter('ch','ch','Chapas con llave'),inter('chP','chP','Perf. de chapa'))+fila(inter('chV','chV','Ver chapa en 3D'))+lista1('pvC','pvC','Cerradura de Provelcar',PCER.map(k=>[k,opP(k)]),{full:1})+lista1('chM','chM','Medida del cilindro',Object.entries(CHAPA).map(([k,v])=>[k,v[0]]),{i:'perfo',full:1})+num('chX','chX','Desde el canto que abre',{i:'ancho'})+num('chY','chY','Altura (0 = centro)',{i:'alto'})+num('chD','chD','Diámetro perforación',{i:'perfo',full:1})+
- '<div class="row full" id="chPos"><button type="button" data-p="1">Sobre la manilla</button><button type="button" data-p="0">Al centro</button><button type="button" data-p="-1">Bajo la manilla</button></div>'+sub('Manilla')+lista1('lman','lman','Tipo',[['boton','Botón redondo'],['barra','Barra'],['no','Sin manilla']],{full:1})+lista1('pvK','pvK','Botón de Provelcar',Object.keys(PBOT).map(k=>[k,opP(k)]),{full:1})+num('lmX','lmX','Desde el canto que abre',{i:'ancho'})+num('lmY','lmY','Altura (0 = centro)',{i:'alto'})+num('lmD','lmD','Diámetro perforación',{i:'perfo'})+num('lmS','lmS','Dist. entre perforaciones',{i:'alto'});
+$('gCha').innerHTML='<p class="note full">Arrastra la chapa o la manilla en el dibujo, o usa los controles. Vale para todas las puertas del locker.</p><svg id="puDib" class="full" role="img" aria-label="Posición de la manilla y la chapa en la puerta"></svg>'+sub('Chapa con llave')+fila(inter('ch','ch','Chapas con llave'),inter('chP','chP','Perforación'))+fila(inter('chV','chV','Ver chapa en 3D'))+lista1('pvC','pvC','Cerradura',PCER.map(k=>[k,opP(k).replace(/^Cerradura (Para |de )?/,'')]),{full:1})+lista1('chM','chM','Cilindro',Object.entries(CHAPA).map(([k,v])=>[k,v[0]]),{i:'perfo',full:1})+num('chX','chX','Desde el canto',{i:'ancho'})+num('chY','chY','Altura desde el centro',{i:'alto'})+num('chD','chD','Diámetro',{i:'perfo',full:1})+
+ '<div class="row full" id="chPos"><button type="button" data-p="1">Sobre la manilla</button><button type="button" data-p="0">Al centro</button><button type="button" data-p="-1">Bajo la manilla</button></div>'+sub('Manilla')+lista1('lman','lman','Tipo',[['boton','Botón redondo'],['barra','Barra'],['no','Sin manilla']],{full:1})+lista1('pvK','pvK','Botón',Object.keys(PBOT).map(k=>[k,opP(k).replace(/^Tirador /,'').replace('Satin Nickel','Satin')]),{full:1})+num('lmX','lmX','Desde el canto',{i:'ancho'})+num('lmY','lmY','Altura desde el centro',{i:'alto'})+num('lmD','lmD','Diámetro',{i:'perfo'})+num('lmS','lmS','Entre perforaciones',{i:'alto'});
 $('chPos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.p,q=puertaSel();if(q)edit('chX'+Date.now(),p=>{if(!d){p.chX=Math.round(q.b[3]*5)/10;p.chY=0}else{p.chX=p.lmX;p.chY=p.lmY+d*(p.lman=='barra'?p.lmS/2+45:60)}})};
 // productos Provelcar: encender o apagar, tirador y lo que se quiera sumar a mano
-$('gPro').innerHTML='<p class="note full" id="nPro"></p>'+fila(inter('pv','pv','Usar productos y precios de Provelcar'))+lista1('pvM','pvM','Tirador',Object.keys(PTIR).map(k=>[k,opP(k)]),{full:1})+'<p class="note full" id="nTir"></p>'+sub('Agregar otro producto')+`<div class="fld full"><select id="exS" aria-label="Producto para agregar"><option value="">Elige un producto</option>${Object.entries(PCAT).map(([c,l])=>`<optgroup label="${c}">${l.map(k=>`<option value="${k}">${opP(k)}</option>`).join('')}</optgroup>`).join('')}</select></div><div id="exL" class="full"></div>`;
-$('exS').onchange=e=>{const k=e.target.value;e.target.value='';if(k)edit('ext'+Date.now(),p=>p.ext={...p.ext,[k]:Math.min(999,(p.ext[k]||0)+1)})};
+$('gPro').innerHTML=`<div class="fld full lin"><label class="lb" for="pv">Usar productos y precios</label><input id="pv" type="checkbox" data-c="pv"></div>`+lista1('pvM','pvM','Tirador',Object.keys(PTIR).map(k=>[k,opP(k).replace(/^Tirador /,'').replace('Satin Nickel','Satin')]),{full:1})+'<p class="note full" id="nTir"></p>'+`<div class="fld full lin"><label class="lb" for="exS">Catálogo</label><select id="exS">${Object.entries(PCAT).map(([c,l])=>`<option value="${c}">${c} (${l.length})</option>`).join('')}</select></div><p class="note full" id="nFot" hidden></p><div id="cat" class="full" role="list"></div><h4 class="sub full" id="hEx">Agregados al presupuesto</h4><div id="exL" class="full"></div><p class="note full" id="nPro"></p>`;
+
+// dentro de su lista no hace falta repetir "Bisagra", "Tapacanto"…
+const corto=k=>{const n=PC[k].n.replace(/^(Bisagra|Corredera|Tapacanto( PVC)?|Tirador|Rueda( de| Base)?|Cerradura) /,'').replace(/ Metro Lineal/,' (metro)').replace(/ c\/Freno/,' con freno').replace(/\.$/,'');return n[0].toUpperCase()+n.slice(1)};
+// miniatura de un producto: al presionarla se abre la foto en grande
+const fotoB=k=>`<button type="button" class="mini${PFOT[k]?'':' sin'}" data-foto="${k}" aria-label="Ver foto de ${PC[k].n.replace(/"/g,'″')}">${PFOT[k]?`<img src="${PFU(k,120)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></button>`;
+const catV=()=>{const c=$('exS').value;$('cat').innerHTML=PCAT[c].map(k=>`<div class="ex" role="listitem">${fotoB(k)}<a href="${pcL(k)}" target="_blank" rel="noopener">${corto(k)}</a><span>${clp(PC[k].$)}</span><button type="button" class="step-btn" data-k="${k}" aria-label="Agregar ${PC[k].n.replace(/"/g,'″')}">+</button></div>`).join('');$('cat').scrollTop=0};
+$('exS').onchange=catV;catV();
+$('cat').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;edit('ext'+Date.now(),p=>p.ext={...p.ext,[k]:Math.min(999,(p.ext[k]||0)+1)})};
+let fotoDe=null;const fd=$('foto'),fi=$('fotoI'),sinF=t=>{fi.hidden=true;$('fotoM').hidden=false;$('fotoM').textContent=t};
+function verFoto(k,o){fotoDe=o;$('fotoN').textContent=PC[k].n;$('fotoP').textContent=clp(PC[k].$);$('fotoL').href=pcL(k);fi.removeAttribute('src');
+ if(PFOT[k]){fi.hidden=false;$('fotoM').hidden=true;fi.alt=PC[k].n;fi.src=PFU(k,1400)}else sinF('Provelcar no tiene foto de este producto.');fd.showModal();$('fotoX').focus()}
+fi.onerror=()=>{if(fi.getAttribute('src'))sinF('La foto no se puede mostrar aquí. Ábrela en Provelcar con el enlace de abajo.')};
+fd.onclick=e=>{if(e.target==fd||e.target.id=='fotoC'||e.target.closest('#fotoX'))fd.close()};fd.onclose=()=>{fi.removeAttribute('src');fotoDe?.isConnected&&fotoDe.focus()};
+root.addEventListener('click',e=>{const b=e.target.closest?.('[data-foto]');if(b){e.preventDefault();verFoto(b.dataset.foto,b)}});
+// si las fotos no cargan (sin internet, o en la vista previa) queda un ícono y se explica
+let bien=0;root.addEventListener('load',e=>{if(e.target.closest?.('.mini')){bien=1;$('nFot').hidden=true}},true);
+root.addEventListener('error',e=>{const m=e.target.closest?.('.mini');if(!m)return;m.classList.add('sin');e.target.remove();if(!bien){$('nFot').hidden=false;$('nFot').textContent='Las fotos se cargan desde Provelcar: necesitas internet y abrir el archivo index.html. En la vista previa de Claude no se muestran.'}},true);
+// el producto elegido en cada menú, con su foto al lado
+const FSEL={pvB:()=>p.pvB&&PBIS[p.pvB][1][Object.keys(R.hw.bt).find(k=>k!='pu')||'recta'],pvT:()=>[...new Set([p.colc,p.colf].map(tapP))].filter(Boolean).join(),pvM:()=>p.pvM,pvC:()=>p.pvC,pvK:()=>p.pvK,patM:()=>p.patM,rueM:()=>p.rueM,riel:()=>p.pv&&PRIE[p.riel][0]};
+for(const k in FSEL){const s=$(k),d=document.createElement('div');d.className='con-foto';s.replaceWith(d);d.append(s)}
+function fotosSel(){for(const k in FSEL){const d=$(k).parentNode,x=FSEL[k]()||'',m=[...d.querySelectorAll('.mini')];if(m.map(b=>b.dataset.foto).join()==x)continue;m.forEach(b=>b.remove());if(x)d.insertAdjacentHTML('afterbegin',x.split(',').map(fotoB).join(''))}}
 $('exL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;edit('ext'+Date.now(),p=>{const x={...p.ext};x[k]=Math.min(999,(x[k]||0)+d);if(x[k]<1)delete x[k];p.ext=x})};
 function sinProv(){
  const v=(k,s)=>$(k).closest('.fld').hidden=!s,h=R.hw,pu=BISM[p.bisM][1].pu;
  for(const k of['pvB','pvT','pvM'])v(k,p.pv);v('patM',p.base=='patas');v('rueM',p.base=='ruedas');v('rueF',p.base=='ruedas');$('nRue').hidden=p.base!='ruedas';$('nTap').hidden=$('nTir').hidden=$('nRiP').hidden=!p.pv;
  v('pvC',p.pv&&p.ch);v('pvK',p.pv&&p.lman=='boton');
  const nT=p.pv&&[p.colc,p.colf].every(tapP);v('pcanto',!nT);v('pbis',!p.pv||!p.pvB||pu);v('pcor',!p.pv);v('ptir',!p.pv);v('pcha',!p.pv&&esLk());v('ppata',!p.pv&&p.base!='ruedas'||p.pv&&!p.patM&&p.base=='patas');v('prue',p.base=='ruedas');
- $('nCos').textContent=p.pv?`Los herrajes usan los precios de Provelcar vistos el ${PFECHA}. El resto son valores de ejemplo: cámbialos por los tuyos.`:'Valores de ejemplo en pesos: cámbialos por los de tu proveedor.';
- $('nPro').textContent=`${Object.keys(PC).length} productos de provelcar.cl, con el precio visto el ${PFECHA}. Las bisagras, rieles, tapacantos, patas, ruedas y cerraduras se eligen en su propio menú.`;
- $('nTir').textContent=Object.keys(PTIR[p.pvM][1]).length?`Medidas entre perforaciones: ${Object.keys(PTIR[p.pvM][1]).join(', ')} mm.`:'Mide la distancia entre perforaciones de tu tirador y ponla en Interior y frentes.';
- $('nTap').textContent=p.canto==1||p.canto==2?'Provelcar no tiene este espesor en la lista: usa el precio de Precios.':p.pvT=='auto'?[...new Set([p.colc,p.colf])].map(c=>`${COL[c][0]}: ${tapP(c)?PC[tapP(c)].n.replace(/ Metro Lineal| und/,''):'sin producto parecido, usa el precio de Precios'}`).join('. ')+'. Compara el tono con una muestra.':'';
- {const[k,m]=PRIE[p.riel],L=Object.keys(m);$('nRiP').innerHTML=`Provelcar: ${PC[k].n}, ${L.length?`${L[0]} a ${L.at(-1)} mm, ${clp(m[L[0]])} a ${clp(m[L.at(-1)])}`:`desde ${clp(PC[k].$)} según el largo`}.${p.riel=='push'?' Aparecía agotada.':''}`}
- $('nRue').textContent=`El alto de base incluye rueda y placa. ${p.baseH} mm es una estimación: mide tu rueda y corrígelo.${p.rueF=='todas'?'':' En Provelcar solo aparecen ruedas con freno: las sin freno usan el precio de Precios.'}`;
- $('exL').innerHTML=Object.entries(p.ext).map(([k,q])=>`<div class="ex"><a href="${pcL(k)}" target="_blank" rel="noopener">${PC[k].n}</a><button type="button" class="step-btn" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" class="step-btn" data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div>`).join('')}
+ $('nCos').textContent=p.pv?'Los valores con enlace son de Provelcar. Los demás son de ejemplo: cámbialos por los tuyos.':'Valores de ejemplo: cámbialos por los de tu proveedor.';
+ {const l=p.pv?prov().filter(x=>x[3]):[];$('pPro').innerHTML=l.map(x=>`<div class="pp"><a href="${pcL(x[3])}" target="_blank" rel="noopener">${x[0].replace(/ \((\d+ .*|m, con.*)\)$/,'').replace(/ Metro Lineal/,' (metro)')}</a><span>${clp(x[2])}</span></div>`).join('');$('hHer').hidden=!l.length&&['pcanto','pbis','pcor','ptir','pcha','ppata','prue'].every(k=>$(k).closest('.fld').hidden)}
+ $('nPro').textContent=`Precios vistos el ${PFECHA}. Toca una foto para ampliarla.`;
+ $('nTir').textContent=Object.keys(PTIR[p.pvM][1]).length?`Entre perforaciones: ${Object.keys(PTIR[p.pvM][1]).join(', ')} mm.`:'Mide la distancia entre sus perforaciones.';
+ {const e=String(p.canto).replace('.',','),des=p.canto?`Se descuentan ${e} mm por cada canto. `:'',sin=p.pv&&(p.canto==1||p.canto==2),fal=p.pv&&!sin&&p.pvT=='auto'?[...new Set([p.colc,p.colf])].filter(c=>!tapP(c)).map(c=>COL[c][0]):[];v('pvT',p.pv&&!sin);
+  const t=des+(sin?'Sin producto en Provelcar: usa el valor de Precios.':fal.length?`${fal.join(' y ')}: sin producto parecido, usa el valor de Precios.`:p.pv&&p.pvT=='auto'?'Compara el tono con una muestra.':'');$('nTap').textContent=t;$('nTap').hidden=!t}
+ {const[k,m]=PRIE[p.riel],L=Object.keys(m);$('nRiP').innerHTML=`${PC[k].n}, ${L.length?`${L[0]} a ${L.at(-1)} mm, ${clp(m[L[0]])} a ${clp(m[L.at(-1)])}`:`desde ${clp(PC[k].$)} según el largo`}.${p.riel=='push'?' Aparecía agotada.':''}`}
+ $('nRue').textContent=`El alto incluye rueda y placa, y es estimado: mide tu rueda y corrígelo.${p.rueF=='todas'?'':' Provelcar solo muestra ruedas con freno: las otras usan el valor de Precios.'}`;
+ fotosSel();$('exL').innerHTML=Object.entries(p.ext).map(([k,q])=>`<div class="ex">${fotoB(k)}<a href="${pcL(k)}" target="_blank" rel="noopener">${PC[k].n}</a><button type="button" class="step-btn" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" class="step-btn" data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div>`).join('');$('hEx').hidden=!Object.keys(p.ext).length}
 // muestras de color y madera, con la misma veta de tono que el visor
 function muestra(k){const[,c,ve]=COL[k],x=document.createElement('canvas'),w=x.width=128,h=x.height=60,g=x.getContext('2d'),rgb=f=>`rgb(${c.map(v=>Math.max(0,Math.min(255,v*255*f))|0)})`;g.fillStyle=rgb(1);g.fillRect(0,0,w,h);let s=[...k].reduce((a,l)=>a*31+l.charCodeAt(0)|0,7);const r=()=>((s=s*1664525+1013904223|0)>>>0)/4294967296;
  if(ve){const y0=h*(.25+r()*.5),x0=w*(.3+r()*.4);for(let i=0;i<46;i++){const y=i/45*h*1.200-h*.1,f=.74+r()*.4,d=y-y0;g.strokeStyle=rgb(f);g.globalAlpha=.16+r()*.3;g.lineWidth=.5+r()*1.500;g.beginPath();for(let X=0;X<=w;X+=4){const q=Math.exp(-((X-x0)**2)/900),Y=y+Math.sin(X*.035+i*.12)*1.800+Math.sign(d||1)*q*9*Math.exp(-Math.abs(d)/16);X?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=.35;g.strokeStyle=rgb(.55);g.lineWidth=.8;for(let i=0;i<34;i++){const X=r()*w,Y=r()*h;g.beginPath();g.moveTo(X,Y);g.lineTo(X+3+r()*9,Y);g.stroke()}}
  else if(k=='mdf'){for(let i=0;i<900;i++){g.fillStyle=rgb(.82+r()*.34);g.globalAlpha=.35;g.fillRect(r()*w,r()*h,1.500,1)}}
  return x.toDataURL()}
+for(const k of['colc','colf'])$(k).closest('.fld').classList.replace('lin','mue');
 {const M=colores.map(([k,n])=>[k,n,muestra(k)]);for(const k of['colc','colf']){$(k).style.display='none';$(k).insertAdjacentHTML('afterend',`<div class="sw" role="group" aria-label="${k=='colc'?'Color del cuerpo':'Color de puertas y cajones'}">${M.map(([c,n,u])=>`<button type="button" data-m="${k}" data-v="${c}"><i style="background:url(${u}) center/cover"></i>${n}</button>`).join('')}</div>`)}
  $('gMat').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&p[b.dataset.m]!=b.dataset.v)edit(b.dataset.m,p=>p[b.dataset.m]=b.dataset.v)})}
 for(const s of['sCha','sHer','sMed','sInt','sMat','sCor'])$(s).querySelector('summary').insertAdjacentHTML('afterend',uds(s));
@@ -5825,7 +6058,7 @@ let colK='';
 // panel de una sección del locker
 function lkPanel(){const k=['lk',mod,filS,p.cols.length,p.lf].join();if(k==colK)return;colK=k;const act=root.activeElement,foc=$('col').contains(act)?['id','data-inc','data-dec'].map(a=>act.getAttribute(a)&&`[${a}="${act.getAttribute(a)}"]`).find(Boolean):0;
  $('col').innerHTML=num('lc','lc','Columnas',{i:'cajon'})+num('lf','lf','Filas',{i:'repisa'})+lista1('lpt','lpt','Puertas',[['emb','Embutidas, al ras del marco'],['sob','Sobrepuestas, tapan el marco']],{full:1})+
-  sub(`Sección: columna ${mod+1}, fila ${filS+1}`)+lista1('sd','sd','Puerta de esta sección',[['der','Bisagra a la derecha'],['izq','Bisagra a la izquierda'],['no','Sin puerta']],{full:1})+fila(inter('sk','sk','Chapa en esta puerta'))+'<div class="row full"><button type="button" id="sTod">Aplicar a todas</button><button type="button" id="sCol">A la columna</button><button type="button" id="sFil">A la fila</button></div>'+num('cw','c*.w','Ancho de la columna (0 = repartir)',{i:'ancho',full:1})+num('cbisN','c*.bisN','Bisagras por puerta (0 = automático)',{full:1});
+  sub(`Sección: columna ${mod+1}, fila ${filS+1}`)+lista1('sd','sd','Puerta',[['der','Bisagra a la derecha'],['izq','Bisagra a la izquierda'],['no','Sin puerta']],{full:1})+fila(inter('sk','sk','Chapa en esta puerta'))+'<div class="row full"><button type="button" id="sTod">Aplicar a todas</button><button type="button" id="sCol">A la columna</button><button type="button" id="sFil">A la fila</button></div>'+num('cw','c*.w','Ancho de la columna',{i:'ancho',full:1})+num('cbisN','c*.bisN','Bisagras por puerta',{full:1});
  const co=f=>edit('cel'+Date.now(),p=>{const q=p.cols[mod].cel[filS];p.cols.forEach((c,i)=>c.cel=c.cel.map((v,j)=>f(i,j)?{...q}:v))});$('sTod').onclick=()=>co(()=>1);$('sCol').onclick=()=>co(i=>i==mod);$('sFil').onclick=()=>co((i,j)=>j==filS);
  if(foc)$('col').querySelector(foc)?.focus({preventScroll:true})}
 // puerta a escala con sus perforaciones: se arrastran
@@ -5840,13 +6073,13 @@ function dibPuerta(){const S=$('puDib'),q=puertaSel();S.style.display=q?'':'none
  S.onpointermove=e=>{if(!ag)return;const[x,y]=mm(e),s=Math.min(1,paso),k=ag.a+'X',l=ag.a+'Y',w=ag.q.b[3],h=ag.q.b[4],X=Math.max(15,Math.min(w-15,Math.round((ag.x0+(ag.q.door=='izq'?-1:1)*(x-ag.dx))/s)*s)),Y=Math.max(15-h/2,Math.min(h/2-15,Math.round((ag.y0-(y-ag.dy))/s)*s));if(X!=p[k]||Y!=p[l])edit(k,p=>{p[k]=+X.toFixed(2);p[l]=+Y.toFixed(2)})};
  S.onpointerup=S.onpointercancel=()=>{if(ag){ag=null;arr=hK=lastK='';sincro()}}}
 function colPanel(){if(esLk()){filS=Math.min(filS,p.lf-1);return lkPanel()}const c=p.cols[mod],am=c.drawers&&c.door!='no',man=c.drawers||c.door!='no',k=[mod,p.cols.length,c.hueco,!!c.drawers,c.door!='no',c.man].join();if(k==colK)return;colK=k;const act=root.activeElement,foc=$('col').contains(act)?['id','data-inc','data-dec'].map(a=>act.getAttribute(a)&&`[${a}="${act.getAttribute(a)}"]`).find(Boolean):0;
- $('col').innerHTML=sub(`Módulo ${mod+1} de ${p.cols.length}`)+fila(inter('chueco','c*.hueco','Espacio para piernas'),c.hueco?'':inter('cbar','c*.bar','Barra para colgar'))+num('cw','c*.w','Ancho interior (0 = repartir)',{i:'ancho',full:1})+
+ $('col').innerHTML=sub(`Módulo ${mod+1} de ${p.cols.length}`)+fila(inter('chueco','c*.hueco','Espacio piernas'),c.hueco?'':inter('cbar','c*.bar','Barra colgar'))+num('cw','c*.w','Ancho interior',{i:'ancho',full:1})+
  (c.hueco?'':num('cshelves','c*.shelves','Repisas',{i:'repisa'})+num('cdrawers','c*.drawers','Cajones',{i:'cajon'})+
   lista1('cdoor','c*.door','Puerta',[['no','Sin puerta'],['izq','Bisagra a la izquierda'],['der','Bisagra a la derecha'],['doble','Doble puerta']],{full:1})+
-  (c.door!='no'?lista1('cbis','c*.bis','Tipo de bisagra',[['auto','Automática'],['recta','Recta, tapa el canto'],['semi','Semicurva, comparte división'],['super','Supercurva, puerta embutida']],{i:'bisagra',full:1})+num('cbisN','c*.bisN','Bisagras por puerta (0 = automático)',{full:1}):'')+
-  (c.drawers?sub('Cajones')+num('cdh','c*.dh','Alto de cada cajón',{i:'alto',u:''})+num('cdw','c*.dw','Ancho de cada cajón',{i:'ancho',u:''}):'')+
-  (man?sub('Manilla')+fila(inter('cman','c*.man','Perf. para manilla'),c.man?inter('cmv','c*.manV','Ver manilla en 3D'):'')+(c.man?(am?lista1('cme','c*.manE','Ubicar en',[['ambas','Cajones y puertas'],['cajones','Cajones'],['puertas','Puertas']],{full:1}):'')+
-   num('cmd','c*.manD','Diámetro perforación')+num('cms','c*.manS','Dist. entre perforaciones')+num('cmx','c*.manX',`Centrado ancho (0 = ${c.drawers?'centro':'canto'})`)+num('cmy','c*.manY','Altura perforaciones (0 = centro)')+(c.door!='no'?'<p class="note full">En las puertas, el centrado ancho parte junto al canto y un valor positivo la acerca a la bisagra.</p>':''):''):''));
+  (c.door!='no'?lista1('cbis','c*.bis','Tipo de bisagra',[['auto','Automática'],['recta','Recta, tapa el canto'],['semi','Semicurva, comparte división'],['super','Supercurva, puerta embutida']],{i:'bisagra',full:1})+num('cbisN','c*.bisN','Bisagras por puerta',{full:1}):'')+
+  (c.drawers?sub('Cajones')+num('cdh','c*.dh','Alto de cajón',{i:'alto',u:''})+num('cdw','c*.dw','Ancho de cajón',{i:'ancho',u:''}):'')+
+  (man?sub('Manilla')+fila(inter('cman','c*.man','Perforaciones'),c.man?inter('cmv','c*.manV','Ver en 3D'):'')+(c.man?(am?lista1('cme','c*.manE','Ubicar en',[['ambas','Cajones y puertas'],['cajones','Cajones'],['puertas','Puertas']],{full:1}):'')+
+   num('cmd','c*.manD','Diámetro')+num('cms','c*.manS','Entre perforaciones')+num('cmx','c*.manX',`Desde el ${c.drawers?'centro':'canto'}, a lo ancho`)+num('cmy','c*.manY','Altura desde el centro')+(c.door!='no'?'<p class="note full">En las puertas, un valor positivo aleja la manilla del canto, hacia la bisagra.</p>':''):''):''));
  if(p.cols.length<2)$('cdw')?.closest('.fld').querySelectorAll('[data-undo]').forEach(b=>b.dataset.undo='W');
  if(foc)$('col').querySelector(foc)?.focus({preventScroll:true})}
 
@@ -5860,34 +6093,65 @@ function poner(k,v){
  if(k=='tab'){const[a,b,c]={mel:[2500,1830],mdf:[2440,1520,'mdf'],ter:[2440,1220,'pino']}[v];antesTab.push([p.colc,p.colf,c]);return edit('tab',p=>{p.SL=a;p.SA=b;if(c)p.colc=p.colf=c})}
  edit(k,p=>{if(k=='riel')p.hol=RIEL[v][1].hol;if(k=='bisM')p.bisF=BISM[v][1].F||12;if(k=='chM')p.chD=CHAPA[v][1].D;if(k=='pvB'&&v){p.bisM=PBIS[v][3];p.bisF=BISM[p.bisM][1].F||12}if(k=='bisM')p.pvB=Object.keys(PBIS).find(b=>PBIS[b][3]==v)||'';if(k=='pvT'&&v!='auto')p.canto=tapE(v)==1.5?1.5:0;if(k=='canto'&&p.pvT!='auto'&&(+v==1.5?1.5:+v?-1:.4)!=tapE(p.pvT))p.pvT='auto';if(k=='patM'&&v)p.baseH=PPAT[v][0];if(k=='rueM'||k=='base'&&v=='ruedas')p.baseH={40:55,50:67,65:85}[PRUE[k=='rueM'?v:p.rueM][0]];if(k.startsWith('c*.')){const f=campo(k);if(f=='w')p.cols[mod].dw=0;p.cols[mod][f]=v}else p[k]=v})}
 const ajustar=(v,s)=>{const i=1/s;return s<1?Math.round(v*Math.round(i))/Math.round(i):Math.round(v/s)*s}; // al múltiplo del paso
-$('panel').addEventListener('click',e=>{let b=e.target.closest('[data-inc],[data-dec]');
- if(b){const k=b.dataset.inc||b.dataset.dec,f=campo(k),s=pasoDe(f),u=fU(f),[a,z]=limite(k),v=Math.min(z,Math.max(a,+(ajustar(tomar(k)/u+(b.dataset.inc?s:-s),s)*u).toFixed(4)));
-  if(v!==tomar(k)){hT=0;lastK='';poner(k,v)}return} // cada toque se puede deshacer por separado
+// un paso de Precisión / Paso, n veces
+const avanza=(k,n)=>{const f=campo(k),s=pasoDe(f),u=fU(f),[a,z]=limite(k),v=Math.min(z,Math.max(a,+(ajustar(tomar(k)/u+n*s,s)*u).toFixed(4)));if(v!==tomar(k))poner(k,v)};
+$('panel').addEventListener('click',e=>{let b;
  if(b=e.target.closest('.prec-btn')){paso=+b.dataset.step;return sincro()}
  if(b=e.target.closest('.sec-u button')){uni[b.parentNode.dataset.s]=b.dataset.u;LS.set('jpm-unidades',uni);sincro();return pedir()}
  if(b=e.target.closest('[data-undo]'))deshacerCampo(clave(b))});
-$('panel').addEventListener('input',e=>{const t=e.target,k=t.dataset.n||t.dataset.r;if(!k)return;const f=campo(k),[a,z]=limite(k);
- if(t.dataset.r){const u=fU(f),v=Math.min(z,Math.max(a,+(ajustar(t.valueAsNumber/u,pasoDe(f))*u).toFixed(4)));if(v!==tomar(k)){if(arr!=k){hK=lastK='';arr=k}poner(k,v)}}
- else{const v=leer(f,t.valueAsNumber);if(v>=a&&v<=z&&v!==tomar(k))poner(k,entero(f)?Math.round(v):v)}});
-$('panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.r){arr=hK=lastK='';return sincro()}const k=t.dataset.n||t.dataset.l||t.dataset.c;if(!k)return;
- if(t.dataset.l)return poner(k,t.value);if(t.dataset.c)return poner(k,t.checked);
- const f=campo(k),[a,z]=limite(k),v=leer(f,t.valueAsNumber),n=x=>ver1(f,x).toLocaleString('es-CL');
- if(!(v>=a&&v<=z)){toast(`Debe estar entre ${n(a)} y ${n(z)}${SECU[f]?' '+uni[SECU[f]]:''}`);if(Number.isFinite(v)&&t.value!=='')poner(k,v<a?a:z)}
- t.value=ver1(f,tomar(k))});
+const unPaso=()=>{arr='pos';ya.clear();hK=lastK=''},finPaso=()=>{arr=hK=lastK=''}; // todo lo que se hace en un campo se deshace de una vez
+function fin(t){const k=t.dataset.n;if(t.value===texto(k))return;const f=campo(k),[a,z]=limite(k),v=leido(k,t.value),n=x=>ver1(f,x).toLocaleString('es-CL');
+ if(Number.isFinite(v)&&!(v>=a&&v<=z)){toast(`Debe estar entre ${n(a)} y ${n(z)}${SECU[f]?' '+uni[SECU[f]]:''}`);poner(k,v<a?a:z)}
+ t.value=texto(k)}
+$('panel').addEventListener('focusin',e=>{const t=e.target;if(t.dataset.n){unPaso();if(!esDin(t.dataset.n))t.value=crudo(t.dataset.n);t.select()}});
+$('panel').addEventListener('focusout',e=>{const t=e.target;if(t.dataset.n){fin(t);finPaso()}});
+$('panel').addEventListener('input',e=>{const t=e.target,k=t.dataset.n;if(!k)return;const[a,z]=limite(k),v=leido(k,t.value);if(!Number.isFinite(v))return;
+ if(esDin(k)){const d=t.value.length-t.selectionEnd,x=Math.min(z,v);if(x!==tomar(k))poner(k,x);t.value=clp(x);if(root.activeElement==t){const c=Math.max(1,t.value.length-d);t.setSelectionRange(c,c)}}
+ else if(v>=a&&v<=z&&v!==tomar(k))poner(k,v)});
+$('panel').addEventListener('keydown',e=>{const t=e.target,k=t.dataset.n;if(!k)return;if(e.key=='Enter')return t.blur();const d=e.key=='ArrowUp'?1:e.key=='ArrowDown'?-1:0;if(d){e.preventDefault();avanza(k,d);t.value=esDin(k)?texto(k):crudo(k)}});
+$('panel').addEventListener('change',e=>{const t=e.target,k=t.dataset.n||t.dataset.l||t.dataset.c;if(!k)return;if(t.dataset.l)return poner(k,t.value);if(t.dataset.c)return poner(k,t.checked);fin(t)});
+// − y +: un toque avanza un paso; si se mantiene apretado, sigue avanzando cada vez más rápido
+{let T=0,rep=0;const P=$('panel'),para=()=>{if(!T)return;clearTimeout(T);T=0;finPaso()},da=b=>avanza(b.dataset.pm,+b.dataset.d);
+ P.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-pm]');if(!b||e.button)return;para();rep=0;let t0=0;const sigue=()=>{if(!rep){unPaso();t0=performance.now()}const s=(performance.now()-t0)/1000,n=1+Math.floor(s*9+(Math.max(0,s-1)**2)*25);if(n>rep){avanza(b.dataset.pm,(n-rep)*b.dataset.d);rep=n}T=setTimeout(sigue,45)};T=setTimeout(sigue,420)}); // se guía por el tiempo, para que avance igual en equipos lentos
+ for(const n of['pointerup','pointercancel','pointerleave'])P.addEventListener(n,para);P.addEventListener('pointermove',e=>{if(T&&!root.elementFromPoint(e.clientX,e.clientY)?.closest('[data-pm]'))para()});
+ P.addEventListener('contextmenu',e=>{if(e.target.closest('[data-pm]'))e.preventDefault()});
+ P.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;if(rep&&e.detail){rep=0;return}unPaso();da(b);finPaso()})}
+// deslizar hacia los lados sobre un valor: cerca avanza de a un paso, lejos va más rápido
+{let g=null;const P=$('panel');
+ P.addEventListener('pointerdown',e=>{const t=e.target;if(t.dataset?.n&&!e.button&&root.activeElement!=t)g={t,k:t.dataset.n,x:e.clientX,n:0,on:0,id:e.pointerId,v:entero(campo(t.dataset.n))?18:6}});
+ P.addEventListener('mousedown',e=>{if(g&&g.t==e.target)e.preventDefault()}); // con el mouse, el campo se abre al soltar si no se deslizó
+ P.addEventListener('pointermove',e=>{if(!g||e.pointerId!=g.id)return;let d=e.clientX-g.x;if(!g.on){if(Math.abs(d)<8)return;g.on=1;g.x+=Math.sign(d)*8;d=e.clientX-g.x;unPaso();if(root.activeElement==g.t){g.t.blur();unPaso()}try{P.setPointerCapture(e.pointerId)}catch{}g.t.classList.add('des')}
+  e.preventDefault();const a=Math.abs(d),n=Math.sign(d)*Math.round(a/g.v+(g.v==18?0:(Math.max(0,a-50)/9)**2));if(n!=g.n){avanza(g.k,n-g.n);g.n=n}});
+ const suelta=e=>{if(!g||e.pointerId!=g.id)return;if(g.on){finPaso();g.t.classList.remove('des');getSelection()?.removeAllRanges();const c=x=>{x.preventDefault();x.stopPropagation()};P.addEventListener('click',c,{capture:true,once:true});setTimeout(()=>P.removeEventListener('click',c,true),60);sincro()}else if(e.type=='pointerup'&&e.pointerType=='mouse')g.t.focus();g=null};
+ P.addEventListener('pointerup',suelta);P.addEventListener('pointercancel',suelta)}
 function sincro(){
  for(const b of $('prec').querySelectorAll('.prec-btn'))b.classList.toggle('active',+b.dataset.step==paso);
  for(const b of root.querySelectorAll('.sec-u button'))b.setAttribute('aria-pressed',uni[b.parentNode.dataset.s]==b.dataset.u);
- for(const g of root.querySelectorAll('[data-un]'))g.textContent=uni[g.dataset.un];
- for(const g of root.querySelectorAll('[data-eq]'))g.textContent=`${+(p[g.dataset.eq]/10).toFixed(2)} cm`;
- for(const t of root.querySelectorAll('#panel [data-n]')){const k=t.dataset.n,f=campo(k),[a,z]=limite(k);t.min=ver1(f,a);t.max=ver1(f,z);if(t!=root.activeElement||leer(f,t.valueAsNumber)!==tomar(k)&&!t.matches(':focus'))t.value=ver1(f,tomar(k))}
- for(const t of root.querySelectorAll('#panel [data-r]')){const k=t.dataset.r,f=campo(k),[a,z]=barra1(k);t.min=a;t.max=z;t.step='any';t.value=tomar(k)}
+
+
+ for(const t of root.querySelectorAll('#panel [data-n]'))if(!t.matches(':focus'))t.value=texto(t.dataset.n);
+
+
  for(const t of root.querySelectorAll('#panel [data-l]'))t.value=tomar(t.dataset.l);for(const b of root.querySelectorAll('#gMat .sw button'))b.setAttribute('aria-pressed',p[b.dataset.m]==b.dataset.v);
  for(const t of root.querySelectorAll('#panel [data-c]'))t.checked=!!tomar(t.dataset.c);
- for(const[ks,no]of[[['baseH'],p.base=='no'],[['BL','BA','bT'],!p.back]])for(const k of ks){const d=$(k).closest('.fld');d.style.opacity=no?.45:1;for(const x of d.querySelectorAll('input,select,.step-btn'))x.disabled=no}
+ for(const[ks,no]of[[['baseH'],p.base=='no'],[['BL','BA','bT'],!p.back]])for(const k of ks)$(k).closest('.fld').hidden=no;
  const r=RIEL[p.riel][1],q=BISM[p.bisM][1];for(const o of $('rielL').options)o.hidden=o.disabled=+o.value&&!r.L.includes(+o.value);
  for(const[k,no]of[['hol',p.riel=='oc'],['rielY',p.riel=='oc'||p.riel=='rod'],['bisP',q.pu],['bisK',q.pu],['bisF',q.pu],['puU',!q.pu],['puV',!q.pu],['puG',!q.pu]])$(k).closest('.fld').hidden=no;
- $('nBis').textContent=q.pu?`Mide ${q.L} × ${q.W} mm abierta y va atornillada por encima: no se fresa la puerta. Lleva 4 tornillos en la puerta y 4 en el costado. Las guías siguen las proporciones de la bisagra: presenta la tuya y corrige antes de perforar en serie.`:`Fresado de ${q.D} mm con centro a ${f1(p.bisK+q.D/2)} mm del canto. Base en el costado: 2 perforaciones de 5 mm, a 37 mm del frente y 32 mm entre sí.${p.bisM=='mini'?' Revisa los tornillos de la cazoleta en la ficha de tu bisagra.':''}`;
- $('nRie').textContent={oc:'El cajón lleva el fondo hundido 13 mm y su ancho interior es el del módulo menos 42 mm. La muesca y el gancho traseros se marcan con la plantilla del fabricante.',rod:'Va atornillado bajo el cajón. Abre 100 mm menos que su largo.'}[p.riel]||`Extracción total. Va al costado del cajón, a 37 mm del frente. En el lateral del cajón presenta el riel antes de perforar.`}
+ $('nBis').textContent=q.pu?`Mide ${q.L} × ${q.W} mm abierta. Va atornillada por encima, sin fresar: 4 tornillos en la puerta y 4 en el costado. Las guías son aproximadas: presenta tu bisagra antes de perforar en serie.`:`Fresado de ${q.D} mm, centro a ${f1(p.bisK+q.D/2)} mm del canto. En el costado, 2 perforaciones de 5 mm a 37 mm del frente y 32 mm entre sí.${p.bisM=='mini'?' Revisa los tornillos en la ficha de tu bisagra.':''}`;
+ $('nRie').textContent={oc:'Fondo de cajón hundido 13 mm; ancho interior, el del módulo menos 42 mm. Marca la muesca y el gancho traseros con la plantilla del fabricante.',rod:'Va atornillado bajo el cajón. Abre 100 mm menos que su largo.'}[p.riel]||'Extracción total. Va al costado, a 37 mm del frente. Presenta el riel en el cajón antes de perforar.'}
+// teclado en pantalla: mientras se escribe, el visor deja de quedar fijo y el campo sube a la parte libre
+{const tac=matchMedia('(pointer:coarse)'),vv=window.visualViewport,main=root.querySelector('main');let on=0,T=[],vis=0,ant=0;
+ const campoEsc=()=>{const e=root.activeElement;return e&&e.matches('#panel input:not([type=range],[type=checkbox])')?e:null},caja=()=>innerWidth<=700?main:$('panel');
+ const sube=()=>{const e=campoEsc();if(!on||!e)return;const c=caja(),r=c.getBoundingClientRect(),cab=document.querySelector('header')?.getBoundingClientRect().bottom||0,top=Math.max(r.top,cab,vv?vv.offsetTop:0),bot=Math.min(r.bottom,vv?vv.offsetTop+vv.height:innerHeight),y=e.getBoundingClientRect().top;
+  c.style.paddingBottom=Math.round(innerHeight*.7)+'px';c.scrollTop+=y-top-Math.max(26,Math.min(96,(bot-top)*.3))};
+ const entra=()=>{if(!on){on=1;ant=0;host.toggleAttribute('data-escribe',true)}T.forEach(clearTimeout);T=[0,120,350,600].map(t=>setTimeout(sube,t))};
+ const sale=()=>{if(!on)return;on=0;T.forEach(clearTimeout);const c=caja(),e=sale.e,y=e?.isConnected&&e.getBoundingClientRect().top;host.removeAttribute('data-escribe');main.style.paddingBottom=$('panel').style.paddingBottom='';
+  if(y){const r=c.getBoundingClientRect(),li=c==main?r.top+$('v3').offsetHeight+62:r.top+74;c.scrollTop+=e.getBoundingClientRect().top-Math.min(li,r.bottom-60)}};
+ $('panel').addEventListener('focusin',()=>{const e=campoEsc();if(e&&tac.matches){sale.e=e;entra()}});
+ $('panel').addEventListener('focusout',()=>setTimeout(()=>{if(!campoEsc())sale()},120));
+ // Android deja el cursor en el campo al esconder el teclado: se vuelve a lo normal, y al reabrirlo se acomoda otra vez
+ vv?.addEventListener('resize',()=>{const e=campoEsc(),h=vv.height*vv.scale;if(!e||!tac.matches)return void(vis=Math.max(h,0));const kb=vis-h>120;if(kb){ant=1;sale.e=e;if(!on)entra();ant=1;sube()}else if(on&&ant)sale()});
+ vv?.addEventListener('scroll',()=>{if(on&&ant)sube()});vis=vv?vv.height:innerHeight;addEventListener('orientationchange',()=>setTimeout(()=>{if(!campoEsc())vis=vv?vv.height:innerHeight},400))}
 function panel(){
  if($('nom')!=root.activeElement)$('nom').value=p.nom;
  for(const b of $('mods').children)b.setAttribute('aria-pressed',b.dataset.m==p.model);
@@ -5927,7 +6191,8 @@ $('tool').onclick=e=>{const k=e.target.dataset.u;if(k){ui[k]=k=='exp'?(ui.exp?0:
 for(const k of['txt','dis'])$('c'+k).oninput=e=>{ui[k]=+e.target.value;pedir()};
 const herr=()=>{for(const k of['txt','dis'])$('c'+k).value=ui[k];for(const b of $('tool').children)b.setAttribute('aria-pressed',!!ui[b.dataset.u])};
 // producto de Provelcar que le toca a cada herraje, o nada si se usan precios propios
-const pcL=k=>`https://provelcar.cl/products/${k}`,rieP=s=>{const[k,m]=PRIE[p.riel];return m[s]?[k,m[s],'']:[k,PC[k].$,', precio desde']},tirP=(k,s)=>{const m=PTIR[k][1];return m[s]?[k,m[s],`, ${s} mm`]:[k,PC[k].$,`, ${s} mm, precio desde`]};
+function pcL(k){return`https://provelcar.cl/products/${k}`}
+const rieP=s=>{const[k,m]=PRIE[p.riel];return m[s]?[k,m[s],'']:[k,PC[k].$,', precio desde']},tirP=(k,s)=>{const m=PTIR[k][1];return m[s]?[k,m[s],`, ${s} mm`]:[k,PC[k].$,`, ${s} mm, precio desde`]};
 const tapP=c=>{if(p.canto!=0&&p.canto!=1.5)return'';if(p.pvT!='auto')return p.pvT;return(p.canto?PTAP15:PTAP)[c]||''};
 function prov(){const h=R.hw,o=[],su=(k,q,$=PC[k].$,x='')=>q&&o.push([PC[k].n.replace(/\.$/,'')+x,q,$,k]);
  {const T={};for(const[m,c]of[['c',p.colc],['f',p.colf]])if(R.cantoM[m]){const k=tapP(c);T[k]=(T[k]||0)+R.cantoM[m]}for(const k in T)k?su(k,Math.ceil(T[k]),PC[k].$,' (m, con 10% extra)'):o.push([`Tapacanto ${String(p.canto).replace('.',',')} mm (m, con 10% extra)`,Math.ceil(T[k]),p.pcanto])}
@@ -5961,7 +6226,7 @@ function lam(c,s,i){const fs=c.SL/52;let o=`<rect width="${c.SL}" height="${c.SA
   o+=`<text x="${q.x+q.w/2}" y="${q.y+q.h/2}" ${v?`transform="rotate(-90 ${q.x+q.w/2} ${q.y+q.h/2})"`:''} font-size="${z}" text-anchor="middle" dominant-baseline="central" font-family="Barlow,Arial,sans-serif" font-weight="600" fill="#17181a">${t}</text></g>`}
  return`<svg class="pl" xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 ${c.SL+6} ${c.SA+6}">${o}</svg>`}
 const tPla=()=>R.cut.map(c=>c.sheets.map((s,i)=>{const u=s.ps.reduce((a,q)=>a+q.w*q.h,0)/(c.SL*c.SA);return`<h3>${MAT[c.k]}, plancha ${i+1} de ${c.sheets.length}: ${Math.round(u*100)}% usado</h3><div class="sc">${lam(c,s,i)}</div>`}).join('')).join('');
-function tCos(){const c=costos();return`<div class="sc"><table><thead><tr><th class="l">Material</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead><tbody>${c.l.map(x=>`<tr><td class="l">${x[3]?`<a href="${pcL(x[3])}" target="_blank" rel="noopener">${x[0]}</a>`:x[0]}</td><td>${x[1]}</td><td>${clp(x[2])}</td><td>${clp(x[1]*x[2])}</td></tr>`).join('')}<tr><td class="l">Mano de obra</td><td></td><td></td><td>${clp(p.mano)}</td></tr><tr><td class="l">Recargo ${p.rec}%</td><td></td><td></td><td>${clp(c.neto-c.sub-p.mano)}</td></tr><tr class="tot"><td class="l">Precio neto</td><td></td><td></td><td>${clp(c.neto)}</td></tr><tr><td class="l">Con IVA (19%)</td><td></td><td></td><td>${clp(c.neto*1.19)}</td></tr></tbody></table></div>${c.l.some(x=>x[3])?`<p class="note">Los productos con enlace son de Provelcar, con el precio visto el ${PFECHA}. Confírmalo antes de cotizar.</p>`:''}<h3>También necesitas</h3><div class="sc"><table><tbody>${c.sin.map(x=>`<tr><td class="l">${x[0]}</td><td>${x[1].toLocaleString('es-CL')}</td></tr>`).join('')}</tbody></table></div>`}
+function tCos(){const c=costos();return`<div class="sc"><table><thead><tr><th class="l">Material</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead><tbody>${c.l.map(x=>`<tr><td class="l">${x[3]?`${fotoB(x[3])}<a href="${pcL(x[3])}" target="_blank" rel="noopener">${x[0]}</a>`:x[0]}</td><td>${x[1]}</td><td>${clp(x[2])}</td><td>${clp(x[1]*x[2])}</td></tr>`).join('')}<tr><td class="l">Mano de obra</td><td></td><td></td><td>${clp(p.mano)}</td></tr><tr><td class="l">Recargo ${p.rec}%</td><td></td><td></td><td>${clp(c.neto-c.sub-p.mano)}</td></tr><tr class="tot"><td class="l">Precio neto</td><td></td><td></td><td>${clp(c.neto)}</td></tr><tr><td class="l">Con IVA (19%)</td><td></td><td></td><td>${clp(c.neto*1.19)}</td></tr></tbody></table></div>${c.l.some(x=>x[3])?`<p class="note">Los productos con enlace son de Provelcar, con el precio visto el ${PFECHA}. Confírmalo antes de cotizar.</p>`:''}<h3>También necesitas</h3><div class="sc"><table><tbody>${c.sin.map(x=>`<tr><td class="l">${x[0]}</td><td>${x[1].toLocaleString('es-CL')}</td></tr>`).join('')}</tbody></table></div>`}
 function pintarVista(){
  if(vista=='v1')$('v1').innerHTML=`<h2>Lista de corte</h2><p class="note">Medidas de corte en mm. El largo sigue la veta. Toca una fila para marcar la pieza en el 3D.</p><div class="sc">${tDes()}</div>`;
  if(vista=='v2')$('v2').innerHTML=`<h2>Plano de corte</h2><p class="note">Cada pieza lleva su número y medida. Los cortes van de lado a lado, aptos para escuadradora. Las perforaciones en azul segmentado van por la cara de atrás.</p>${tPla()}`;
@@ -6575,7 +6840,30 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #gMat .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}#gMat .sw button{width:auto;min-height:0;padding:3px 3px 5px;font-size:10.8px;border-color:var(--bb);background:var(--bot)}#gMat .sw i{height:34px}#gMat .sw button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 #puDib{display:block;width:100%;height:250px;touch-action:none;background:light-dark(#fff,#2c2c2e);border-radius:12px;box-shadow:0 0 0 1px light-dark(#0000000f,#3a3a3c)}#puDib text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:#0059b3;stroke:#fff;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}#panel [hidden]{display:none!important}#panel #chPos,#panel #col .row{display:flex;gap:6px}#panel #chPos button,#panel #col .row button{flex:1;min-width:0;padding:0 6px;font-size:12.4px;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
 
-#exL .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}#exL a{flex:1;color:inherit}#exL b{min-width:20px;text-align:center}#exL .step-btn{flex:0 0 32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
+.ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
+.ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
+#foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
+#fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
+#fotoT{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));font-size:16px;text-align:center}#fotoL{color:#7cc0ff;padding:8px 0}
+#fotoX{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}#fotoX svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}#fotoX:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+#panel .lin{display:grid;grid-template-columns:64px minmax(0,1fr) 22px;align-items:center;column-gap:6px}#panel .lin .fld-head{display:contents}#panel .lin .lb{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;font-size:12px}#panel .lin .undo-btn{grid-column:3;grid-row:1}#panel .lin>select,#panel .lin>.con-foto{grid-column:2;grid-row:1}#panel .lin .mini,#panel .lin .mini{flex:0 0 28px;width:28px;height:28px;border-radius:7px}#panel .lin .con-foto{gap:5px}#panel .lin[hidden]{display:none}
+#gCor{gap:3px 8px;padding-bottom:2px}#gCor .note{margin:0;padding-left:70px}#gCor .fld-head{min-height:22px}#sCor .sec-u{margin:3px 0}
+#gCos{gap:0 8px}#gCos .sub{margin:8px 0 2px}#panel .pre{grid-template-columns:minmax(0,1fr) 108px 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel .pre .lb{font-size:13px;color:var(--ink)}#panel .pre input{grid-column:2;grid-row:1;width:100%;height:26px;margin:0;padding:0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);color:var(--ink);font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}#panel .pre input:focus{border-color:#0071e3;outline:0}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;padding-right:37px;border-bottom:1px solid light-dark(#0000000d,#ffffff14);font-size:13px;line-height:1.25}.pp a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px;padding:4px 0}.pp span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#panel .pre input{font-size:16px;height:30px}}
+:host([data-escribe]) main #v3:not(.full){position:relative!important}:host([data-escribe]) .prec-bar{position:static!important}:host([data-escribe]) main{overscroll-behavior:contain}
+/* Corte y uniones: cada control mide lo que necesita, alineado a la derecha */
+#panel :is(#gCor,#gPro) .lin{grid-template-columns:auto minmax(0,1fr) 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel :is(#gCor,#gPro) .lin .lb{font-size:13px;color:var(--ink)}#panel :is(#gCor,#gPro) select{flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:26px;justify-self:end;padding:0 4px 0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);font-size:13px;text-align:left;text-align-last:left;text-overflow:ellipsis}:is(#gCor,#gPro) .con-foto{justify-content:flex-end}
+#panel :is(#gCor,#gPro) .note{padding:3px 28px 3px 0;text-align:right}#gCor .ctrl-row{justify-content:center}#panel #gCor .ctrl-row input{flex:0 0 54px;width:54px}#gCor .fld:not(.lin){padding-top:4px}#panel #sCor .sec-u button{padding:1px 9px}
+@media(max-width:800px){#panel :is(#gCor,#gPro) select{font-size:16px!important;height:30px}}
+#panel :is(#gCor,#gPro) select{field-sizing:content}
+
+/* Productos Provelcar: filas bajas, con el precio a la derecha */
+#gPro{gap:0 8px;padding-bottom:2px}#gPro .lin>input{grid-column:2;grid-row:1;justify-self:end}#gPro .lin>label{cursor:pointer}#gPro .sub{margin:6px 0 0}#cat{max-height:236px;margin-top:5px;padding:0 6px}#gPro .ex{padding:3px 0;gap:7px;min-height:36px;font-size:12.5px;line-height:1.2}#gPro .ex a{text-decoration-color:light-dark(#0003,#fff4);text-underline-offset:2px}#gPro .ex span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}#panel #gPro .ex .mini{flex:0 0 32px;width:32px;height:32px;border-radius:7px}#panel #gPro .ex .step-btn{flex:0 0 28px;width:28px;height:28px}
+#panel #gPro #nPro,#panel #gPro #nFot{padding:5px 0 2px;text-align:left}
+/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
 .pk{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:0 20px;max-width:1400px;margin:0 auto;padding:16px 16px 32px;align-items:start;background:var(--bg);color:var(--ink);font:500 13.5px/1.4 Barlow,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-align:left}
 .pk #panel{grid-row:1/3;position:sticky;top:calc(var(--cab,56px) + 8px);max-height:calc(100dvh - var(--cab,56px) - 20px);overflow-y:auto;scrollbar-width:thin}
 .pk #vis{min-width:0}.pk #v3{height:clamp(380px,68vh,720px);border-radius:22px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000d}
@@ -6610,7 +6898,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 </style>
 <div class="pk">
 <section id="panel" aria-label="Diseño del envase"><div class="prec-bar" id="prec"></div>
-<details id="kMod" open><summary>Modelo</summary><div class="mods" id="mods"></div></details>
+<details id="kMod"><summary>Modelo</summary><div class="mods" id="mods"></div></details>
 <details id="kMed"><summary>Medidas</summary><div class="g" id="gMed"></div></details>
 <details id="kSol"><summary>Solapas y cierre</summary><div class="g" id="gSol"></div></details>
 <details id="kPli"><summary>Plisados</summary><div class="g" id="gPli"></div></details>
@@ -7327,7 +7615,30 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #gMat .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}#gMat .sw button{width:auto;min-height:0;padding:3px 3px 5px;font-size:10.8px;border-color:var(--bb);background:var(--bot)}#gMat .sw i{height:34px}#gMat .sw button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 #puDib{display:block;width:100%;height:250px;touch-action:none;background:light-dark(#fff,#2c2c2e);border-radius:12px;box-shadow:0 0 0 1px light-dark(#0000000f,#3a3a3c)}#puDib text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:#0059b3;stroke:#fff;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}#panel [hidden]{display:none!important}#panel #chPos,#panel #col .row{display:flex;gap:6px}#panel #chPos button,#panel #col .row button{flex:1;min-width:0;padding:0 6px;font-size:12.4px;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
 
-#exL .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}#exL a{flex:1;color:inherit}#exL b{min-width:20px;text-align:center}#exL .step-btn{flex:0 0 32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
+.ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
+.ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
+#foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
+#fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
+#fotoT{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));font-size:16px;text-align:center}#fotoL{color:#7cc0ff;padding:8px 0}
+#fotoX{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}#fotoX svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}#fotoX:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+#panel .lin{display:grid;grid-template-columns:64px minmax(0,1fr) 22px;align-items:center;column-gap:6px}#panel .lin .fld-head{display:contents}#panel .lin .lb{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;font-size:12px}#panel .lin .undo-btn{grid-column:3;grid-row:1}#panel .lin>select,#panel .lin>.con-foto{grid-column:2;grid-row:1}#panel .lin .mini,#panel .lin .mini{flex:0 0 28px;width:28px;height:28px;border-radius:7px}#panel .lin .con-foto{gap:5px}#panel .lin[hidden]{display:none}
+#gCor{gap:3px 8px;padding-bottom:2px}#gCor .note{margin:0;padding-left:70px}#gCor .fld-head{min-height:22px}#sCor .sec-u{margin:3px 0}
+#gCos{gap:0 8px}#gCos .sub{margin:8px 0 2px}#panel .pre{grid-template-columns:minmax(0,1fr) 108px 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel .pre .lb{font-size:13px;color:var(--ink)}#panel .pre input{grid-column:2;grid-row:1;width:100%;height:26px;margin:0;padding:0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);color:var(--ink);font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}#panel .pre input:focus{border-color:#0071e3;outline:0}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;padding-right:37px;border-bottom:1px solid light-dark(#0000000d,#ffffff14);font-size:13px;line-height:1.25}.pp a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px;padding:4px 0}.pp span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#panel .pre input{font-size:16px;height:30px}}
+:host([data-escribe]) main #v3:not(.full){position:relative!important}:host([data-escribe]) .prec-bar{position:static!important}:host([data-escribe]) main{overscroll-behavior:contain}
+/* Corte y uniones: cada control mide lo que necesita, alineado a la derecha */
+#panel :is(#gCor,#gPro) .lin{grid-template-columns:auto minmax(0,1fr) 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel :is(#gCor,#gPro) .lin .lb{font-size:13px;color:var(--ink)}#panel :is(#gCor,#gPro) select{flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:26px;justify-self:end;padding:0 4px 0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);font-size:13px;text-align:left;text-align-last:left;text-overflow:ellipsis}:is(#gCor,#gPro) .con-foto{justify-content:flex-end}
+#panel :is(#gCor,#gPro) .note{padding:3px 28px 3px 0;text-align:right}#gCor .ctrl-row{justify-content:center}#panel #gCor .ctrl-row input{flex:0 0 54px;width:54px}#gCor .fld:not(.lin){padding-top:4px}#panel #sCor .sec-u button{padding:1px 9px}
+@media(max-width:800px){#panel :is(#gCor,#gPro) select{font-size:16px!important;height:30px}}
+#panel :is(#gCor,#gPro) select{field-sizing:content}
+
+/* Productos Provelcar: filas bajas, con el precio a la derecha */
+#gPro{gap:0 8px;padding-bottom:2px}#gPro .lin>input{grid-column:2;grid-row:1;justify-self:end}#gPro .lin>label{cursor:pointer}#gPro .sub{margin:6px 0 0}#cat{max-height:236px;margin-top:5px;padding:0 6px}#gPro .ex{padding:3px 0;gap:7px;min-height:36px;font-size:12.5px;line-height:1.2}#gPro .ex a{text-decoration-color:light-dark(#0003,#fff4);text-underline-offset:2px}#gPro .ex span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}#panel #gPro .ex .mini{flex:0 0 32px;width:32px;height:32px;border-radius:7px}#panel #gPro .ex .step-btn{flex:0 0 28px;width:28px;height:28px}
+#panel #gPro #nPro,#panel #gPro #nFot{padding:5px 0 2px;text-align:left}
+/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
 .pk{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:0 20px;max-width:1400px;margin:0 auto;padding:16px 16px 32px;align-items:start;background:var(--bg);color:var(--ink);font:500 13.5px/1.4 Barlow,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-align:left}
 .pk #panel{grid-row:1/3;position:sticky;top:calc(var(--cab,56px) + 8px);max-height:calc(100dvh - var(--cab,56px) - 20px);overflow-y:auto;scrollbar-width:thin}
 .pk #vis{min-width:0}.pk #v3{height:clamp(380px,68vh,720px);border-radius:22px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000d}
@@ -7381,8 +7692,8 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 <div class="pk dw">
 <section id="panel" aria-label="Opciones del PDF">
 <div class="prec-bar" id="prec"></div>
-<details id="kArc" open><summary>Archivo</summary><div class="g"><div class="row full"><button type="button" id="abre">Elegir archivos DWG</button></div><input id="arch" type="file" accept=".dwg" multiple hidden><div id="lis" class="mods full"></div><p class="note full" id="nArc">Se convierte en tu equipo: el plano no se sube a ningún sitio.</p></div></details>
-<details id="kHoj" open><summary>Hoja</summary><div class="g" id="gHoj"></div></details>
+<details id="kArc"><summary>Archivo</summary><div class="g"><div class="row full"><button type="button" id="abre">Elegir archivos DWG</button></div><input id="arch" type="file" accept=".dwg" multiple hidden><div id="lis" class="mods full"></div><p class="note full" id="nArc">Se convierte en tu equipo: el plano no se sube a ningún sitio.</p></div></details>
+<details id="kHoj"><summary>Hoja</summary><div class="g" id="gHoj"></div></details>
 <details id="kEst"><summary>Trazos y color</summary><div class="g" id="gEst"></div></details>
 <details id="kCap"><summary>Capas</summary><div class="g"><div class="row full"><button type="button" id="cTod">Ver todas</button><button type="button" id="cNin">Ocultar todas</button></div><div id="caps" class="full"></div></div></details>
 <button type="button" id="reset" class="sec2">Restablecer ajustes</button></section>
@@ -7826,7 +8137,30 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #gMat .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}#gMat .sw button{width:auto;min-height:0;padding:3px 3px 5px;font-size:10.8px;border-color:var(--bb);background:var(--bot)}#gMat .sw i{height:34px}#gMat .sw button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 #puDib{display:block;width:100%;height:250px;touch-action:none;background:light-dark(#fff,#2c2c2e);border-radius:12px;box-shadow:0 0 0 1px light-dark(#0000000f,#3a3a3c)}#puDib text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:#0059b3;stroke:#fff;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}#panel [hidden]{display:none!important}#panel #chPos,#panel #col .row{display:flex;gap:6px}#panel #chPos button,#panel #col .row button{flex:1;min-width:0;padding:0 6px;font-size:12.4px;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
 
-#exL .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}#exL a{flex:1;color:inherit}#exL b{min-width:20px;text-align:center}#exL .step-btn{flex:0 0 32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
+.ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
+.ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
+#foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
+#fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
+#fotoT{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));font-size:16px;text-align:center}#fotoL{color:#7cc0ff;padding:8px 0}
+#fotoX{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}#fotoX svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}#fotoX:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+#panel .lin{display:grid;grid-template-columns:64px minmax(0,1fr) 22px;align-items:center;column-gap:6px}#panel .lin .fld-head{display:contents}#panel .lin .lb{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;font-size:12px}#panel .lin .undo-btn{grid-column:3;grid-row:1}#panel .lin>select,#panel .lin>.con-foto{grid-column:2;grid-row:1}#panel .lin .mini,#panel .lin .mini{flex:0 0 28px;width:28px;height:28px;border-radius:7px}#panel .lin .con-foto{gap:5px}#panel .lin[hidden]{display:none}
+#gCor{gap:3px 8px;padding-bottom:2px}#gCor .note{margin:0;padding-left:70px}#gCor .fld-head{min-height:22px}#sCor .sec-u{margin:3px 0}
+#gCos{gap:0 8px}#gCos .sub{margin:8px 0 2px}#panel .pre{grid-template-columns:minmax(0,1fr) 108px 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel .pre .lb{font-size:13px;color:var(--ink)}#panel .pre input{grid-column:2;grid-row:1;width:100%;height:26px;margin:0;padding:0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);color:var(--ink);font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}#panel .pre input:focus{border-color:#0071e3;outline:0}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;padding-right:37px;border-bottom:1px solid light-dark(#0000000d,#ffffff14);font-size:13px;line-height:1.25}.pp a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px;padding:4px 0}.pp span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#panel .pre input{font-size:16px;height:30px}}
+:host([data-escribe]) main #v3:not(.full){position:relative!important}:host([data-escribe]) .prec-bar{position:static!important}:host([data-escribe]) main{overscroll-behavior:contain}
+/* Corte y uniones: cada control mide lo que necesita, alineado a la derecha */
+#panel :is(#gCor,#gPro) .lin{grid-template-columns:auto minmax(0,1fr) 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel :is(#gCor,#gPro) .lin .lb{font-size:13px;color:var(--ink)}#panel :is(#gCor,#gPro) select{flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:26px;justify-self:end;padding:0 4px 0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);font-size:13px;text-align:left;text-align-last:left;text-overflow:ellipsis}:is(#gCor,#gPro) .con-foto{justify-content:flex-end}
+#panel :is(#gCor,#gPro) .note{padding:3px 28px 3px 0;text-align:right}#gCor .ctrl-row{justify-content:center}#panel #gCor .ctrl-row input{flex:0 0 54px;width:54px}#gCor .fld:not(.lin){padding-top:4px}#panel #sCor .sec-u button{padding:1px 9px}
+@media(max-width:800px){#panel :is(#gCor,#gPro) select{font-size:16px!important;height:30px}}
+#panel :is(#gCor,#gPro) select{field-sizing:content}
+
+/* Productos Provelcar: filas bajas, con el precio a la derecha */
+#gPro{gap:0 8px;padding-bottom:2px}#gPro .lin>input{grid-column:2;grid-row:1;justify-self:end}#gPro .lin>label{cursor:pointer}#gPro .sub{margin:6px 0 0}#cat{max-height:236px;margin-top:5px;padding:0 6px}#gPro .ex{padding:3px 0;gap:7px;min-height:36px;font-size:12.5px;line-height:1.2}#gPro .ex a{text-decoration-color:light-dark(#0003,#fff4);text-underline-offset:2px}#gPro .ex span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}#panel #gPro .ex .mini{flex:0 0 32px;width:32px;height:32px;border-radius:7px}#panel #gPro .ex .step-btn{flex:0 0 28px;width:28px;height:28px}
+#panel #gPro #nPro,#panel #gPro #nFot{padding:5px 0 2px;text-align:left}
+/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
 .pk{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:0 20px;max-width:1400px;margin:0 auto;padding:16px 16px 32px;align-items:start;background:var(--bg);color:var(--ink);font:500 13.5px/1.4 Barlow,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-align:left}
 .pk #panel{grid-row:1/3;position:sticky;top:calc(var(--cab,56px) + 8px);max-height:calc(100dvh - var(--cab,56px) - 20px);overflow-y:auto;scrollbar-width:thin}
 .pk #vis{min-width:0}.pk #v3{height:clamp(380px,68vh,720px);border-radius:22px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000d}
@@ -7912,10 +8246,10 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 <div class="pk dw pe">
 <section id="panel" aria-label="Opciones de la imposición">
 <div class="prec-bar" id="prec"></div>
-<details id="kArc" open><summary>Archivos</summary><div class="g"><div class="row full"><button type="button" id="abre">Subir archivos</button></div><input id="arch" type="file" accept=".pdf,.ai,.jpg,.jpeg,.png,.webp,application/pdf,image/*" multiple hidden><div id="lis" class="full"></div><p class="note full">PDF, AI, JPG o PNG. Si subes varios de una página, se arman de a dos: el primero por tiro y el que sigue por retiro. Se trabajan en tu equipo: no se suben a ningún sitio.</p></div></details>
-<details id="kImp" open><summary>Impresión del archivo</summary><div class="g" id="gImp"></div></details>
-<details id="kPli" open><summary>Pliego</summary><div class="g" id="gPli"></div></details>
-<details id="kMar" open><summary>Corte, plisado y sangrado</summary><div class="g" id="gMar"></div></details>
+<details id="kArc"><summary>Archivos</summary><div class="g"><div class="row full"><button type="button" id="abre">Subir archivos</button></div><input id="arch" type="file" accept=".pdf,.ai,.jpg,.jpeg,.png,.webp,application/pdf,image/*" multiple hidden><div id="lis" class="full"></div><p class="note full">PDF, AI, JPG o PNG. Si subes varios de una página, se arman de a dos: el primero por tiro y el que sigue por retiro. Se trabajan en tu equipo: no se suben a ningún sitio.</p></div></details>
+<details id="kImp"><summary>Impresión del archivo</summary><div class="g" id="gImp"></div></details>
+<details id="kPli"><summary>Pliego</summary><div class="g" id="gPli"></div></details>
+<details id="kMar"><summary>Corte, plisado y sangrado</summary><div class="g" id="gMar"></div></details>
 <details id="kEnt"><summary>Entrega del PDF</summary><div class="g" id="gEnt"></div></details>
 <button type="button" id="reset" class="sec2">Restablecer ajustes</button></section>
 <section id="plano" aria-label="Vista previa del pliego">
@@ -8031,6 +8365,7 @@ const val=k=>!AR.includes(k)?o[k]:!act?null:PL.includes(k)?due()[k]:k=='aw'?med(
 function pon(k,v,mudo){if(AR.includes(k)){if(!act)return;if(k=='caras'||k=='deB')act.man=1;const m=med(act);if(k=='aw')act.esc=v/m[0];else if(k=='ah')act.esc=v/m[1];else if(k=='sang')act.sang=Math.min(v,act.trim?act.sang0:Math.min(...act.pg[0].t.slice(2))/2-2);else if(PL.includes(k)){const h=due();for(const a of A)if(a==h||igualM(a,h)){a[k]=v;if(k=='pln'||k=='plv')a.plx='';if(k=='plx'&&v)a.pln=Math.min(12,v.split(';').length);if(k=='pln'||k=='plv'||k=='plx')a.pdx=a.pdy=0}}else{if(k=='lleno'&&v!=act.lleno){if(v)act.antes={cant:act.cant,hoja};else{act.cant=act.antes?.cant??1;hoja=act.antes?.hoja??0;act.antes=null}}act[k]=v}if(k=='cant'){act.lleno=false;act.antes=null}if(k=='caras'){if(v=='retiro'&&!act.deB){const c=frentes(act).at(-1);act.deB=c?String(c.id):'no'}for(const a of A)if(a.deB==act.id&&v!='tiro')a.deB='no';cara=v=='retiro'?1:0}}
  else{const ancho=PLIEGOS[o.pli]?.[1]>PLIEGOS[o.pli]?.[2];o[k]=v;if(k=='auto')manP=false;else if(!mudo&&['pli','pw','ph'].includes(k))manP=true;if(k=='pli'&&v!='x'){const[,a,b]=PLIEGOS[v];if(a>b)o.ori='h';else if(ancho)o.ori='v';o.pw=o.ori=='h'?Math.max(a,b):Math.min(a,b);o.ph=a+b-o.pw}if(k=='pw'||k=='ph'){o.pli='x';o.ori=o.pw>o.ph?'h':'v'}if(k=='ori'&&(v=='h')!=(o.pw>o.ph))[o.pw,o.ph]=[o.ph,o.pw];if(k=='sep')o.sepA=false}
  if(!mudo){const L=H0(k),h=L[k]??=[];if(h.at(-1)!==v)h.push(v)}LS.set('jp-peps',o);rehace();if(k=='auto'&&v&&A.length)avisaP(elige())}
+root.jpHist=k=>H0(k)?.[k]; // para juntar en un paso lo que se hace de una vez
 const arranca=()=>{for(const k in OP0)hist[k]=[o[k]]},arrancaA=a=>{const g=act;act=a;a.hist={};for(const k of AR)a.hist[k]=[val(k)];act=g};
 const lim=(k,v)=>{const[a,b]=k=='pdx'||k=='pdy'?tope(k):RUN[k];return Math.min(b,Math.max(a,v))};
 root.addEventListener('change',e=>{const k=e.target.dataset?.k;if(!k)return;let v=e.target.type=='checkbox'?e.target.checked:e.target.value;if(RUN[k]){v=lim(k,(+v||0)*fU(k));v=k=='cant'||k=='pln'?Math.round(v):+v.toFixed(3)}if(k=='pagi'){v=v.trim()}if(k=='plx'){v=[...new Set(lee1(v).map(x=>+(x*fU(k)).toFixed(2)))].sort((a,b)=>a-b).slice(0,12).join(';')}pon(k,v)});
@@ -8356,7 +8691,30 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #gMat .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}#gMat .sw button{width:auto;min-height:0;padding:3px 3px 5px;font-size:10.8px;border-color:var(--bb);background:var(--bot)}#gMat .sw i{height:34px}#gMat .sw button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 #puDib{display:block;width:100%;height:250px;touch-action:none;background:light-dark(#fff,#2c2c2e);border-radius:12px;box-shadow:0 0 0 1px light-dark(#0000000f,#3a3a3c)}#puDib text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:#0059b3;stroke:#fff;stroke-width:3px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}#panel [hidden]{display:none!important}#panel #chPos,#panel #col .row{display:flex;gap:6px}#panel #chPos button,#panel #col .row button{flex:1;min-width:0;padding:0 6px;font-size:12.4px;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
 
-#exL .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}#exL a{flex:1;color:inherit}#exL b{min-width:20px;text-align:center}#exL .step-btn{flex:0 0 32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
+.ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
+.ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
+#foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
+#fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
+#fotoT{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;align-items:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));font-size:16px;text-align:center}#fotoL{color:#7cc0ff;padding:8px 0}
+#fotoX{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer}#fotoX svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round}#fotoX:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+#panel .lin{display:grid;grid-template-columns:64px minmax(0,1fr) 22px;align-items:center;column-gap:6px}#panel .lin .fld-head{display:contents}#panel .lin .lb{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;font-size:12px}#panel .lin .undo-btn{grid-column:3;grid-row:1}#panel .lin>select,#panel .lin>.con-foto{grid-column:2;grid-row:1}#panel .lin .mini,#panel .lin .mini{flex:0 0 28px;width:28px;height:28px;border-radius:7px}#panel .lin .con-foto{gap:5px}#panel .lin[hidden]{display:none}
+#gCor{gap:3px 8px;padding-bottom:2px}#gCor .note{margin:0;padding-left:70px}#gCor .fld-head{min-height:22px}#sCor .sec-u{margin:3px 0}
+#gCos{gap:0 8px}#gCos .sub{margin:8px 0 2px}#panel .pre{grid-template-columns:minmax(0,1fr) 108px 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel .pre .lb{font-size:13px;color:var(--ink)}#panel .pre input{grid-column:2;grid-row:1;width:100%;height:26px;margin:0;padding:0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);color:var(--ink);font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}#panel .pre input:focus{border-color:#0071e3;outline:0}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px;padding-right:37px;border-bottom:1px solid light-dark(#0000000d,#ffffff14);font-size:13px;line-height:1.25}.pp a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px;padding:4px 0}.pp span{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:800px){#panel .pre input{font-size:16px;height:30px}}
+:host([data-escribe]) main #v3:not(.full){position:relative!important}:host([data-escribe]) .prec-bar{position:static!important}:host([data-escribe]) main{overscroll-behavior:contain}
+/* Corte y uniones: cada control mide lo que necesita, alineado a la derecha */
+#panel :is(#gCor,#gPro) .lin{grid-template-columns:auto minmax(0,1fr) 22px;min-height:32px;border-bottom:1px solid light-dark(#0000000d,#ffffff14)}#panel :is(#gCor,#gPro) .lin .lb{font-size:13px;color:var(--ink)}#panel :is(#gCor,#gPro) select{flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:26px;justify-self:end;padding:0 4px 0 8px;border:1px solid light-dark(#0000001a,#ffffff26);border-radius:8px;background:light-dark(#fff,#2c2c2e);font-size:13px;text-align:left;text-align-last:left;text-overflow:ellipsis}:is(#gCor,#gPro) .con-foto{justify-content:flex-end}
+#panel :is(#gCor,#gPro) .note{padding:3px 28px 3px 0;text-align:right}#gCor .ctrl-row{justify-content:center}#panel #gCor .ctrl-row input{flex:0 0 54px;width:54px}#gCor .fld:not(.lin){padding-top:4px}#panel #sCor .sec-u button{padding:1px 9px}
+@media(max-width:800px){#panel :is(#gCor,#gPro) select{font-size:16px!important;height:30px}}
+#panel :is(#gCor,#gPro) select{field-sizing:content}
+
+/* Productos Provelcar: filas bajas, con el precio a la derecha */
+#gPro{gap:0 8px;padding-bottom:2px}#gPro .lin>input{grid-column:2;grid-row:1;justify-self:end}#gPro .lin>label{cursor:pointer}#gPro .sub{margin:6px 0 0}#cat{max-height:236px;margin-top:5px;padding:0 6px}#gPro .ex{padding:3px 0;gap:7px;min-height:36px;font-size:12.5px;line-height:1.2}#gPro .ex a{text-decoration-color:light-dark(#0003,#fff4);text-underline-offset:2px}#gPro .ex span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}#panel #gPro .ex .mini{flex:0 0 32px;width:32px;height:32px;border-radius:7px}#panel #gPro .ex .step-btn{flex:0 0 28px;width:28px;height:28px}
+#panel #gPro #nPro,#panel #gPro #nFot{padding:5px 0 2px;text-align:left}
+/* Packaging: disposición de Corte láser (menú, visor, filas de controles y plano) */
 .pk{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:0 20px;max-width:1400px;margin:0 auto;padding:16px 16px 32px;align-items:start;background:var(--bg);color:var(--ink);font:500 13.5px/1.4 Barlow,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-align:left}
 .pk #panel{grid-row:1/3;position:sticky;top:calc(var(--cab,56px) + 8px);max-height:calc(100dvh - var(--cab,56px) - 20px);overflow-y:auto;scrollbar-width:thin}
 .pk #vis{min-width:0}.pk #v3{height:clamp(380px,68vh,720px);border-radius:22px;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000d}
@@ -8401,9 +8759,9 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 </style>
 <div class="pk ba">
 <section id="panel" aria-label="Diseño de la barrera"><div class="prec-bar" id="prec"></div>
-<details id="kMod" open><summary>Modelo</summary><div class="mods" id="mods"></div></details>
+<details id="kMod"><summary>Modelo</summary><div class="mods" id="mods"></div></details>
 <details id="kInf"><summary>Informe</summary><div class="g" id="gInf"></div></details>
-<details id="kMed" open><summary>Medidas</summary><div class="g" id="gMed"></div></details>
+<details id="kMed"><summary>Medidas</summary><div class="g" id="gMed"></div></details>
 <details id="kPil"><summary>Pilares</summary><div class="g" id="gPil"></div></details>
 <details id="kTub"><summary>Tubos horizontales</summary><div class="g" id="gTub"></div></details>
 <details id="kPla"><summary>Placa base y pernos</summary><div class="g" id="gPla"></div></details>
@@ -8857,6 +9215,65 @@ render('cero');if(!bueno){p=deModelo(p.model);render('cero')}document.fonts?.rea
 new ResizeObserver(()=>{pedir();setTimeout(presentar,60)}).observe($('v3'));
 new ResizeObserver(()=>{if(!full())host.style.setProperty('--vis',$('vis').offsetHeight+'px')}).observe($('vis'));
 })();
+</script>
+<style id="linea-css">
+/* Un menú parejo en todas las pestañas: nombre, − valor + y deshacer en una línea */
+.fld:is(.lin2,#_a):is(.lin2,#_b){--lb:#d9d9de;--lf:#fff;--lt:#1d1d1f;--lm:#86868b;--ll:#0000000d;display:grid!important;grid-template-columns:minmax(0,1fr) auto 22px!important;grid-template-rows:auto!important;align-items:center!important;gap:0 6px!important;grid-column:1/-1!important;grid-row:auto!important;width:auto!important;min-height:36px!important;margin:0!important;padding:2px 0!important;border-bottom:1px solid var(--ll)!important}
+html.oscuro .fld:is(.lin2,#_a):is(.lin2,#_b),:host([data-t=dark]) .fld:is(.lin2,#_a):is(.lin2,#_b){--lb:#48484a;--lf:#2c2c2e;--lt:#f5f5f7;--lm:#a1a1a6;--ll:#ffffff14}
+.fld:is(.lin2,#_a):is(.lin2,#_b)[hidden]{display:none!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.fld-head{display:contents!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b) .lb{grid-column:1!important;grid-row:1!important;display:block!important;justify-self:start!important;text-align:left!important;font-size:13px!important;font-weight:500!important;line-height:1.2!important;color:var(--lt)!important;white-space:normal!important}.fld:is(.lin2,#_a):is(.lin2,#_b) .lb svg{display:none!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b) :is(.undo-btn,.b-undo){grid-column:3!important;grid-row:1!important;justify-self:end!important;position:static!important;margin:0!important;width:22px!important;height:26px!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>input[type=range],.fld:is(.lin2,#_a):is(.lin2,#_b)>.eq-mm,.fld:is(.lin2,#_a):is(.lin2,#_b)>datalist{display:none!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:0!important;width:152px!important;height:30px!important;margin:0!important;padding:0!important;border:1px solid var(--lb)!important;border-radius:9px!important;background:var(--lf)!important;overflow:hidden!important;cursor:ew-resize;touch-action:pan-y}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row.des{border-color:#0071e3!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row:focus-within:not(:has(button:focus)){border-color:#0071e3!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row .step-btn{flex:none!important;display:grid!important;place-items:center!important;width:30px!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--lt)!important;font-size:18px!important;font-weight:500!important;line-height:1!important;transform:none!important;box-shadow:none!important;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row .step-btn:first-of-type{border-right:1px solid var(--lb)!important;margin-right:auto!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row .step-btn:last-of-type{border-left:1px solid var(--lb)!important;margin-left:auto!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row .step-btn:active:not(:disabled){background:#0071e3!important;color:#fff!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input[type=number]{flex:0 1 auto!important;width:46px!important;min-width:0!important;max-width:78px!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important;color:var(--lt)!important;text-align:center!important;font-size:14px!important;font-weight:600!important;font-variant-numeric:tabular-nums;cursor:inherit;appearance:textfield;-moz-appearance:textfield;touch-action:pan-y}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input[type=number]:focus{cursor:text}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input::-webkit-inner-spin-button,.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ctrl-row>:is(.unidad,.b-unidad){flex:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;min-height:0!important;margin:0 0 0 3px!important;padding:0!important;border:0!important;background:none!important;color:inherit;font-size:13px!important;font-weight:600!important;line-height:1!important;opacity:1!important;pointer-events:none}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row>:is(.unidad,.b-unidad){color:var(--lt)!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b) .lb>span{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;color:inherit!important;white-space:normal!important}
+@supports(field-sizing:content){.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input[type=number]{field-sizing:content;width:auto!important;min-width:1.2ch!important}}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>select{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;width:auto!important;max-width:200px!important;min-width:0!important;height:30px!important;min-height:0!important;margin:0!important;padding:0 4px 0 9px!important;border:1px solid var(--lb)!important;border-radius:9px!important;background-color:var(--lf)!important;color:var(--lt)!important;font-size:13px!important;font-weight:500!important;text-align:left!important;text-align-last:left!important;text-overflow:ellipsis;field-sizing:content}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>input[type=text]{grid-column:2/-1!important;grid-row:1!important;width:210px!important;height:30px!important;min-height:0!important;margin:0!important;padding:0 9px!important;border:1px solid var(--lb)!important;border-radius:9px!important;background:var(--lf)!important;color:var(--lt)!important;text-align:left!important}
+@media(max-width:800px){.fld:is(.lin2,#_a):is(.lin2,#_b)>select,.fld:is(.lin2,#_a):is(.lin2,#_b)>input[type=text],.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row input[type=number]{font-size:16px!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row{width:170px!important;height:32px!important}.fld:is(.lin2,#_a):is(.lin2,#_b)>.ctrl-row .step-btn{width:36px!important}}
+.fld:is(.lin2,#_a):is(.lin2,#_b)>select:is(#t,#divT_sel){min-width:104px!important}
+.pe #panel .g .fld:not(.lin2) .lb span{font-size:13px!important;font-weight:500;color:light-dark(#1d1d1f,#f5f5f7)}
+.fld:is(.lin2,#_a):is(.lin2,#_b).cdes>input[type=text]{grid-column:2!important;width:176px!important}
+.fld:is(.lin2,#_a):is(.lin2,#_b) .lb>:is(.unidad,.b-unidad){display:inline!important;position:static!important;margin:0 0 0 4px!important;padding:0!important;border:0!important;background:none!important;color:var(--lm)!important;font-size:12px!important}
+.pe #panel .g .fil>span{font-size:13px!important;color:light-dark(#1d1d1f,#f5f5f7)!important}
+@media(max-width:820px){html body.bastidor #b-form .prec-bar.prec-bar{top:calc(var(--cab,52px) + 4px)!important}}
+.fld:is(.lin2,#_a):is(.lin2,#_b){position:relative!important;top:0!important;bottom:auto!important;transform:none!important;align-self:auto!important}
+</style>
+<script id="linea-js">
+/* Menú parejo: pone la unidad junto al valor y permite ajustar manteniendo apretado − o +, o deslizando sobre el número.
+   Los cambios pasan por la misma barra de cada pestaña (ahora oculta), así que límites, pasos y deshacer no cambian. */
+(()=>{const CSS=document.getElementById('linea-css').textContent;
+function unidad(f){const u=f?.querySelector(':scope>.fld-head>:is(.unidad,.b-unidad)'),b=f?.querySelectorAll(':scope>.ctrl-row>.step-btn');if(u&&b.length>1)b[b.length-1].before(u)}
+function campo(f,solo){if(f.dataset.li)return;const c=f.querySelector(':scope>.ctrl-row'),s=f.querySelector(':scope>select,:scope>input[type=text]');if(!c&&!s)return;f.dataset.li=1;
+ if(c)unidad(f);if(!solo||f.children.length==2||f.matches('.conb')){f.classList.add('lin2');const u=!c&&f.querySelector(':scope>.fld-head>:is(.unidad,.b-unidad)');if(u)f.querySelector('.lb').append(u);if(s?.type=='text'&&f.querySelector('.undo-btn,.b-undo'))f.classList.add('cdes')}}
+function raiz(R,solo){for(const f of R.querySelectorAll('.fld'))campo(f,solo);
+ new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType==1){if(n.matches('.unidad,.b-unidad'))unidad(n.closest('.fld'));else if(n.matches('.fld'))campo(n,solo);else for(const f of n.querySelectorAll('.fld'))campo(f,solo)}}).observe(R,{childList:true,subtree:true});
+ const barra=e=>e.closest('.fld')?.querySelector(':scope>input[type=range]'),manda=(r,t)=>r.dispatchEvent(new Event(t,{bubbles:true,composed:true})),pon=(r,v)=>{const a=r.value;r.value=v;if(r.value!==a)manda(r,'input')};
+ const visible=c=>[...c.querySelectorAll('input[type=number]')].find(i=>i.style.display!='none'),act=()=>(R.activeElement||document.activeElement);
+ // junta en un solo paso de deshacer todo lo que se hizo en un gesto o al escribir
+ const clave=f=>f.querySelector('.undo-btn')?.dataset.undo,pila=f=>{const k=clave(f);return R.jpHist?R.jpHist(k):R.id=='menu'&&typeof historyMap!='undefined'?historyMap[k]:null},foto=f=>{const p=pila(f);return p&&[p,[...p]]},
+  junta=x=>{if(!x||x[0].length<=x[1].length&&x[0].at(-1)===x[1].at(-1))return;const[p,a]=x,u=p.at(-1);p.splice(0,p.length,...a);if(u!==p.at(-1))p.push(u);if(R.id=='menu')updateUndoButtons()};
+ let esc=null;R.addEventListener('focusin',e=>{const f=e.target.matches('.ctrl-row>input[type=number]')&&e.target.closest('.fld');if(f&&!esc)esc=foto(f)});R.addEventListener('focusout',()=>{const x=esc;esc=null;if(x)setTimeout(()=>junta(x))});
+ let h=null,g=null,salta=0;
+ const para=()=>{if(!h)return;clearTimeout(h.T);if(h.on){salta=performance.now();if(h.d)manda(h.r,'change');junta(h.f)}h=null};
+ R.addEventListener('pointerdown',e=>{if(e.button)return;const b=e.target.closest('.ctrl-row>.step-btn');
+  if(b){para();const r=barra(b);if(b.disabled)return;h={b,r,on:0,d:0,T:0,f:null};const yo=h;h.T=setTimeout(()=>{if(h!=yo)return;yo.on=1;const F=b.closest('.fld'),a=r?+r.value:0,des=F.querySelector('.undo-btn,.b-undo');yo.f=foto(F);b.click();yo.v=r?+r.value:0;yo.d=yo.v-a;if(yo.d&&des&&!yo.f){des.click();if(Math.abs(+r.value-a)<1e-6)pon(r,yo.v)}const t0=performance.now();let n=0;
+    const s=()=>{if(h!=yo)return;const t=(performance.now()-t0)/1000,m=Math.floor(t*9+(Math.max(0,t-1)**2)*25);if(m>n){if(yo.d)pon(r,yo.v+yo.d*m);else if(!r)b.click();n=m}yo.T=setTimeout(s,45)};yo.T=setTimeout(s,110)},420);return}
+  const c=e.target.closest('.lin2>.ctrl-row');if(c&&!(c.contains(act())&&act().type=='number'))g={c,r:barra(c),x:e.clientX,id:e.pointerId,on:0,n:0}});
+ R.addEventListener('mousedown',e=>{if(g&&g.c.contains(e.target))e.preventDefault()});
+ R.addEventListener('pointermove',e=>{if(h&&!h.b.contains((R.elementFromPoint||document.elementFromPoint).call(R.elementFromPoint?R:document,e.clientX,e.clientY)))para();
+  if(!g||e.pointerId!=g.id)return;let d=e.clientX-g.x;if(!g.on){if(Math.abs(d)<8)return;g.on=1;g.x+=Math.sign(d)*8;d=e.clientX-g.x;g.v=g.r?+g.r.value:0;act()?.blur?.();g.f=foto(g.c.closest('.fld'));try{g.c.setPointerCapture(e.pointerId)}catch{}g.c.classList.add('des')}
+  e.preventDefault();if(!g.r){const n=Math.sign(d)*Math.round(Math.abs(d)/9+(Math.max(0,Math.abs(d)-60)/12)**2),b=g.c.querySelectorAll('.step-btn');for(let i=Math.min(60,Math.abs(n-g.n));i>0;i--)b[n>g.n?b.length-1:0].click();g.n=n;return}pon(g.r,g.v+Math.sign(d)*(Math.abs(d)/260)**1.6*(g.r.max-g.r.min))});
+ const suelta=e=>{para();if(!g||e.pointerId!=g.id)return;const{c,r,on,f}=g;g=null;if(on){c.classList.remove('des');if(r)manda(r,'change');junta(f);salta=performance.now()}else if(e.type=='pointerup'&&(e.pointerType=='mouse'||e.target==c)){const i=visible(c);i?.focus();i?.select()}};
+ for(const n of['pointerup','pointercancel'])R.addEventListener(n,suelta);R.addEventListener('contextmenu',e=>{if(e.target.closest('.ctrl-row>.step-btn'))e.preventDefault()});
+ R.addEventListener('click',e=>{if(salta&&performance.now()-salta<80&&e.isTrusted){e.preventDefault();e.stopPropagation()}salta=0},true)}
+for(const s of['#menu','#b-form']){const R=document.querySelector(s);if(R)raiz(R)}
+for(const i of['barreras','packaging','dwg','peps']){const R=document.getElementById(i)?.shadowRoot;if(R){const s=document.createElement('style');s.textContent=CSS;R.append(s);raiz(R,i=='peps')}}})();
 </script>
 </body>
 </html>
