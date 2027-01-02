@@ -5263,6 +5263,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #toast{font-family:Barlow,-apple-system,'Segoe UI',sans-serif}
 
 #panel #gLam .lmb{display:flex;gap:6px;margin:0 0 6px}#panel #gLam .lmb input{flex:1 1 auto;min-width:0;width:auto;height:32px;text-align:left;padding:0 10px}#panel #gLam .lmb select{flex:none;width:auto;height:32px}#panel #gLam .tl[hidden],#panel #gLam[hidden],#panel #gLam [hidden]{display:none!important}#panel #gLam .tl span strong{font-weight:700}#panel #lmG .note{grid-column:1/-1}
+#panel .mods .mo{position:relative;display:flex}#panel .mods .mo>[data-m]{flex:1;min-width:0}#panel .mods .mo>[data-m][aria-pressed=true]{padding-right:46px}#panel .mods .mo>.undo-btn{position:absolute;right:6px;top:50%;width:32px;height:28px;margin-top:-14px;padding:0;background:transparent;border:0;color:#fff;opacity:.45}#panel .mods .mo>.undo-btn[hidden]{display:none}#panel .mods .mo>.undo-btn.active{opacity:1;background:#ffffff33}#panel .mods .mo>.undo-btn:active{transform:none!important}
 /* visor 3D arriba y plano 2D debajo, como en Corte láser */
 #work:not(.hoja){display:block;overflow-y:auto;scrollbar-width:thin;padding-bottom:10px}#work:not(.hoja) #v3:not(.full){height:clamp(320px,62dvh,760px)}#work.hoja #plano{display:none}
 #plano{display:flex;flex-direction:column;gap:7px;margin-top:10px}#work:not(.hoja) #avis{max-height:none}
@@ -5294,7 +5295,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 <details id="sMed"><summary>Medidas</summary><div class="g" id="gMed"></div></details>
 <details id="sInt"><summary>Interior y frentes</summary><div class="g" id="gInt"><p class="note">Toca un módulo para editarlo.</p><svg id="elev" role="img" aria-label="Vista frontal de los módulos"></svg>
 <div class="row"><button type="button" id="mAdd">Agregar</button><button type="button" id="mDup">Duplicar</button><button type="button" id="mDel">Quitar</button></div><div class="g" id="col"></div></div></details>
-<details id="sOfi" hidden><summary>Oficina</summary><div class="g" id="gOfi"></div></details>
+<details id="sOfi" hidden><summary>Adicionales</summary><div class="g" id="gOfi"></div></details>
 <details id="sCha" hidden><summary>Manillas y chapas</summary><div class="g" id="gCha"></div></details>
 <details id="sHer"><summary>Herrajes</summary><div class="g" id="gHer"></div></details>
 <details id="sMat"><summary>Materiales</summary><div class="g" id="gMat"></div></details>
@@ -5923,7 +5924,7 @@ for(const k of[...Object.values(PBIS).flatMap(b=>Object.values(b[1])),...Object.
 const CHAPA={c16:['Cilindro 19 × 16 mm',{D:19,L:16}],c20:['Cilindro 19 × 20 mm',{D:19,L:20}],c25:['Cilindro 19 × 25 mm',{D:19,L:25}],c30:['Cilindro 19 × 30 mm',{D:19,L:30}],g25:['Cilindro 22 × 25 mm',{D:22,L:25}]};
 const C=(o={})=>({w:0,shelves:0,drawers:0,dcol:1,dh:200,bar:false,door:'no',hueco:false,dw:0,man:true,manV:true,manE:'ambas',manD:4,manS:160,manX:0,manY:0,bis:'auto',bisN:0,...o});
 const BASE={nom:'Mi mueble',model:'closet',W:1800,H:2300,D:600,t:18,top:'entre',base:'zocalo',baseH:80,cols:[C()],colc:'roble',colf:'blanco',SL:2500,SA:1830,veta:true,back:true,BL:2440,BA:1520,bT:3,union:'soberbio',canto:0,kerf:4,trim:10,
- pc:52000,pf:45000,pb:16000,plam:60000,lamc:'',lamf:'',lam2:true,pcanto:400,pbis:1200,pcor:6500,ptir:1800,ppata:900,mano:120000,rec:30,bisM:'norm',bisP:48,bisK:4,bisF:12,bisE:100,puU:5,puV:5,puG:'puerta',bisH:true,bisV:true,lf:3,lpt:'emb',lman:'boton',lmX:45,lmY:0,lmD:5,lmS:96,ch:true,chP:true,chV:true,chM:'c25',chD:19,chX:45,chY:-60,pcha:3500,pue:1,esp:false,pan:0,pdiv:0,ret:'no',rl:900,rd:500,sepR:false,sepT:80,sepG:90,angR:false,angT:250,angG:90,pas:false,pasD:60,tec:false,tecW:700,cen:0,cenH:400,cenD:250,cenR:1,pv:true,pi:true,fdo:'dur',pvB:'ret',tc:'auto|auto',pvM:'tirador-madrid-satin-nickel',pvK:'tirador-balin-satin-nickel',pvC:'cerradura-para-cajon-redonda',patM:'',sopM:'soporte-duplo-100-und',rueM:'rueda-base-goma-50-mm-cfreno',rueF:'dos',prue:600,ext:{},riel:'h45',rielL:0,hol:13,rielY:0,rielD:5};
+ pc:52000,pf:45000,pb:16000,plam:60000,lamc:'',lamf:'',lam2:true,pcanto:400,pbis:1200,pcor:6500,ptir:1800,ppata:900,mano:120000,rec:30,bisM:'norm',bisP:48,bisK:4,bisF:12,bisE:100,puU:5,puV:5,puG:'puerta',bisH:true,bisV:true,lf:3,lpt:'emb',lman:'boton',lmX:45,lmY:0,lmD:5,lmS:96,ch:true,chP:true,chV:true,chM:'c25',chD:19,chX:45,chY:-60,pcha:3500,pue:1,esp:false,pan:0,pdiv:0,ret:'no',rl:900,rd:500,sepR:false,sepT:80,sepG:90,angR:false,angT:250,angG:90,pas:false,pasD:60,tec:false,tecW:700,cen:0,cenH:400,cenD:250,cenR:1,cenS:0,cenW:200,cenT:'sim',cenN:3,pv:true,pi:true,fdo:'dur',pvB:'ret',tc:'auto|auto',pvM:'tirador-madrid-satin-nickel',pvK:'tirador-balin-satin-nickel',pvC:'cerradura-para-cajon-redonda',patM:'',sopM:'soporte-duplo-100-und',rueM:'rueda-base-goma-50-mm-cfreno',rueF:'dos',prue:600,ext:{},riel:'h45',rielL:0,hol:13,rielY:0,rielD:5};
 const PRE={
  closet:['Clóset',{W:1800,H:2300,D:600,cols:[C({shelves:1,bar:true,door:'doble'}),C({drawers:3,shelves:3}),C({shelves:1,bar:true,door:'doble'})],colc:'roble',colf:'blanco'}],
  cajonera:['Cajonera',{W:900,H:1000,D:450,top:'sobre',baseH:60,cols:[C({drawers:4}),C({drawers:4})],colc:'nogal',colf:'nogal'}],
@@ -5942,8 +5943,8 @@ const PRE={
 const OFI=['escritorio','oficina','ele','est2','est4'],puestos=p=>Math.max(1,p.cols.filter(c=>c.hueco).length);
 // cambia la cantidad de puestos por lado repitiendo los módulos del primero
 function aPue(p,v){const n=puestos(p),k=Math.max(1,Math.round(p.cols.length/n)),b=p.cols.slice(0,k),w=p.W/n;v=Math.max(1,Math.min(v,Math.floor(8/k),Math.floor(LIM.W[1]/w)));p.cols=Array.from({length:v},()=>b.map(c=>({...c}))).flat();p.W=Math.round(w*v);return v}
-const LIM={prue:[0,1e6],lf:[1,8],lmX:[15,600],lmY:[-900,900],lmD:[2,20],lmS:[16,600],chD:[8,40],chX:[12,600],chY:[-900,900],pcha:[0,1e6],puU:[0,40],puV:[0,40],bisK:[3,9],bisF:[7,16],bisE:[50,300],hol:[0,30],rielY:[-150,150],rielD:[2,8],W:[200,6000],pan:[0,1200],pdiv:[0,1200],rl:[300,2400],rd:[300,900],sepT:[10,600],sepG:[10,90],angT:[30,800],angG:[10,90],pasD:[30,100],tecW:[400,1200],cen:[0,6],cenH:[150,1500],cenD:[120,500],cenR:[0,5],H:[200,2700],D:[150,1000],baseH:[30,900],SL:[600,4000],SA:[400,2500],BL:[600,4000],BA:[400,2500],kerf:[0,10],trim:[0,50],pc:[0,1e7],pf:[0,1e7],pb:[0,1e7],plam:[0,1e7],pcanto:[0,1e6],pbis:[0,1e6],pcor:[0,1e6],ptir:[0,1e6],ppata:[0,1e6],mano:[0,1e8],rec:[0,500]};
-const OPT={lpt:['emb','sob'],ret:['no','izq','der'],lman:['boton','barra','no'],chM:Object.keys(CHAPA),top:['entre','sobre'],base:['no','zocalo','patas','ruedas'],pvB:['',...Object.keys(PBIS)],pvM:Object.keys(PTIR),pvK:Object.keys(PBOT),pvC:PCER,patM:['',...Object.keys(PPAT)],rueM:Object.keys(PRUE),rueF:['todas','dos','no'],t:[15,18],bT:[3,5,5.5,9],fdo:['',...Object.keys(FDO)],lamc:['',...Object.keys(LAM)],lamf:['',...Object.keys(LAM)],canto:[0,1,1.5,2],union:['soberbio','tarugo','perno','minifix'],sopM:Object.keys(PSOP),colc:Object.keys(COL),colf:Object.keys(COL),model:Object.keys(PRE),bisM:Object.keys(BISM),bisP:[48,45,52],puG:['puerta','costado'],riel:Object.keys(RIEL),rielL:[0,250,300,350,400,450,500,550,600]};
+const LIM={prue:[0,1e6],lf:[1,8],lmX:[15,600],lmY:[-900,900],lmD:[2,20],lmS:[16,600],chD:[8,40],chX:[12,600],chY:[-900,900],pcha:[0,1e6],puU:[0,40],puV:[0,40],bisK:[3,9],bisF:[7,16],bisE:[50,300],hol:[0,30],rielY:[-150,150],rielD:[2,8],W:[200,6000],pan:[0,1200],pdiv:[0,1200],rl:[300,2400],rd:[300,900],sepT:[10,600],sepG:[10,90],angT:[30,800],angG:[10,90],pasD:[30,100],tecW:[400,1200],cen:[0,6],cenH:[150,1500],cenD:[120,500],cenR:[0,5],cenS:[0,3000],cenW:[66,800],cenN:[1,8],H:[200,2700],D:[150,1000],baseH:[30,900],SL:[600,4000],SA:[400,2500],BL:[600,4000],BA:[400,2500],kerf:[0,10],trim:[0,50],pc:[0,1e7],pf:[0,1e7],pb:[0,1e7],plam:[0,1e7],pcanto:[0,1e6],pbis:[0,1e6],pcor:[0,1e6],ptir:[0,1e6],ppata:[0,1e6],mano:[0,1e8],rec:[0,500]};
+const OPT={cenT:['sim','cer','dob'],lpt:['emb','sob'],ret:['no','izq','der'],lman:['boton','barra','no'],chM:Object.keys(CHAPA),top:['entre','sobre'],base:['no','zocalo','patas','ruedas'],pvB:['',...Object.keys(PBIS)],pvM:Object.keys(PTIR),pvK:Object.keys(PBOT),pvC:PCER,patM:['',...Object.keys(PPAT)],rueM:Object.keys(PRUE),rueF:['todas','dos','no'],t:[15,18],bT:[3,5,5.5,9],fdo:['',...Object.keys(FDO)],lamc:['',...Object.keys(LAM)],lamf:['',...Object.keys(LAM)],canto:[0,1,1.5,2],union:['soberbio','tarugo','perno','minifix'],sopM:Object.keys(PSOP),colc:Object.keys(COL),colf:Object.keys(COL),model:Object.keys(PRE),bisM:Object.keys(BISM),bisP:[48,45,52],puG:['puerta','costado'],riel:Object.keys(RIEL),rielL:[0,250,300,350,400,450,500,550,600]};
 const cl=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
 const uno=(v,l,d)=>l.find(x=>String(x)===String(v))??d;
 function norm(o){ // deja cualquier proyecto (archivo, guardado) con valores válidos
@@ -5952,7 +5953,7 @@ function norm(o){ // deja cualquier proyecto (archivo, guardado) con valores vá
  for(const k in LIM)p[k]=cl(p[k],...LIM[k],BASE[k]);
  for(const k in OPT)p[k]=uno(p[k],OPT[k],BASE[k]);
  {const v=o?.pvT&&o.pvT!='auto'&&o.tc===undefined?Object.keys(TAP).find(k=>TAP[k].includes(o.pvT)):0;p.tc=v?v+'|'+v:String(p.tc).split('|').concat('auto').slice(0,2).map(k=>TAP[k]?k:'auto').join('|');delete p.pvT} // antes se elegía un solo producto para todo
- for(const k of['cen','cenR'])p[k]=Math.round(p[k]);for(const k of['esp','pas','tec','sepR','angR'])p[k]=!!p[k];
+ for(const k of['cen','cenR','cenN'])p[k]=Math.round(p[k]);if(p.cenS&&p.cenS<80)p.cenS=80;for(const k of['esp','pas','tec','sepR','angR'])p[k]=!!p[k];
  p.lf=Math.round(p.lf);for(const k of['ch','chP','chV'])p[k]=p[k]!==false;p.pv=p.pv!==false;p.pi=p.pi!==false;{const e={};for(const k in p.ext||{}){const n=Math.round(+p.ext[k]);if(PC[k]&&n>0)e[k]=Math.min(999,n)}p.ext=e}p.veta=!!p.veta;p.lam2=p.lam2!==false;p.bisH=p.bisH!==false;p.bisV=p.bisV!==false;p.back=!!p.back;p.nom=String(p.nom??'').slice(0,80);
  const cs=Array.isArray(p.cols)&&p.cols.length?p.cols.slice(0,8):[C()];
  p.cols=cs.map(c=>({w:cl(c?.w,0,3000,0),shelves:Math.round(cl(c?.shelves,0,12,0)),drawers:Math.round(cl(c?.drawers,0,8,0)),dcol:Math.round(cl(c?.dcol,1,6,1)),dh:cl(c?.dh,90,500,200),bar:!!c?.bar,door:uno(c?.door,['no','izq','der','doble'],'no'),hueco:!!c?.hueco,
@@ -6156,12 +6157,20 @@ function gen(p0){
  // agrupar piezas iguales
  if(SP[0].perf||SP[n].perf){SP[0].nom='Costado izquierdo';SP[n].nom='Costado derecho'}
  for(const q of parts)if(q.nom=='Lateral cajón'&&q.perf)q.nom=q.perf[0].l<q.b[5]/2?'Lateral derecho cajón':'Lateral izquierdo cajón';
- let z0=0,z1=D,Ht=H;
+ let z0=0,z1=D,Ht=H,cenG=0;
  if(OF){
-  if(p.cen>1){const k=p.cen,d=Math.min(p.cenD,D-100),x=i=>i*(W-t)/(k-1),g=(W-t)/(k-1)-t;if(g<80)av.add('Las columnas sobre la cubierta quedan muy juntas: usa menos.');
-   for(let i=0;i<k;i++){add('Columna','c',[x(i),H,zs0,t,p.cenH,d],1,0,1,1);hw.fij+=2}
-   for(let r=1;r<=p.cenR;r++)for(let i=0;i<k-1;i++){add('Repisa superior','c',[x(i)+t,H+p.cenH*r/p.cenR-t,zs0,g,t,d],0,1,1,0);hw.fij+=4}
-   if(p.cenR&&p.cenH/p.cenR-t<120)av.add('Las repisas sobre la cubierta quedan a menos de 120 mm entre sí.');if(p.cenR&&g>(t<18?700:900))av.add(`Las repisas sobre la cubierta miden ${Math.round(g)} mm y se pueden pandear: agrega una columna.`);if(!p.cenR)av.add('Las columnas sobre la cubierta necesitan al menos una repisa que las una.')}
+  if(p.cen>1){ // columnas sobre la cubierta: de un tablero, cerradas como cajón o dobles con repisas adentro
+   const k=p.cen,d=Math.min(p.cenD,D-100),tp=p.cenT,cw=tp=='sim'?t:Math.max(p.cenW,2*t+30),li=(W-k*cw)/(k-1);let g=li;
+   if(p.cenS){g=Math.min(p.cenS,li);if(p.cenS>li+.5)av.add(`La separación entre columnas se ajustó a ${Math.round(li)} mm, lo máximo que cabe en la cubierta.`)}
+   cenG=Math.max(0,g);if(g<80)av.add('Las columnas sobre la cubierta quedan muy juntas: usa menos o más angostas.');
+   if(g>=20){const x0=(W-k*cw-(k-1)*g)/2,x=i=>x0+i*(cw+g),in2=cw-2*t,n=p.cenN;
+   for(let i=0;i<k;i++){add('Columna','c',[x(i),H,zs0,t,p.cenH,d],1,0,1,1);hw.fij+=2;if(tp=='sim')continue;
+    add('Columna','c',[x(i)+cw-t,H,zs0,t,p.cenH,d],1,0,1,1);hw.fij+=2;
+    if(tp=='dob')for(let r=1;r<=n;r++){add('Repisa de columna','c',[x(i)+t,H+p.cenH*r/n-t,zs0,in2,t,d],0,1,1,0);hw.fij+=4}
+    else{add('Tapa de columna','c',[x(i)+t,H+p.cenH-t,zs0,in2,t,d],0,1,1,0);for(const z of[zs0,zs0+d-t])add('Frente de columna','c',[x(i)+t,H,z,in2,p.cenH-t,t],1,2,0,0);hw.fij+=12}}
+   for(let r=1;r<=p.cenR;r++)for(let i=0;i<k-1;i++){add('Repisa superior','c',[x(i)+cw,H+p.cenH*r/p.cenR-t,zs0,g,t,d],0,1,1,0);hw.fij+=4}}
+   if(tp=='dob'&&p.cenH/p.cenN-t<80)av.add('Las repisas de las columnas quedan a menos de 80 mm entre sí: usa menos.');
+   if(p.cenR&&p.cenH/p.cenR-t<120)av.add('Las repisas sobre la cubierta quedan a menos de 120 mm entre sí.');if(p.cenR&&g>(t<18?700:900))av.add(`Las repisas sobre la cubierta miden ${Math.round(g)} mm y se pueden pandear: agrega una columna o junta las que hay.`);if(!p.cenR&&tp=='sim')av.add('Las columnas sobre la cubierta necesitan al menos una repisa que las una.')}
   else if(p.cen==1)av.add('Con una sola columna no hay qué unir: usa dos o más.');
   const zc=zs0+(p.cen>1?Math.min(p.cenD,D-100):0);
   // separador con las puntas de arriba redondas
@@ -6193,7 +6202,7 @@ function gen(p0){
  const lam=[...new Set(['c','f'].map(m=>lamDe(p,m)).filter(Boolean))].map(k=>{const[SL,SA]=LMED[LAM[k][5]],l=gs.filter(g=>g.mat!='b'&&lamDe(p,g.mat)==k).map(g=>({id:g.id,nom:g.nom,mat:g.mat,T:.8,cL:Math.round((g.cL+20)*10)/10,cA:Math.round((g.cA+20)*10)/10,q:g.q*(p.lam2?2:1)}));return{k:'l',cod:k,...nest({...p,SL,SA,fijo:p.veta&&LAM[k][2]},'l',l)}}).filter(c=>c.sheets.length||c.no.length);
  for(const c of lam)for(const g of c.no)av.add(`${g.nom}: la lámina ${c.cod} de ${g.cL} × ${g.cA} mm no cabe en una plancha de ${LMED[LAM[c.cod][5]][2]} m: habrá que unir dos trozos${p.veta&&LAM[c.cod][2]?' o desactivar «Respetar veta»':''}.`);
  for(const c of cut)for(const g of c.no)av.add(`${g.nom} de ${g.cL} × ${g.cA} mm no cabe en la plancha: reduce la medida, divide el mueble${k_veta(p,c.k)?' o desactiva «Respetar la veta»':''}.`);
- return{parts,hard,gs,hw,av:[...av],cut,lam,canto:m,cantoM:mm,z0,z1,Ht,cw,cx,yf,yc,yb,y0,ft}}
+ return{parts,hard,gs,hw,av:[...av],cut,lam,canto:m,cantoM:mm,z0,z1,Ht,cenG,cw,cx,yf,yc,yb,y0,ft}}
 // perforaciones de una pieza puesta en la plancha: x desde la izquierda, y desde abajo (cara vista hacia arriba)
 const hoyosEn=(q,c)=>(q.g.hoyos||[]).map(([l,a,d])=>{const L=l-(q.g.eA?c:0),A=a-(q.g.eL?c:0);return q.r?[q.w-A,L,d]:[L,A,d]});
 // contorno de corte de una pieza puesta en la plancha: puntos [x desde la izquierda, y desde abajo]
@@ -6281,12 +6290,14 @@ function mini(q){ // dibujo frontal de los módulos
  for(const a of[...r.parts].filter(a=>(!a.nom.endsWith('cajón')||a.fr)&&!a.zs&&!a.lat).sort((a,b)=>a.b[2]+a.b[5]-b.b[2]-b.b[5]))o+=`<rect x="${a.b[0]}" y="${H-a.b[1]-a.b[4]}" width="${a.b[3]}" height="${a.b[4]}" fill="${a.mat=='b'?'#a9a49a':a.mat=='f'||a.fr?f:c}" stroke="#17181a" stroke-width="${s*.35}"/>`;
  for(const a of r.hard.filter(a=>!a.oc&&!a.rl&&!a.pf&&!a.zs))o+=`<rect x="${a.b[0]}" y="${H-a.b[1]-a.b[4]}" width="${a.b[3]}" height="${a.b[4]}" fill="#444"/>`;
  return{o,r,s}}
-$('mods').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-m="${k}">${PRE[k][0]}</button>`).join('');
-$('mods').onclick=e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.m)};
+$('mods').innerHTML=Object.keys(PRE).map(k=>`<div class="mo"><button type="button" data-m="${k}">${PRE[k][0]}</button><button type="button" class="undo-btn" data-orig hidden title="Volver al diseño original" aria-label="Volver al diseño original de ${PRE[k][0]}"></button></div>`).join('');
+// diseño original del modelo elegido; se conservan el nombre y los precios que puso el usuario
+const PROP=['nom','pc','pf','pb','plam','pcanto','pbis','pcor','ptir','pcha','ppata','prue','mano','rec','pi','pv'],orig=()=>{const o=de(p.model);for(const k of PROP)o[k]=p[k];return norm(o)};
+$('mods').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.hasAttribute('data-orig'))return elegir(b.dataset.m);if(intro)cortar();vista1=1;const o=orig();snap('orig'+Date.now());p=o;mod=0;sel=0;render('cero');encuadrar();toast('Diseño original restablecido. Con Deshacer recuperas tus cambios.')};
 function elegir(k){if(intro)cortar();vista1=1;cargar(de(k))} // elegir un modelo no lanza la presentación
 /* ---------- unidades, límites y pasos ---------- */
 // Por dentro todo sigue en mm: la unidad solo cambia cómo se muestra y se escribe
-const SECU={sepT:'sOfi',angT:'sOfi',pan:'sOfi',pdiv:'sOfi',rl:'sOfi',rd:'sOfi',pasD:'sOfi',tecW:'sOfi',cenH:'sOfi',cenD:'sOfi',lmX:'sCha',lmY:'sCha',lmD:'sCha',lmS:'sCha',chX:'sCha',chY:'sCha',chD:'sCha',puU:'sHer',puV:'sHer',W:'sMed',H:'sMed',D:'sMed',baseH:'sMed',w:'sInt',dh:'sInt',dw:'sInt',manD:'sInt',manS:'sInt',manX:'sInt',manY:'sInt',bisK:'sHer',bisF:'sHer',bisE:'sHer',hol:'sHer',rielY:'sHer',rielD:'sHer',SL:'sMat',SA:'sMat',BL:'sMat',BA:'sMat',kerf:'sCor',trim:'sCor'};
+const SECU={sepT:'sOfi',angT:'sOfi',pan:'sOfi',pdiv:'sOfi',rl:'sOfi',rd:'sOfi',pasD:'sOfi',tecW:'sOfi',cenH:'sOfi',cenS:'sOfi',cenW:'sOfi',cenD:'sOfi',lmX:'sCha',lmY:'sCha',lmD:'sCha',lmS:'sCha',chX:'sCha',chY:'sCha',chD:'sCha',puU:'sHer',puV:'sHer',W:'sMed',H:'sMed',D:'sMed',baseH:'sMed',w:'sInt',dh:'sInt',dw:'sInt',manD:'sInt',manS:'sInt',manX:'sInt',manY:'sInt',bisK:'sHer',bisF:'sHer',bisE:'sHer',hol:'sHer',rielY:'sHer',rielD:'sHer',SL:'sMat',SA:'sMat',BL:'sMat',BA:'sMat',kerf:'sCor',trim:'sCor'};
 const LC={w:[0,3000],dh:[90,500],dw:[150,4000],manD:[2,20],manS:[16,600],manX:[-600,600],manY:[-300,300],shelves:[0,12],drawers:[0,8],dcol:[1,6],bisN:[0,8]};
 
 const PASO={plam:1000,sepG:5,angG:5,sepT:10,angT:10,prue:10,pcha:100,pc:1000,pf:1000,pb:1000,mano:1000,pcor:100,ptir:100,pbis:100,ppata:100,pcanto:10}; // cuánto vale "1" de Precisión / Paso en cada precio
@@ -6294,7 +6305,7 @@ const uni={};{const g=LS.get('jpm-unidades')||{};for(const s of Object.values(SE
 let paso=1;
 const campo=k=>k.replace('c*.',''),fU=k=>uni[SECU[k]]=='cm'?10:1,ver1=(k,v)=>+(v/fU(k)).toFixed(3),leer=(k,v)=>Math.round(v*fU(k)*100)/100;
 const cota=v=>`${ver1('W',v)} ${uni.sMed}`.replace('.',',');
-const entero=f=>['shelves','drawers','dcol','bisN','lf','lc','cen','cenR','pue'].includes(f),pasoDe=f=>entero(f)?1:PASO[f]?Math.max(1,PASO[f]*paso):paso;
+const entero=f=>['shelves','drawers','dcol','bisN','lf','lc','cen','cenR','cenN','pue'].includes(f),pasoDe=f=>entero(f)?1:PASO[f]?Math.max(1,PASO[f]*paso):paso;
 const limite=k=>k=='lc'?[1,8]:k=='pue'?[1,4]:k=='c*.dw'?[150,maxCajon()]:k=='c*.dcol'?[1,Math.max(1,Math.min(6,Math.floor((R.cw[mod]+p.t)/(150+p.t))))]:LC[campo(k)]||LIM[k];
 
 
@@ -6304,7 +6315,7 @@ const UNDO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/
 
 const cab=(k,t)=>`<div class="fld-head"><span class="lb"><span>${t}</span></span><button type="button" class="undo-btn" data-undo="${k}" title="Deshacer ${t}" aria-label="Deshacer ${t}">${UNDO}</button></div>`;
 // nombre a la izquierda; valor con su unidad y deshacer a la derecha. Se escribe, o se desliza el dedo sobre él según Precisión / Paso
-const DIN=['pc','pf','pb','plam','pcanto','pbis','pcor','ptir','pcha','ppata','prue','mano'],esDin=k=>DIN.includes(k),CERO={'c*.w':'Automático','c*.bisN':'Automático'};
+const DIN=['pc','pf','pb','plam','pcanto','pbis','pcor','ptir','pcha','ppata','prue','mano'],esDin=k=>DIN.includes(k),CERO={cenS:'Automático','c*.w':'Automático','c*.bisN':'Automático'};
 const num=(id,k,t)=>`<div class="fld full lin">${cab(k,t)}<div class="pm" role="group" aria-label="${t}"><button type="button" data-pm="${k}" data-d="-1" aria-label="Restar ${t}">−</button><input id="${id}" type="text" inputmode="${esDin(k)||entero(campo(k))?'numeric':/^(rielY|lmY|chY|c\*\.man[XY])$/.test(k)?'text':'decimal'}" autocomplete="off" data-n="${k}" aria-label="${t}"><button type="button" data-pm="${k}" data-d="1" aria-label="Sumar ${t}">+</button></div></div>`;
 const crudo=k=>String(ver1(campo(k),tomar(k))).replace('.',','),texto=k=>{const f=campo(k),v=tomar(k);return esDin(k)?clp(v):k=='rec'?crudo(k)+'%':k=='sepG'||k=='angG'?crudo(k)+'°':CERO[k]&&!v?CERO[k]:ver1(f,v).toLocaleString('es-CL',{maximumFractionDigits:3})+(SECU[f]?' '+uni[SECU[f]]:'')};
 // "1.830" es mil ochocientos treinta; "4.5" y "4,5" son cuatro y medio
@@ -6335,7 +6346,7 @@ $('gHer').innerHTML=sub('Bisagras')+fila(inter('bisH','bisH','Perforaciones'),in
 let baseA=null;$('usaR').onchange=e=>{const r=e.target.checked;if(r){baseA=[p.base,p.baseH];poner('base','ruedas')}else edit('base',p=>{[p.base,p.baseH]=baseA||['zocalo',80]})};
 // escritorios y estaciones de trabajo
 $('gOfi').innerHTML=sub('Bandeja para teclado')+`<div class="fld full lin"><label class="lb" for="tec">Poner bandeja</label><input id="tec" type="checkbox" data-c="tec"></div>`+num('tecW','tecW','Ancho de la bandeja')+
- sub('Columnas sobre la cubierta')+num('cen','cen','Columnas')+num('cenR','cenR','Repisas que las unen')+num('cenH','cenH','Alto de las columnas')+num('cenD','cenD','Profundidad')+
+ sub('Columnas sobre la cubierta')+num('cen','cen','Columnas')+lista1('cenT','cenT','Tipo de columna',[['sim','Simple'],['cer','Cerrada'],['dob','Doble, con repisas']])+num('cenS','cenS','Separación entre columnas')+num('cenW','cenW','Ancho de columnas')+num('cenN','cenN','Repisas en cada columna')+num('cenH','cenH','Alto de las columnas')+num('cenD','cenD','Profundidad')+num('cenR','cenR','Repisas que las unen')+'<p class="note full" id="nCen"></p>'+
  sub('Puestos')+num('pue','pue','Puestos por lado')+`<div class="fld full lin"><label class="lb" for="esp">Puestos enfrentados</label><input id="esp" type="checkbox" data-c="esp"></div>`+
  sub('Separador')+num('pan','pan','Alto del separador')+num('pdiv','pdiv','Alto entre puestos')+`<div class="fld full lin"><label class="lb" for="sepR">Puntas redondas</label><input id="sepR" type="checkbox" data-c="sepR"></div>`+num('sepT','sepT','Tamaño de la punta')+num('sepG','sepG','Grados')+'<p class="note full" id="nSep">Con 90° la curva es un cuarto de círculo. Con menos grados queda más abierta.</p>'+
  sub('Retorno en L')+lista1('ret','ret','Lado',[['no','Sin retorno'],['izq','Izquierda'],['der','Derecha']])+num('rl','rl','Largo')+num('rd','rd','Profundidad')+`<div class="fld full lin"><label class="lb" for="angR">Ángulo interior redondo</label><input id="angR" type="checkbox" data-c="angR"></div>`+num('angT','angT','Tamaño del ángulo')+num('angG','angG','Grados')+'<p class="note full" id="nAng">Con 90° la curva es un cuarto de círculo. Con menos grados queda más abierta.</p>'+
@@ -6494,6 +6505,7 @@ function colPanel(){if(esLk()){filS=Math.min(filS,p.lf-1);return lkPanel()}const
  if(p.cols.length<2)$('cdw')?.closest('.fld').querySelectorAll('[data-undo]').forEach(b=>b.dataset.undo='W');
  if(foc)$('col').querySelector(foc)?.focus({preventScroll:true})}
 
+for(const b of $('mods').querySelectorAll('[data-orig]'))b.innerHTML=UNDO;
 /* ---------- leer, escribir y mostrar ---------- */
 const tomar=k=>k=='lc'?p.cols.length:k=='sd'?p.cols[mod].cel?.[filS]?.d:k=='sk'?p.cols[mod].cel?.[filS]?.k:k=='c*.dw'?anchoCajon():k=='tab'?tipoT(p):k.startsWith('c*.')?p.cols[mod][campo(k)]:p[k];
 const aFdo=p=>{const f=FDO[p.fdo];if(f)[,p.bT,p.BL,p.BA]=f};
@@ -6508,7 +6520,7 @@ function poner(k,v){
  edit(k,p=>{if(k=='riel')p.hol=RIEL[v][1].hol;if(k=='bisM')p.bisF=BISM[v][1].F||12;if(k=='chM')p.chD=CHAPA[v][1].D;if(k=='pvB'&&v){p.bisM=PBIS[v][3];p.bisF=BISM[p.bisM][1].F||12}if(k=='bisM')p.pvB=Object.keys(PBIS).find(b=>PBIS[b][3]==v)||'';if(k=='base'&&v=='patas'&&!p.patM&&p.pv){p.patM='pata-regulable-negra-100-mm-x-50-mm';p.baseH=100}if(k=='patM'&&v)p.baseH=PPAT[v][0];if(k=='rueM'||k=='base'&&v=='ruedas')p.baseH={40:55,50:67,65:85}[PRUE[k=='rueM'?v:p.rueM][0]];if(k.startsWith('c*.')){const f=campo(k);if(f=='w')p.cols[mod].dw=0;if(f=='dcol'&&v>1&&p.cols[mod].dw){p.cols[mod].w=Math.round(R.cw[mod]*10)/10;p.cols[mod].dw=0}p.cols[mod][f]=v}else p[k]=v})}
 const ajustar=(v,s)=>{const i=1/s;return s<1?Math.round(v*Math.round(i))/Math.round(i):Math.round(v/s)*s}; // al múltiplo del paso
 // un paso de Precisión / Paso, n veces
-const avanza=(k,n)=>{const f=campo(k),s=pasoDe(f),u=fU(f),[a,z]=limite(k),v=Math.min(z,Math.max(a,+(ajustar(tomar(k)/u+n*s,s)*u).toFixed(4)));if(v!==tomar(k))poner(k,v)};
+const avanza=(k,n)=>{const f=campo(k),s=pasoDe(f),u=fU(f),[a,z]=limite(k),v=Math.min(z,Math.max(a,+(ajustar((k=='cenS'&&!p.cenS?R.cenG:tomar(k))/u+n*s,s)*u).toFixed(4)));if(v!==tomar(k))poner(k,v)};
 $('panel').addEventListener('click',e=>{let b;
  if(b=e.target.closest('.prec-btn')){paso=+b.dataset.step;return sincro()}
  if(b=e.target.closest('.sec-u button')){uni[b.parentNode.dataset.s]=b.dataset.u;LS.set('jpm-unidades',uni);sincro();return pedir()}
@@ -6568,14 +6580,14 @@ function sincro(){
  vv?.addEventListener('scroll',()=>{if(on&&ant)sube()});vis=vv?vv.height:innerHeight;addEventListener('orientationchange',()=>setTimeout(()=>{if(!campoEsc())vis=vv?vv.height:innerHeight},400))}
 function panel(){
  if($('nom')!=root.activeElement)$('nom').value=p.nom;
- for(const b of $('mods').children)b.setAttribute('aria-pressed',b.dataset.m==p.model);
- const m=mini(p);$('elev').setAttribute('viewBox',`${-m.s} ${p.H-m.r.Ht-m.s} ${p.W+2*m.s} ${m.r.Ht+2*m.s}`);$('sOfi').hidden=!OFI.includes(p.model);if(!$('sOfi').hidden){const v=(k,s)=>$(k).closest('.fld').hidden=!s,mu=p.pue>1;v('tecW',p.tec);for(const k of['cenR','cenH','cenD'])v(k,p.cen>0);v('pdiv',mu);for(const k of['rl','rd','angR'])v(k,p.ret!='no');const se=p.pan||p.pdiv&&mu;v('sepR',se);for(const k of['sepT','sepG'])v(k,se&&p.sepR);for(const k of['angT','angG'])v(k,p.ret!='no'&&p.angR);$('nAng').hidden=!(p.ret!='no'&&p.angR);$('nSep').hidden=!(se&&p.sepR);v('pasD',p.pas);$('nOfi').textContent=(p.esp?`Son ${2*p.pue} puestos: los de enfrente son iguales, girados. `:'')+(p.pan||p.pdiv?'Los separadores van del color de puertas y cajones. ':'')+(p.pas?'Mide tu pasacable antes de perforar.':'');$('nOfi').hidden=!$('nOfi').textContent}
+ for(const b of $('mods').querySelectorAll('[data-m]')){const on=b.dataset.m==p.model,u=b.nextElementSibling;b.setAttribute('aria-pressed',on);u.hidden=!on;if(on){const c=JSON.stringify(orig())!=JSON.stringify(p);u.disabled=!c;u.classList.toggle('active',c)}}
+ const m=mini(p);$('elev').setAttribute('viewBox',`${-m.s} ${p.H-m.r.Ht-m.s} ${p.W+2*m.s} ${m.r.Ht+2*m.s}`);$('sOfi').hidden=!OFI.includes(p.model);if(!$('sOfi').hidden){const v=(k,s)=>$(k).closest('.fld').hidden=!s,mu=p.pue>1;v('tecW',p.tec);for(const k of['cenR','cenH','cenD','cenT'])v(k,p.cen>0);v('cenS',p.cen>1);v('cenW',p.cen>1&&p.cenT!='sim');v('cenN',p.cen>1&&p.cenT=='dob');$('nCen').hidden=p.cen<2;$('nCen').textContent=(p.cenS?'Con 0, la separación vuelve a ser automática.':`Separación automática: ${ver1('cenS',R.cenG).toLocaleString('es-CL',{maximumFractionDigits:1})} ${uni.sOfi}, de lado a lado de la cubierta.`)+(p.cenT=='sim'?` La columna simple mide ${p.t} mm, el espesor del tablero: para darle ancho, elige cerrada o doble.`:'');v('pdiv',mu);for(const k of['rl','rd','angR'])v(k,p.ret!='no');const se=p.pan||p.pdiv&&mu;v('sepR',se);for(const k of['sepT','sepG'])v(k,se&&p.sepR);for(const k of['angT','angG'])v(k,p.ret!='no'&&p.angR);$('nAng').hidden=!(p.ret!='no'&&p.angR);$('nSep').hidden=!(se&&p.sepR);v('pasD',p.pas);$('nOfi').textContent=(p.esp?`Son ${2*p.pue} puestos: los de enfrente son iguales, girados. `:'')+(p.pan||p.pdiv?'Los separadores van del color de puertas y cajones. ':'')+(p.pas?'Mide tu pasacable antes de perforar.':'');$('nOfi').hidden=!$('nOfi').textContent}
  $('sCha').hidden=!esLk();$('mDup').hidden=esLk();if(esLk())filS=Math.min(filS,p.lf-1);const hF=(m.r.yc-m.r.yf-(p.lf-1)*p.t)/p.lf,yF=f=>p.H-m.r.yc+f*(hF+p.t);
  $('elev').innerHTML=m.o+(esLk()?m.r.cw.flatMap((w,i)=>Array.from({length:p.lf},(_,f)=>{const on=i==mod&&f==filS,q=p.cols[i].cel[f];return`<g data-i="${i}" data-f="${f}" style="cursor:pointer"><rect x="${m.r.cx[i]}" y="${yF(f)}" width="${w}" height="${hF}" fill="${on?'#0071e3':'#fff'}" fill-opacity="${on?.28:0}" stroke="${on?'#0071e3':'none'}" stroke-width="${m.s*.8}"/>${q.d!='no'&&q.k&&p.ch?`<circle cx="${m.r.cx[i]+(q.d=='izq'?w-Math.min(w/2,p.chX):Math.min(w/2,p.chX))}" cy="${yF(f)+hF/2-Math.max(-hF/2+12,Math.min(hF/2-12,p.chY))}" r="${m.s*1.1}" fill="#1d1d1f"/>`:''}</g>`})):m.r.cw.map((w,i)=>`<g data-i="${i}"><rect x="${m.r.cx[i]}" y="0" width="${w}" height="${p.H}" fill="${i==mod?'#0071e3':'#fff'}" fill-opacity="${i==mod?.28:0}" stroke="${i==mod?'#0071e3':'none'}" stroke-width="${m.s*.8}"/></g>`)).join('');
  if(esLk())dibPuerta();$('mDel').disabled=p.cols.length<2;colPanel();sincro();if(esLk()){for(const[k,v]of[['lmX',p.lman!='no'],['lmY',p.lman!='no'],['lmD',p.lman!='no'],['lmS',p.lman=='barra'],['chM',p.ch],['chX',p.ch],['chY',p.ch],['chD',p.ch]])$(k).closest('.fld').hidden=!v;for(const k of['chP','chV'])$(k).closest('.sw-tapa').hidden=!p.ch;$('chPos').hidden=!p.ch;$('sk').closest('.sw-tapa').hidden=!p.ch||tomar('sd')=='no'}sinProv()}
 
 /* ---------- deshacer por campo ---------- */
-const CAMPOS=['W','H','D','top','base','baseH','t','SL','SA','BL','BA','bT','union','canto','kerf','trim','colc','colf','pc','pf','pb','plam','lamc','lamf','pcanto','pbis','pcor','ptir','ppata','mano','rec','bisM','bisP','bisK','bisF','bisE','puU','puV','puG','riel','rielL','hol','rielY','rielD','lf','lpt','lman','lmX','lmY','lmD','lmS','chM','chD','chX','chY','pcha','pv','pvB','tc','fdo','pue','sepT','sepG','angT','angG','pan','pdiv','ret','rl','rd','pasD','tecW','cen','cenR','cenH','cenD','pvM','pvK','pvC','patM','sopM','rueM','rueF','prue'],CMOD=['dcol','w','bis','bisN','dh','door','shelves','drawers','dw','manD','manS','manX','manY','manE'];
+const CAMPOS=['W','H','D','top','base','baseH','t','SL','SA','BL','BA','bT','union','canto','kerf','trim','colc','colf','pc','pf','pb','plam','lamc','lamf','pcanto','pbis','pcor','ptir','ppata','mano','rec','bisM','bisP','bisK','bisF','bisE','puU','puV','puG','riel','rielL','hol','rielY','rielD','lf','lpt','lman','lmX','lmY','lmD','lmS','chM','chD','chX','chY','pcha','pv','pvB','tc','fdo','pue','sepT','sepG','angT','angG','pan','pdiv','ret','rl','rd','pasD','tecW','cen','cenR','cenH','cenD','cenS','cenW','cenT','cenN','pvM','pvK','pvC','patM','sopM','rueM','rueF','prue'],CMOD=['dcol','w','bis','bisN','dh','door','shelves','drawers','dw','manD','manS','manX','manY','manE'];
 const ya=new Set();let hist={},hN=0,hK='',hT=0;
 function anotar(modo){ // guarda hasta 30 valores por campo; un arrastre cuenta como un solo cambio
  const v={tab:p.SL+'x'+p.SA,lc:p.cols.length},t=Date.now();if(esLk())v[`sd@${mod}.${filS}`]=tomar('sd');for(const k of CAMPOS)v[k]=p[k];
