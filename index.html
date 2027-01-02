@@ -5181,7 +5181,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 
 .ex{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12.5px;border-bottom:1px solid light-dark(#0001,#fff2)}.ex a{flex:1;color:inherit}.ex b{min-width:20px;text-align:center}#panel .ex .step-btn{flex:0 0 32px;width:32px;height:32px}#exS{width:100%}.sc td a{color:inherit;text-decoration-color:#0071e3;text-underline-offset:2px}
 .ex a small{display:block;opacity:.7;font-size:12px}#cat{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border:1px solid light-dark(#0001,#fff2);border-radius:12px;padding:0 8px;background:light-dark(#fff8,#0002)}#cat .ex:last-child{border:0}
-.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg{width:22px;height:22px;fill:none;stroke:#8a8f98;stroke-width:1.5}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+.mini,#panel .mini{position:relative;flex:0 0 46px;width:46px;height:46px;min-height:0;padding:0;border:1px solid light-dark(#0002,#fff3);border-radius:9px;background:#fff;overflow:hidden;cursor:zoom-in;display:inline-grid;place-items:center;box-shadow:none}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}.mini svg,.ft svg{display:block;width:100%;height:100%}.mini:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
 .con-foto{display:flex;gap:7px;align-items:center}.con-foto select{flex:1;min-width:0}.sc .mini{width:34px;height:34px;vertical-align:middle;margin-right:8px;border-radius:7px}
 #foto{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000000e8;color:#fff;overflow:hidden}#foto[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#foto::backdrop{background:#000a}
 #fotoC{display:grid;place-items:center;min-height:0;padding:64px 16px 8px}#fotoI{max-width:100%;max-height:100%;min-height:0;width:min(100%,1000px);height:100%;object-fit:contain}#fotoI[hidden],#fotoM[hidden]{display:none}#fotoM{font-size:17px;text-align:center;max-width:34ch;line-height:1.45}
@@ -5211,6 +5211,17 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 #panel .lin,#panel .fila-manilla{min-height:36px}#panel .lin select{height:30px;border-radius:9px}#panel .pp{padding-right:28px}
 @media(max-width:800px){#panel .lin>.pm{width:170px;height:32px}#panel .pm button{width:36px;font-size:20px}#panel .lin .pm input[type=text]{height:100%}}
 #panel .lin{grid-template-columns:minmax(0,1fr) auto 22px}#panel .lin .lb{line-height:1.2}#panel .lin>select{max-width:205px}#panel .lin>.con-foto{max-width:232px}
+/* herrajes con foto, en recuadros como los de Material */
+#panel .pro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 6px}#panel .pro.largo,#panel #cat.pro{max-height:262px;overflow-y:auto;overscroll-behavior:contain;padding:2px}#panel #cat.pro{margin:6px 0 4px;border:0;background:none}
+#panel .tl{position:relative;min-width:0}#panel .tl>button:first-child{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;height:100%;min-height:0;padding:3px 3px 5px;border:1px solid var(--bb);border-radius:10px;background:var(--bot);color:var(--ink);font-size:10.4px;font-weight:500;line-height:1.15;text-align:center;white-space:normal}#panel .tl>button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
+#panel .ft{position:relative;display:block;height:52px;border-radius:7px;background:#fff;border:1px solid #0000001f;overflow:hidden}#panel .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+#panel .tl span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word}#panel .tl b{margin-top:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#panel .lupa,#panel .mas{position:absolute;top:5px;right:5px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:#ffffffe6;box-shadow:0 0 0 1px #0000001f;display:grid;place-items:center}#panel .lupa::after,#panel .mas::after{content:'';position:absolute;inset:-5px}#panel .lupa svg{width:12px;height:12px;fill:none;stroke:#1d1d1f;stroke-width:2.6;stroke-linecap:round}#panel .mas{width:24px;height:24px;background:#0071e3;color:#fff;font-size:17px;font-weight:600;line-height:1}
+#fotoM svg{display:block;width:min(70vw,360px);height:auto;margin:0 auto 18px;background:#fff;border-radius:16px;padding:14px}
+#panel .ft img,.mini img{opacity:0;transition:opacity .15s}#panel .ft img.ok,.mini img.ok{opacity:1}
+
+#panel .tcs{display:flex;gap:5px;margin:0 0 5px}#panel .tcs button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;padding:3px 8px;font-size:12px;white-space:nowrap;background:var(--bot);border-color:var(--bb)}#panel .tcs i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid #0003}#panel .tcs button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}#panel .tcg .ft{height:30px}#panel #nTap button{display:block;margin:5px 0 2px;min-height:28px;padding:3px 12px;font-size:12px}
+#panel #vTot{margin:8px 0 4px;padding-top:4px;border-top:1px solid var(--bb)}#panel #vTot div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:13px;color:var(--et)}#panel #vTot b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}#panel #vTot div:last-child{margin-top:3px;padding-top:7px;border-top:1px solid var(--bb);font-size:15px;font-weight:600;color:var(--ink)}#panel #vTot div:last-child b{font-size:17px}
 /* visor 3D arriba y plano 2D debajo, como en Corte láser */
 #work:not(.hoja){display:block;overflow-y:auto;scrollbar-width:thin;padding-bottom:10px}#work:not(.hoja) #v3:not(.full){height:clamp(320px,62dvh,760px)}#work.hoja #plano{display:none}
 #plano{display:flex;flex-direction:column;gap:7px;margin-top:10px}#work:not(.hoja) #avis{max-height:none}
@@ -5247,7 +5258,7 @@ dialog h2{font:italic 700 24px var(--tit);margin:0 0 8px}dialog li{display:flex;
 <details id="sPro"><summary>Productos Provelcar</summary><div class="g" id="gPro"></div></details>
 <details id="sMat"><summary>Material</summary><div class="g" id="gMat"></div></details>
 <details id="sCor"><summary>Corte y uniones</summary><div class="g" id="gCor"></div></details>
-<details id="sCos"><summary>Precios</summary><p class="note" id="nCos" style="padding:8px 4px 0"></p><div class="g" id="gCos"></div></details>
+<details id="sCos"><summary>Valores</summary><p class="note" id="nCos" style="padding:8px 4px 0"></p><div class="g" id="gCos"></div></details>
 </section>
 <section id="work">
 <div id="v0" hidden></div>
@@ -5292,7 +5303,7 @@ const CODO={recta:'recta (codo 0)',semi:'semicurva (codo 9)',super:'supercurva (
 // distancias desde la primera perforación (a 37 mm del frente) hasta la segunda y la última, según el largo
 const RAB={250:[96,160],300:[128,224],350:[128,256],400:[160,320],450:[160,352],500:[192,416],550:[224,448],600:[256,512]};
 /* ---------- catálogo Provelcar: productos y precios vistos en provelcar.cl ---------- */
-const PFECHA='31-12-2026',PCAT={},PC={};{let c='';for(const l of `#Bisagras
+const PFECHA='31-12-2026 y el 02-01-2027',PCAT={},PC={};{let c='';for(const l of `#Bisagras
 Bisagra Recta con Retén Par|539
 Bisagra Semi Curva Con Retén Par|690
 Bisagra Super Curva Con Retén Par|690
@@ -5447,6 +5458,36 @@ Cerradura Para Vidrio Sencilla Negra|2490
 Cerradura Para Vidrio Doble Cromada|2490
 Cerradura Para Vidrio Doble Negra|2980
 Striker para Cerraduras Zinc|105
+#Tornillos, tarugos y uniones
+Tornillo Soberbio 5 x 50 100 und.|3150|tornillo-soberbio-5-x-50-100-und
+Tornillo Soberbio 5 x 40 100 und.|2750|tornillo-soberbio-5-x-40-100-und
+Perno de Unión Niquelado und.|359|perno-de-union-niquelado-und
+Tarugo Madera 8 x 45 100 und.|1150|tarugo-madera-8-x-45-100-und
+Tarugo Madera 6 x 45 100 und.|1050|tarugo-madera-6-x-45-100-und
+Tarugo Madera 10 x 45 100 und.|1490|tarugo-madera-10-x-45-100-und
+Tornillo Roscalata 5/8" x 6 100 und.|805|tornillo-roscalata-5-8-x-6-100-und
+Tornillo Roscalata 5/8" x 8 100 und.|1019|tornillo-roscalata-5-8-x-8-100-und
+Tornillo Trupan 3,5 x 30 100 und.|789|tornillo-trupan-3-5-x-30-100-und
+Tornillo Trupan 4 x 50 100 und.|1790|tornillo-trupan-4-x-50-100-und
+Escuadra de Refuerzo 38 x 38 x 38 mm.|350|escuadra-de-refuerzo-38-x-38-x-38-mm
+Escuadra Triangular Sencilla Blanca 100 und.|3579|escuadra-triangular-sencilla-blanca-100-und
+#Soportes de repisa
+Soporte Duplo 100 und.|1490|soporte-duplo-100-und
+Soporte Duplo Negro Bolsa 100 und.|1490|soporte-duplo-negro-bolsa-100-und
+Soporte Duplo con PVC 100 und.|1950|soporte-duplo-con-pvc-100-und
+Soporte Repisa Niquelado 50 unidades|3290|soporte-repisa-niquelado-50-unidades
+Soporte de Repisa PM Blanco 100 und.|3190|soporte-de-repisa-pm-blanco-100-und
+Soporte de Repisa PM Transparente 100 und.|3890|soporte-de-repisa-pm-transparente-100-und
+Soporte de Repisa Fijo Blanco 100 und.|2449|soporte-de-repisa-fijo-blanco-100-und
+Soporte de Repisa con Sopapa 50 und.|5790|soporte-de-repisa-con-sopapa-50-und
+#Clóset
+Elevador de Barra Gris 830 mm. x 1150 mm.|34500|elevador-de-barra-gris-830-mm-x-1150-mm
+Elevador de Barra Negro 830 mm. x 1150 mm.|32500|elevador-de-barra-negro-830-mm-x-1150-mm
+Pantalonero Cromado 11 Colgadores|38000|pantalonero-cromado-11-colgadores
+Pantalonero Cromado 18 Colgadores|49990|pantalonero-cromado-18-colgadores
+Zapatero Giratorio 6 Bandejas Antracita|189990|zapatero-giratorio-6-bandejas-antracita
+Zapatero Giratorio 12 Bandejas Antracita|249000|zapatero-giratorio-12-bandejas-antracita
+Guía de Puerta Closet 2040|360|guia-de-puerta-closet-2040
 #Otros herrajes
 Retén Magnético Blanco und.|350
 Retén Magnético Café und.|350
@@ -5475,7 +5516,34 @@ Tapa Adhesiva Haya 50 und.|329
 Tapa Adhesiva Peral 50 und.|329
 Tapa Adhesiva Nogal Amazónico 50 und.|329`.split('\n')){if(l[0]=='#'){PCAT[c=l.slice(1)]=[];continue}const[n,$,g]=l.split('|'),k=g||n.normalize('NFD').replace(/[\u0300-\u036f/"°&]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');PC[k]={n,$:+$,c};PCAT[c].push(k)}}
 // foto de cada producto, servida por la propia tienda; los que no están aquí no tienen foto en provelcar.cl
-const PFOT=Object.fromEntries(`zocalo-de-pvc-color-negro-15-cm-3-metros|ZOC_0008-2.jpg?v=1762310918
+const PFOT=Object.fromEntries(`tornillo-soberbio-5-x-50-100-und|tornillo-soberbio-005.jpg?v=1764072866
+tornillo-soberbio-5-x-40-100-und|tornillo-soberbio-005_7862e197-71f1-46b1-91f7-7f423afee1ef.jpg?v=1764072881
+perno-de-union-niquelado-und|perno_union_niquel.jpg?v=1776177622
+tarugo-madera-8-x-45-100-und|TARU_0002.jpg?v=1762309902
+tarugo-madera-6-x-45-100-und|TARU_0009.jpg?v=1762190000
+tarugo-madera-10-x-45-100-und|TARU_0003.jpg?v=1762309902
+tornillo-roscalata-5-8-x-6-100-und|004_a395dd9d-3591-46a0-9e14-b7248206528e.jpg?v=1762190000
+tornillo-roscalata-5-8-x-8-100-und|005_87b0654f-af22-462e-a481-e4719f7aacbd.jpg?v=1762189859
+tornillo-trupan-3-5-x-30-100-und|TRU_004_66d73e02-d62c-4855-acc8-2e76b747a7d8.jpg?v=1762190928
+tornillo-trupan-4-x-50-100-und|TRU_015_06291088-8996-4203-9040-f2a66bc7d30a.jpg?v=1762190925
+escuadra-de-refuerzo-38-x-38-x-38-mm|escuadra_refuerzo_38.jpg?v=1772028968
+escuadra-triangular-sencilla-blanca-100-und|ESC_S_001.jpg?v=1762309887
+soporte-duplo-100-und|SOP_DUP_001.jpg?v=1762351122
+soporte-duplo-negro-bolsa-100-und|DUPLO_NEGRO_BRILL.png?v=1774466703
+soporte-duplo-con-pvc-100-und|SOP_DUP_002.jpg?v=1762309901
+soporte-repisa-niquelado-50-unidades|soporte_niquelado.jpg?v=1775835333
+soporte-de-repisa-pm-blanco-100-und|SOP_PM_001.jpg?v=1762309901
+soporte-de-repisa-pm-transparente-100-und|soporte_pm_transparente.jpg?v=1772028993
+soporte-de-repisa-fijo-blanco-100-und|SOP_FIJ_006.jpg?v=1762309902
+soporte-de-repisa-con-sopapa-50-und|SOPORT_0023.jpg?v=1762309901
+elevador-de-barra-gris-830-mm-x-1150-mm|ELEV_00001.jpg?v=1762309888
+elevador-de-barra-negro-830-mm-x-1150-mm|Elevador-barra-negro-1.jpg?v=1764596683
+pantalonero-cromado-11-colgadores|138-0018.jpg?v=1762309734
+pantalonero-cromado-18-colgadores|138-0021.jpg?v=1762309734
+zapatero-giratorio-6-bandejas-antracita|zapatero_6_bandejas.jpg?v=1788780385
+zapatero-giratorio-12-bandejas-antracita|Zapatero-1.jpg?v=1764596430
+guia-de-puerta-closet-2040|X_20402210.jpg?v=1764094712
+zocalo-de-pvc-color-negro-15-cm-3-metros|ZOC_0008-2.jpg?v=1762310918
 tope-de-puerta-autoadhesivo-grande-50-und|tope_autoadhesivo.jpg?v=1776178156
 expulsador-gris-con-cabeza-de-iman|expulsador_iman_gris.jpg?v=1771963236
 cerradura-para-cajon-redonda|cerradura-redonda-015.jpg?v=1764071307
@@ -5655,17 +5723,47 @@ const PBOT={'tirador-balin-satin-nickel':0,'tirador-balin-negro':1,'tirador-bali
 const PTAP={blanco:'tapacanto-alto-brillo-0-4-x-22-metro-lineal',roble:'tapacanto-pvc-carvalho-22-x-0-45-metro-lineal',nogal:'tapacanto-pvc-coigue-chocolate-22-x-0-4-metro-lineal',pino:'tapacanto-pvc-maple-22-x-0-4-metro-lineal',haya:'tapacanto-pvc-peral-22-x-0-4-metro-lineal',gris:'tapacanto-pvc-gris-humo-22-x-0-45-metro-lineal',negro:'tapacanto-pvc-negro-listo-22-x-0-4-metro-lineal',mdf:'tapacanto-pvc-maple-22-x-0-4-metro-lineal',melon:'tapacanto-alto-brillo-0-4-x-22-metro-lineal'};
 const PTAP15={blanco:'tapacanto-blanco-22-x-1-5-metro-lineal',roble:'tapacanto-pvc-carvalho-23-x-1-5-metro-lineal',gris:'tapacanto-pvc-humo-velvet-23-x-1-5-metro-lineal'};
 const tapML=PCAT.Tapacantos.filter(k=>/metro-lineal/.test(k)&&!/-50-x/.test(k)),tapE=k=>/1[.,]5/.test(PC[k].n)?1.5:.4;
+// colores de tapacanto: [nombre, color medido en su foto, veta, producto delgado, producto de 1,5 mm]
+const TAP={};for(const l of `blanco|Blanco|f2f2f0|0|tapacanto-alto-brillo-0-4-x-22-metro-lineal|tapacanto-blanco-22-x-1-5-metro-lineal
+brillo|Blanco brillo|f6f6f5|0||tapacanto-alto-brillo-1-5-x-22-blanco-metro-lineal
+negro|Negro|262427|0|tapacanto-pvc-negro-listo-22-x-0-4-metro-lineal|
+aluminio|Aluminio|bebdbb|0|tapacanto-pvc-aluminio-22-x-0-40-metro-lineal|tapacanto-pvc-aluminio-23-x-1-5-metro-lineal
+humo|Gris humo|9d9d9d|0|tapacanto-pvc-gris-humo-22-x-0-45-metro-lineal|tapacanto-pvc-humo-velvet-23-x-1-5-metro-lineal
+titanio|Titanio|6c635b|0||tapacanto-titanio-23-x-1-5-metro-lineal
+magma|Magma|423e3b|0||tapacanto-pvc-magma-23-x-1-5-metro-lineal
+rojo|Rojo|c14435|0|tapacanto-rojo-22-x-0-4-metro-lineal|
+verde|Verde glaciar|99ab8d|0|tapacanto-pvc-verde-glaciar-22-x-0-45-metro-lineal|tapacanto-pvc-verde-glaciar-23-x-1-5-metro-lineal
+marmara|Marmara|ede8e0|0||tapacanto-pvc-marmara-23-x-1-5-metro-lineal
+legno|Legno Venezia|e2dace|1||tapacanto-pvc-legno-venezia-23-x-1-5-metro-lineal
+alaska|Alaska|e3dfd4|1||tapacanto-pvc-alaska-23-x-1-5-metro-lineal
+castano|Castaño blanco|d6c8b2|1||tapacanto-pvc-castano-blanco-23-x-1-5-metro-lineal
+lino|Lino chiaro|cbc2af|0|tapacanto-pvc-lino-chiaro-22-x-0-45-metro-lineal|
+acacia|Acacia arena|dac7ab|1||tapacanto-pvc-acacia-arena-23-x-1-5-metro-lineal
+tokai|Tokai|c5b7a1|1|tapacanto-pvc-tokai-22-x-0-45-metro-lineal|tapacanto-tokai-23-x-1-5-metro-lineal
+maple|Maple|cfbe9f|1|tapacanto-pvc-maple-22-x-0-4-metro-lineal|
+rustico|Roble rústico|c7ac85|1||tapacanto-pvc-roble-rustico-23-x-1-5-metro-lineal
+sahara|Sahara|b39a72|1|tapacanto-sahara-22-x-0-45-metro-lineal|
+carvalho|Carvalho|a9916c|1|tapacanto-pvc-carvalho-22-x-0-45-metro-lineal|tapacanto-pvc-carvalho-23-x-1-5-metro-lineal
+nougat|Nougat|a89271|1|tapacanto-pvc-nougat-22-x-0-45-metro-lineal|
+peral|Peral|b36b34|1|tapacanto-pvc-peral-22-x-0-4-metro-lineal|
+seda|Seda notte|5c554d|0|tapacanto-pvc-seda-notte-22-x-0-4-metro-lineal|
+espresso|Espresso|57504d|1|tapacanto-pvc-espresso-22-x-0-45-metro-lineal|
+coigue|Coigue chocolate|403332|1|tapacanto-pvc-coigue-chocolate-22-x-0-4-metro-lineal|`.split('\n')){const[k,n,c,v,a,b]=l.split('|');TAP[k]=[n,[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)/255),+v,a,b]}
+// p.tc guarda el color elegido para el cuerpo y para los frentes: 'auto' es igual al tablero
+const tcDe=(p,m)=>{const k=p.tc.split('|')[m=='f'?1:0];return TAP[k]?k:''};
 // ruedas: [diámetro, color]  0 negra, 1 blanca, 2 gris, 3 transparente
 const PRUE={'rueda-base-nylon-40mm-cfreno':[40,0],'rueda-base-nylon-50-mm-cfreno':[50,0],'rueda-base-goma-40-mm-cfreno':[40,2],'rueda-base-goma-50-mm-cfreno':[50,2],'rueda-pu-transparente-40-mm-cfreno':[40,3],'rueda-pu-transparente-50-mm-cfreno':[50,3],'rueda-de-pvc-gris-50-mm-cfreno':[50,2],'rueda-de-pvc-gris-65-mm-cfreno':[65,2]};
 // patas: [alto, diámetro, unidades por venta, 1 si es satinada]
 const PPAT={'juego-de-4-und-pata-plastica-100-mm-para-zocalo':[100,50,4,0],'juego-de-4-und-pata-plastica-150-mm-para-zocalo':[150,50,4,0],'pata-regulable-negra-100-mm-x-50-mm':[100,50,1,0],'pata-regulable-negra-140-mm-x-50-mm':[140,50,1,0],'pata-regulable-negra-710-mm-x-60-mm':[710,60,1,0],'pata-regulable-negra-870-mm-x-60-mm':[870,60,1,0],'pata-regulable-satin-nickel-100-mm-x-50-mm':[100,50,1,1],'pata-regulable-satin-nickel-140-mm-x-50-mm':[140,50,1,1],'pata-regulable-satin-nickel-710-mm-x-60-mm':[710,60,1,1],'pata-regulable-satin-nickel-870-mm-x-60-mm':[870,60,1,1]};
+// uniones: [nombre, unidades por venta, producto]; soportes de repisa: unidades por bolsa
+const PUNI={soberbio:['Tornillo soberbio 5×50',100,'tornillo-soberbio-5-x-50-100-und'],tarugo:['Tarugo 8×45 y cola',100,'tarugo-madera-8-x-45-100-und'],perno:['Perno de unión',1,'perno-de-union-niquelado-und']},PSOP={};for(const k of PCAT['Soportes de repisa'])PSOP[k]=/-50-/.test(k)?50:100;
 const PCER=['cerradura-de-boton','cerradura-para-cajon-redonda','cerradura-para-cajon-cuadrada'];
-for(const k of[...Object.values(PBIS).flatMap(b=>Object.values(b[1])),...Object.values(PRIE).map(b=>b[0]),...[PTIR,PBOT,PRUE,PPAT].flatMap(Object.keys),...Object.values(PTAP),...PCER])if(!PC[k])console.error('catálogo: falta',k);
+for(const k of[...Object.values(PBIS).flatMap(b=>Object.values(b[1])),...Object.values(PRIE).map(b=>b[0]),...[PTIR,PBOT,PRUE,PPAT].flatMap(Object.keys),...Object.values(PTAP),...PCER,...Object.values(PUNI).map(b=>b[2]),'tornillo-roscalata-5-8-x-6-100-und','tornillo-roscalata-5-8-x-8-100-und'])if(!PC[k])console.error('catálogo: falta',k);
 // Chapas de leva para locker: D perforación, L largo útil del cilindro
 const CHAPA={c16:['Cilindro 19 × 16 mm',{D:19,L:16}],c20:['Cilindro 19 × 20 mm',{D:19,L:20}],c25:['Cilindro 19 × 25 mm',{D:19,L:25}],c30:['Cilindro 19 × 30 mm',{D:19,L:30}],g25:['Cilindro 22 × 25 mm',{D:22,L:25}]};
 const C=(o={})=>({w:0,shelves:0,drawers:0,dh:200,bar:false,door:'no',hueco:false,dw:0,man:true,manV:true,manE:'ambas',manD:4,manS:160,manX:0,manY:0,bis:'auto',bisN:0,...o});
 const BASE={nom:'Mi mueble',model:'closet',W:1800,H:2300,D:600,t:18,top:'entre',base:'zocalo',baseH:80,cols:[C()],colc:'roble',colf:'blanco',SL:2500,SA:1830,veta:true,back:true,BL:2440,BA:1520,bT:3,union:'soberbio',canto:0,kerf:4,trim:10,
- pc:52000,pf:45000,pb:16000,pcanto:400,pbis:1200,pcor:6500,ptir:1800,ppata:900,mano:120000,rec:30,bisM:'norm',bisP:48,bisK:4,bisF:12,bisE:100,puU:5,puV:5,puG:'puerta',bisH:true,bisV:true,lf:3,lpt:'emb',lman:'boton',lmX:45,lmY:0,lmD:5,lmS:96,ch:true,chP:true,chV:true,chM:'c25',chD:19,chX:45,chY:-60,pcha:3500,pv:true,pvB:'ret',pvT:'auto',pvM:'tirador-madrid-satin-nickel',pvK:'tirador-balin-satin-nickel',pvC:'cerradura-para-cajon-redonda',patM:'',rueM:'rueda-base-goma-50-mm-cfreno',rueF:'dos',prue:600,ext:{},riel:'h45',rielL:0,hol:13,rielY:0,rielD:5};
+ pc:52000,pf:45000,pb:16000,pcanto:400,pbis:1200,pcor:6500,ptir:1800,ppata:900,mano:120000,rec:30,bisM:'norm',bisP:48,bisK:4,bisF:12,bisE:100,puU:5,puV:5,puG:'puerta',bisH:true,bisV:true,lf:3,lpt:'emb',lman:'boton',lmX:45,lmY:0,lmD:5,lmS:96,ch:true,chP:true,chV:true,chM:'c25',chD:19,chX:45,chY:-60,pcha:3500,pv:true,pvB:'ret',tc:'auto|auto',pvM:'tirador-madrid-satin-nickel',pvK:'tirador-balin-satin-nickel',pvC:'cerradura-para-cajon-redonda',patM:'',sopM:'soporte-duplo-100-und',rueM:'rueda-base-goma-50-mm-cfreno',rueF:'dos',prue:600,ext:{},riel:'h45',rielL:0,hol:13,rielY:0,rielD:5};
 const PRE={
  closet:['Clóset',{W:1800,H:2300,D:600,cols:[C({shelves:1,bar:true,door:'doble'}),C({drawers:3,shelves:3}),C({shelves:1,bar:true,door:'doble'})],colc:'roble',colf:'blanco'}],
  cajonera:['Cajonera',{W:900,H:1000,D:450,top:'sobre',baseH:60,cols:[C({drawers:4}),C({drawers:4})],colc:'nogal',colf:'nogal'}],
@@ -5677,13 +5775,14 @@ const PRE={
  locker:['Locker',{W:900,H:1500,D:450,top:'sobre',baseH:50,cols:[C(),C(),C()],colc:'haya',colf:'haya'}],
  escritorio:['Escritorio',{W:1300,H:750,D:600,top:'sobre',base:'no',cols:[C({hueco:true}),C({drawers:3,w:380})],colc:'roble',colf:'blanco'}]};
 const LIM={prue:[0,1e6],lf:[1,8],lmX:[15,600],lmY:[-900,900],lmD:[2,20],lmS:[16,600],chD:[8,40],chX:[12,600],chY:[-900,900],pcha:[0,1e6],puU:[0,40],puV:[0,40],bisK:[3,9],bisF:[7,16],bisE:[50,300],hol:[0,30],rielY:[-150,150],rielD:[2,8],W:[200,4000],H:[200,2700],D:[150,1000],baseH:[30,900],SL:[600,4000],SA:[400,2500],BL:[600,4000],BA:[400,2500],kerf:[0,10],trim:[0,50],pc:[0,1e7],pf:[0,1e7],pb:[0,1e7],pcanto:[0,1e6],pbis:[0,1e6],pcor:[0,1e6],ptir:[0,1e6],ppata:[0,1e6],mano:[0,1e8],rec:[0,500]};
-const OPT={lpt:['emb','sob'],lman:['boton','barra','no'],chM:Object.keys(CHAPA),top:['entre','sobre'],base:['no','zocalo','patas','ruedas'],pvB:['',...Object.keys(PBIS)],pvT:['auto',...tapML],pvM:Object.keys(PTIR),pvK:Object.keys(PBOT),pvC:PCER,patM:['',...Object.keys(PPAT)],rueM:Object.keys(PRUE),rueF:['todas','dos','no'],t:[15,18],bT:[3,5,9],canto:[0,1,1.5,2],union:['soberbio','minifix','tarugo'],colc:Object.keys(COL),colf:Object.keys(COL),model:Object.keys(PRE),bisM:Object.keys(BISM),bisP:[48,45,52],puG:['puerta','costado'],riel:Object.keys(RIEL),rielL:[0,250,300,350,400,450,500,550,600]};
+const OPT={lpt:['emb','sob'],lman:['boton','barra','no'],chM:Object.keys(CHAPA),top:['entre','sobre'],base:['no','zocalo','patas','ruedas'],pvB:['',...Object.keys(PBIS)],pvM:Object.keys(PTIR),pvK:Object.keys(PBOT),pvC:PCER,patM:['',...Object.keys(PPAT)],rueM:Object.keys(PRUE),rueF:['todas','dos','no'],t:[15,18],bT:[3,5,9],canto:[0,1,1.5,2],union:['soberbio','tarugo','perno','minifix'],sopM:Object.keys(PSOP),colc:Object.keys(COL),colf:Object.keys(COL),model:Object.keys(PRE),bisM:Object.keys(BISM),bisP:[48,45,52],puG:['puerta','costado'],riel:Object.keys(RIEL),rielL:[0,250,300,350,400,450,500,550,600]};
 const cl=(v,a,b,d)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
 const uno=(v,l,d)=>l.find(x=>String(x)===String(v))??d;
 function norm(o){ // deja cualquier proyecto (archivo, guardado) con valores válidos
  const p={...BASE,...(o||{})};if(o&&o.pv===undefined&&['pcanto','pbis','pcor','ptir','ppata','pcha'].some(k=>o[k]!==undefined&&o[k]!=BASE[k]))p.pv=false; // un proyecto con precios propios los conserva
  for(const k in LIM)p[k]=cl(p[k],...LIM[k],BASE[k]);
  for(const k in OPT)p[k]=uno(p[k],OPT[k],BASE[k]);
+ {const v=o?.pvT&&o.pvT!='auto'&&o.tc===undefined?Object.keys(TAP).find(k=>TAP[k].includes(o.pvT)):0;p.tc=v?v+'|'+v:String(p.tc).split('|').concat('auto').slice(0,2).map(k=>TAP[k]?k:'auto').join('|');delete p.pvT} // antes se elegía un solo producto para todo
  p.lf=Math.round(p.lf);for(const k of['ch','chP','chV'])p[k]=p[k]!==false;p.pv=p.pv!==false;{const e={};for(const k in p.ext||{}){const n=Math.round(+p.ext[k]);if(PC[k]&&n>0)e[k]=Math.min(999,n)}p.ext=e}p.veta=!!p.veta;p.bisH=p.bisH!==false;p.bisV=p.bisV!==false;p.back=!!p.back;p.nom=String(p.nom??'').slice(0,80);
  const cs=Array.isArray(p.cols)&&p.cols.length?p.cols.slice(0,8):[C()];
  p.cols=cs.map(c=>({w:cl(c?.w,0,3000,0),shelves:Math.round(cl(c?.shelves,0,12,0)),drawers:Math.round(cl(c?.drawers,0,8,0)),dh:cl(c?.dh,90,500,200),bar:!!c?.bar,door:uno(c?.door,['no','izq','der','doble'],'no'),hueco:!!c?.hueco,
@@ -5708,7 +5807,7 @@ function gen(p0){
  const bk=p.back?bT:0,Dc=D-(any?t:0),P=Dc-bk,yb=p.base=='no'?0:p.baseH,y0=p.base=='patas'||p.base=='ruedas'?yb:0,yf=yb+t,yc=H-t,so=p.top=='sobre',ft=so?H-t:H,nf=P>400?3:2;
  // b:[x,y,z,ancho,alto,fondo] g:eje de veta th:eje del espesor eL/eA: cantos a lo largo / a lo ancho
  const add=(nom,mat,b,g,th,eL,eA,o={})=>{const s=b.slice(3),a=[0,1,2].find(i=>i!=g&&i!=th),r=v=>Math.round(v*10)/10,c=mat=='b'?0:p.canto;
-  parts.push({nom,mat,b,g,L:r(s[g]),A:r(s[a]),T:r(s[th]),eL,eA,cL:r(s[g]-eA*c),cA:r(s[a]-eL*c),...o});return parts[parts.length-1]};
+  parts.push({nom,mat,b,g,th,L:r(s[g]),A:r(s[a]),T:r(s[th]),eL,eA,cL:r(s[g]-eA*c),cA:r(s[a]-eL*c),...o});return parts[parts.length-1]};
  const SP=[];
  SP[0]=add('Costado','c',[0,y0,bk,t,ft-y0,P],1,0,1,0);SP[n]=add('Costado','c',[W-t,y0,bk,t,ft-y0,P],1,0,1,0);SP[n].fa=1; // en el derecho el canto del frente queda abajo al mirarlo por su cara interior
  if(so)add('Cubierta','c',[0,H-t,0,W,t,D],0,1,1,2);else add('Techo','c',[t,H-t,bk,W-2*t,t,P],0,1,1,0);
@@ -5860,8 +5959,8 @@ function gen(p0){
  if(SP[0].perf||SP[n].perf){SP[0].nom='Costado izquierdo';SP[n].nom='Costado derecho'}
  for(const q of parts)if(q.nom=='Lateral cajón'&&q.perf)q.nom=q.perf[0].l<q.b[5]/2?'Lateral derecho cajón':'Lateral izquierdo cajón';
  const gs=[],mp={};
- for(const q of parts){if(q.mat=='f'&&p.colf==p.colc)q.mat='c';const k=[q.nom,q.mat,q.L,q.A,q.T,q.eL,q.eA,JSON.stringify(q.hoyos?.map(h=>h.map(v=>Math.round(v*10)/10))),q.perf&&q.perf.map(h=>[h.l,h.a,h.d].map(v=>Math.round(v*10)/10)+h.tp+h.pr+!!h.rev).sort().join(';')].join('|');let g=mp[k];if(!g){g=mp[k]={...q,q:0,id:gs.length+1};gs.push(g)}g.q++;q.id=g.id}
- const m=gs.reduce((s,g)=>s+g.q*(g.eL*g.L+g.eA*g.A),0)/1000*1.1,mm={};for(const g of gs)mm[g.mat]=(mm[g.mat]||0)+g.q*(g.eL*g.L+g.eA*g.A)/1000*1.1;
+ for(const q of parts){q.tc=q.mat=='f'&&(p.colf!=p.colc||tcDe(p,'c')!=tcDe(p,'f'))?'f':'c';if(q.mat=='f'&&p.colf==p.colc)q.mat='c';const k=[q.nom,q.mat,q.tc,q.L,q.A,q.T,q.eL,q.eA,JSON.stringify(q.hoyos?.map(h=>h.map(v=>Math.round(v*10)/10))),q.perf&&q.perf.map(h=>[h.l,h.a,h.d].map(v=>Math.round(v*10)/10)+h.tp+h.pr+!!h.rev).sort().join(';')].join('|');let g=mp[k];if(!g){g=mp[k]={...q,q:0,id:gs.length+1};gs.push(g)}g.q++;q.id=g.id}
+ const m=gs.reduce((s,g)=>s+g.q*(g.eL*g.L+g.eA*g.A),0)/1000*1.1,mm={};for(const g of gs)mm[g.tc]=(mm[g.tc]||0)+g.q*(g.eL*g.L+g.eA*g.A)/1000*1.1;
  const cut=['c','f','b'].filter(k=>gs.some(g=>g.mat==k)).map(k=>({k,...nest(p,k,gs.filter(g=>g.mat==k))}));
  for(const c of cut)for(const g of c.no)av.add(`${g.nom} de ${g.cL} × ${g.cA} mm no cabe en la plancha: reduce la medida, divide el mueble${k_veta(p,c.k)?' o desactiva «Respetar la veta»':''}.`);
  return{parts,hard,gs,hw,av:[...av],cut,canto:m,cantoM:mm,cw,cx,yf,yc,yb,y0,ft}}
@@ -5889,7 +5988,7 @@ function nest(p,k,gs){
   if(!best||sc<best.sc)best={sc,sh}}
  const used=it.reduce((s,g)=>s+g.cL*g.cA,0),ns=best.sh.length;
  return{SL,SA,sheets:best.sh,no,uso:ns?used/(ns*SL*SA):0}}
-if(typeof module!='undefined')module.exports={CHAPA,PFOT,PC,PCAT,PBIS,PRIE,PTIR,PRUE,PPAT,PTAP,PTAP15,PU,RIEL,BISM,perfEn,gen,norm,PRE,C,BASE,anchos};
+if(typeof module!='undefined')module.exports={TAP,tcDe,CHAPA,PFOT,PC,PCAT,PBIS,PRIE,PTIR,PRUE,PPAT,PTAP,PTAP15,PU,RIEL,BISM,perfEn,gen,norm,PRE,C,BASE,anchos};
 {
 const host=document.getElementById('muebleria'),root=host.attachShadow({mode:'open'});root.append(document.getElementById('muebleria-tpl').content.cloneNode(true));
 const $=i=>root.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -5980,12 +6079,12 @@ const uds=s=>`<div class="sec-u" data-s="${s}"><span>Unidades</span><button type
 $('gMed').innerHTML=num('W','W','Ancho')+num('H','H','Alto')+num('D','D','Profundidad')+lista1('top','top','Cubierta',[['entre','Entre los costados'],['sobre','Sobre los costados']])+lista1('base','base','Base',[['no','Sin base'],['zocalo','Zócalo'],['patas','Patas'],['ruedas','Ruedas']])+lista1('patM','patM','Pata',[['','Sin producto'],...PCAT['Patas y zócalos'].filter(k=>PPAT[k]).map(k=>[k,opP(k).replace(/^Pata /,'').replace('Satin Nickel','Satin')])])+lista1('rueM','rueM','Rueda',Object.keys(PRUE).map(k=>[k,opP(k).replace(/\.? c\/Freno/,'').replace(/^Rueda (de |Base )?/,'')]))+lista1('rueF','rueF','Freno',[['todas','Todas con freno'],['dos','Dos adelante'],['no','Sin freno']])+num('baseH','baseH','Alto de base')+'<p class="note full" id="nRue"></p><p class="note full">Mantén apretado − o + para avanzar más rápido. Cada toque suma lo que marque Precisión / Paso.</p>';
 $('gMat').innerHTML=lista1('tab','tab','Tablero',[['mel','Melamina'],['mdf','MDF'],['ter','Terciado']])+lista1('t','t','Espesor',[[15,'15 mm'],[18,'18 mm']],{i:'esp',gris:1})+lista1('colc','colc','Color del cuerpo',colores,{full:1})+lista1('colf','colf','Color de puertas y cajones',colores,{full:1})+
  sub('Plancha')+num('SL','SL','Largo plancha',{i:'ancho'})+num('SA','SA','Ancho plancha',{i:'alto'})+sub('Fondo trasero')+fila(inter('back','back','Lleva fondo'),inter('veta','veta','Respetar veta'))+num('BL','BL','Largo plancha',{i:'ancho'})+num('BA','BA','Ancho plancha',{i:'alto'})+lista1('bT','bT','Espesor fondo',[[3,'3 mm'],[5,'5 mm'],[9,'9 mm']],{i:'esp',gris:1,full:1});
-$('gCor').innerHTML=lista1('union','union','Unión',[['soberbio','Tornillo soberbio 4×50'],['minifix','Minifix con tarugo'],['tarugo','Tarugo 8×30 y cola']],{full:1})+lista1('canto','canto','Tapacanto',[[0,'Delgado'],[1,'1 mm'],[1.5,'1,5 mm'],[2,'2 mm']],{full:1})+lista1('pvT','pvT','Producto',[['auto','Según el color'],...[.4,1.5].flatMap(e=>tapML.filter(k=>tapE(k)==e).map(k=>[k,opP(k).replace(/^Tapacanto (PVC )?/,'')]))],{full:1})+'<p class="note full" id="nTap"></p>'+num('kerf','kerf','Kerf',{i:'kerf'})+num('trim','trim','Despunte',{i:'margen'});
+$('gCor').innerHTML=lista1('union','union','Unión',[...Object.entries(PUNI).map(([k,v])=>[k,v[0]]),['minifix','Minifix']])+lista1('sopM','sopM','Soporte de repisa',Object.keys(PSOP).map(k=>[k,PC[k].n]))+lista1('canto','canto','Tapacanto',[[0,'Delgado'],[1,'1 mm'],[1.5,'1,5 mm'],[2,'2 mm']],{full:1})+`<div class="fld full mue" id="fTc">${cab('tc','Color del tapacanto')}<div class="tcs" role="group" aria-label="Dónde va el color">${[['cf','Todo'],['c','Cuerpo'],['f','Puertas y cajones']].map(([k,n])=>`<button type="button" data-tcs="${k}"><i></i>${n}</button>`).join('')}</div><div class="pro largo tcg" role="group" aria-label="Color del tapacanto"></div></div><p class="note full" id="nTap"></p>`+num('kerf','kerf','Kerf',{i:'kerf'})+num('trim','trim','Despunte',{i:'margen'});
 
 $('kerf').closest('.fld').title='Ancho que se come el disco en cada corte';$('trim').closest('.fld').title='Lo que se recorta en las orillas de la plancha'
 
 
-$('gCos').innerHTML=sub('Planchas')+num('pc','pc','Precio plancha cuerpo')+num('pf','pf','Precio plancha puertas')+num('pb','pb','Precio plancha fondo')+'<h4 class="sub full" id="hHer">Herrajes</h4>'+[['pcanto','Tapacanto por metro'],['pbis','Bisagra'],['pcor','Par de correderas'],['ptir','Tirador'],['pcha','Chapa con llave'],['ppata','Pata'],['prue','Rueda sin freno']].map(([k,t])=>num(k,k,t)).join('')+'<div id="pPro" class="full"></div>'+sub('Trabajo')+num('mano','mano','Mano de obra')+num('rec','rec','Recargo');
+$('gCos').innerHTML=sub('Planchas')+num('pc','pc','Precio plancha cuerpo')+num('pf','pf','Precio plancha puertas')+num('pb','pb','Precio plancha fondo')+'<h4 class="sub full" id="hHer">Herrajes</h4>'+[['pcanto','Tapacanto por metro'],['pbis','Bisagra'],['pcor','Par de correderas'],['ptir','Tirador'],['pcha','Chapa con llave'],['ppata','Pata'],['prue','Rueda sin freno']].map(([k,t])=>num(k,k,t)).join('')+'<div id="pPro" class="full"></div>'+sub('Trabajo')+num('mano','mano','Mano de obra')+num('rec','rec','Recargo')+'<div id="vTot" class="full" aria-live="polite"></div>';
 $('gHer').innerHTML=sub('Bisagras')+fila(inter('bisH','bisH','Perforaciones'),inter('bisV','bisV','Ver en 3D'))+lista1('pvB','pvB','Producto',[['','Sin producto'],...Object.entries(PBIS).map(([k,b])=>[k,`${b[0]}, ${clp(PC[b[1].recta].$)} ${b[2]==2?'par':'c/u'}`])],{full:1})+lista1('bisM','bisM','Modelo',Object.entries(BISM).map(([k,v])=>[k,v[0]]),{i:'bisagra',full:1})+num('bisK','bisK','Del canto a la cazoleta',{i:'margen'})+num('bisF','bisF','Profundidad',{i:'alto'})+num('bisE','bisE','Desde los extremos',{i:'alto'})+lista1('bisP','bisP','Tornillos',Object.entries(BISP).map(([a,b])=>[a,`${a} × ${String(b).replace('.',',')} mm`]))+num('puU','puU','Del frente a la placa',{i:'margen'})+num('puV','puV','Del costado a la placa',{i:'margen'})+lista1('puG','puG','Placa grande en',[['puerta','La puerta'],['costado','El costado']])+'<p class="note full" id="nBis"></p>'+
  sub('Rieles de cajón')+lista1('riel','riel','Modelo',Object.entries(RIEL).map(([k,v])=>[k,`${v[0]}, ${v[1].kg} kg`]),{i:'riel',full:1})+'<p class="note full" id="nRiP"></p>'+lista1('rielL','rielL','Largo',[0,250,300,350,400,450,500,550,600].map(v=>[v,v?v+' mm':'Automático']))+num('hol','hol','Holgura por lado',{i:'ancho'})+num('rielY','rielY','Altura desde el centro',{i:'alto'})+num('rielD','rielD','Perforación',{i:'perfo'})+'<p class="note full" id="nRie"></p>';
 // locker: manilla y chapa, con un dibujo de la puerta para ubicarlas con el dedo
@@ -5993,49 +6092,83 @@ $('gCha').innerHTML='<p class="note full">Arrastra la chapa o la manilla en el d
  '<div class="row full" id="chPos"><button type="button" data-p="1">Sobre la manilla</button><button type="button" data-p="0">Al centro</button><button type="button" data-p="-1">Bajo la manilla</button></div>'+sub('Manilla')+lista1('lman','lman','Tipo',[['boton','Botón redondo'],['barra','Barra'],['no','Sin manilla']],{full:1})+lista1('pvK','pvK','Botón',Object.keys(PBOT).map(k=>[k,opP(k).replace(/^Tirador /,'').replace('Satin Nickel','Satin')]),{full:1})+num('lmX','lmX','Desde el canto',{i:'ancho'})+num('lmY','lmY','Altura desde el centro',{i:'alto'})+num('lmD','lmD','Diámetro',{i:'perfo'})+num('lmS','lmS','Entre perforaciones',{i:'alto'});
 $('chPos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.p,q=puertaSel();if(q)edit('chX'+Date.now(),p=>{if(!d){p.chX=Math.round(q.b[3]*5)/10;p.chY=0}else{p.chX=p.lmX;p.chY=p.lmY+d*(p.lman=='barra'?p.lmS/2+45:60)}})};
 // productos Provelcar: encender o apagar, tirador y lo que se quiera sumar a mano
-$('gPro').innerHTML=`<div class="fld full lin"><label class="lb" for="pv">Usar productos y precios</label><input id="pv" type="checkbox" data-c="pv"></div>`+lista1('pvM','pvM','Tirador',Object.keys(PTIR).map(k=>[k,opP(k).replace(/^Tirador /,'').replace('Satin Nickel','Satin')]),{full:1})+'<p class="note full" id="nTir"></p>'+`<div class="fld full lin"><label class="lb" for="exS">Catálogo</label><select id="exS">${Object.entries(PCAT).map(([c,l])=>`<option value="${c}">${c} (${l.length})</option>`).join('')}</select></div><p class="note full" id="nFot" hidden></p><div id="cat" class="full" role="list"></div><h4 class="sub full" id="hEx">Agregados al presupuesto</h4><div id="exL" class="full"></div><p class="note full" id="nPro"></p>`;
+$('gPro').innerHTML=`<div class="fld full lin"><label class="lb" for="pv">Usar productos y precios</label><input id="pv" type="checkbox" data-c="pv"></div>`+lista1('pvM','pvM','Tirador',Object.keys(PTIR).map(k=>[k,opP(k).replace(/^Tirador /,'').replace('Satin Nickel','Satin')]),{full:1})+'<p class="note full" id="nTir"></p>'+`<div class="fld full lin"><label class="lb" for="exS">Catálogo</label><select id="exS">${Object.entries(PCAT).map(([c,l])=>`<option value="${c}">${c} (${l.length})</option>`).join('')}</select></div><p class="note full" id="nFot" hidden></p><div id="cat" class="full pro" role="list"></div><h4 class="sub full" id="hEx">Agregados al presupuesto</h4><div id="exL" class="full"></div><p class="note full" id="nPro"></p>`;
 
 // dentro de su lista no hace falta repetir "Bisagra", "Tapacanto"…
 const corto=k=>{const n=PC[k].n.replace(/^(Bisagra|Corredera|Tapacanto( PVC)?|Tirador|Rueda( de| Base)?|Cerradura) /,'').replace(/ Metro Lineal/,' (metro)').replace(/ c\/Freno/,' con freno').replace(/\.$/,'');return n[0].toUpperCase()+n.slice(1)};
+// dibujo simple de cada tipo de herraje: se ve mientras carga la foto, o si no se puede cargar
+const TONO=[[/negr/,'#2b2b2f'],[/dorad|antique/,'#c9a14a'],[/blanc|brillo/,'#f3f3f1'],[/aluminio|cromad|transparente/,'#cdd2d8'],[/gris|humo|titanio|magma/,'#8d9299'],[/rojo/,'#c0392b'],[/verde/,'#9fb5a4'],[/carvalho|roble|maple|madera|legno|castano/,'#c49a63'],[/peral|haya|acacia|sahara|nougat/,'#d8b27c'],[/chocolate|espresso|cafe|nogal|tokai/,'#6b4a34'],[/lino|notte|alaska|marmara/,'#d5cdbf'],[/./,'#b6bac0']];
+function dib(k){const c=TONO.find(t=>t[0].test(k))[1],s='stroke="#55585e" stroke-width="1" stroke-linejoin="round"',f=`fill="${c}" ${s}`,g=`fill="#c3c7cc" ${s}`,o=`fill="#3a3c41"`,R=(x,y,w,h,r=1,a=f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${a}/>`,O=(x,y,r,a=f)=>`<circle cx="${x}" cy="${y}" r="${r}" ${a}/>`;
+ const t=/^tapacanto|^rodillo/.test(k)?O(30,22,16)+O(30,22,11,`fill="none" ${s} stroke-opacity=".5"`)+O(30,22,6,'fill="#fff" stroke="#55585e"')+`<path d="M30 38h24v-3H38" ${f}/>`
+ :/^tapa-adhesiva/.test(k)?[0,1,2,3,4,5].map(i=>O(16+i%3*14,15+(i>2)*14,5)).join(''):/^bisagra|^juego-de-bis/.test(k)?R(6,13,15,18,3,/negr/.test(k)?f:g)+O(13.5,22,5.5,/negr/.test(k)?`fill="#444" ${s}`:`fill="#e4e6e9" ${s}`)+`<path d="M21 18l9-3h20l5 3v8l-5 3H30l-9-3z" ${/negr/.test(k)?f:g}/>`+O(37,22,2,o)+O(47,22,2,o)
+ :/^corredera-oculta/.test(k)?`<path d="M5 25h50v7H5zM10 20h44v5H10z" ${g}/>`+R(5,32,50,3,1,g):/^corredera|^kit-kardex/.test(k)?R(4,15,40,14,1,g)+R(14,18,42,8,1,`fill="#dfe2e6" ${s}`)+[20,32,44].map(x=>O(x,22,1.6,o)).join('')
+ :/gola|corrido|^perfil|^zocalo/.test(k)?`<path d="M6 30L44 10h10v6L18 35H6z" ${f}/><path d="M6 30h12v5H6z" ${f}/>`:/balin/.test(k)?O(30,22,12)+O(27,19,4,'fill="#fff" fill-opacity=".45"'):/concha/.test(k)?`<path d="M12 28a18 14 0 0136 0z" ${f}/>`:/embutida/.test(k)?(/redonda/.test(k)?O(30,22,13)+O(30,22,9,`fill="#0003" ${s}`):`<rect x="9" y="12" width="42" height="20" rx="10" ${f}/><rect x="14" y="16" width="32" height="12" rx="6" fill="#0003"/>`):/^tirador|^manilla|^asa/.test(k)?R(7,17,46,6,3)+R(14,23,4,8)+R(42,23,4,8)
+ :/^rueda/.test(k)?R(17,5,26,4,1,g)+`<path d="M23 9h14l-2 14H25z" ${g}/>`+O(30,28,11,`fill="${/goma|nylon/.test(k)?'#3b3b40':/transp/.test(k)?'#dfeaf2':'#9a9fa6'}" ${s}`)+O(30,28,4,g)+`<path d="M37 12h12v4H39z" fill="#c0392b" ${s}/>`:/pata/.test(k)?R(20,5,20,4,1,g)+R(25,9,10,24)+R(21,33,18,5,2,`fill="#3b3b40" ${s}`):/^patin/.test(k)?R(28,6,4,20,1,g)+R(18,26,24,10,4)
+ :/^cerradura|^striker/.test(k)?R(17,9,26,26,/cuad|striker/.test(k)?3:13,g)+O(30,22,7,`fill="#e9ebee" ${s}`)+R(29,18,2,8,1,o):/^tornillo|^perno/.test(k)?`<path d="M8 15l6 7-6 7z" ${g}/>`+R(14,19,36,6,1,g)+`<path d="M50 19l6 3-6 3z" ${g}/>`+[18,23,28,33,38,43].map(x=>`<path d="M${x} 18l3 8" ${s}/>`).join(''):/^tarugo/.test(k)?[10,19,28].map(y=>R(10,y,40,6,3,`fill="#d9b583" ${s}`)).join('')
+ :/^soporte-duplo|^soporte-repisa|^soporte-de/.test(k)?R(10,19,20,6,2,/negr/.test(k)?f:g)+`<path d="M30 12h6v20h-6zM36 26h14v6H36z" ${/negr/.test(k)?f:g}/>`:/^escuadra/.test(k)?`<path d="M14 8h7v22h26v7H14z" ${g}/>`+O(17.5,14,1.6,o)+O(40,33.5,1.6,o):/^pasacable/.test(k)?(/cuad|rect/.test(k)?R(12,9,36,26,2):O(30,22,15))+(/cuad|rect/.test(k)?R(18,15,24,14,1,o):O(30,22,8,o)):/^elevador|^soporte-percha|^pantalon/.test(k)?R(8,10,44,4,2,g)+[16,25,34,43].map(x=>`<path d="M${x} 14v18" ${s} stroke-width="2"/>`).join(''):/^zapatero/.test(k)?[8,17,26,35].map(y=>`<ellipse cx="30" cy="${y}" rx="18" ry="3.5" ${g}/>`).join('')+R(29,6,2,32,1,o)
+ :R(14,12,32,20,4)+O(30,22,4,o);return`<svg viewBox="0 0 60 44" aria-hidden="true">${t}</svg>`}
+const fotoI=(k,w=160)=>PFOT[k]?`<img src="${PFU(k,w)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
 // miniatura de un producto: al presionarla se abre la foto en grande
-const fotoB=k=>`<button type="button" class="mini${PFOT[k]?'':' sin'}" data-foto="${k}" aria-label="Ver foto de ${PC[k].n.replace(/"/g,'″')}">${PFOT[k]?`<img src="${PFU(k,120)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg></button>`;
-const catV=()=>{const c=$('exS').value;$('cat').innerHTML=PCAT[c].map(k=>`<div class="ex" role="listitem">${fotoB(k)}<a href="${pcL(k)}" target="_blank" rel="noopener">${corto(k)}</a><span>${clp(PC[k].$)}</span><button type="button" class="step-btn" data-k="${k}" aria-label="Agregar ${PC[k].n.replace(/"/g,'″')}">+</button></div>`).join('');$('cat').scrollTop=0};
-$('exS').onchange=catV;catV();
+const fotoB=k=>`<button type="button" class="mini" data-foto="${k}" aria-label="Ver foto de ${PC[k].n.replace(/"/g,'″')}">${dib(k)}${fotoI(k,120)}</button>`,lupa=k=>`<button type="button" class="lupa" data-foto="${k}" aria-label="Ampliar ${PC[k].n.replace(/"/g,'″')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 100 13 6.500 6.500 0 000-13zM15.500 15.500L21 21"/></svg></button>`;
+// catálogo: recuadros como los de Material
+const catV=()=>{const c=$('exS').value;$('cat').innerHTML=PCAT[c].map(k=>`<div class="tl" role="listitem"><button type="button" data-foto="${k}" aria-label="Ver foto de ${PC[k].n.replace(/"/g,'″')}"><i class="ft">${dib(k)}${fotoI(k)}</i><span>${corto(k)}</span><b>${clp(PC[k].$)}</b></button><button type="button" class="mas" data-k="${k}" aria-label="Agregar ${PC[k].n.replace(/"/g,'″')}">+</button></div>`).join('');$('cat').scrollTop=0};
+$('exS').onchange=catV;setTimeout(catV);
 $('cat').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;edit('ext'+Date.now(),p=>p.ext={...p.ext,[k]:Math.min(999,(p.ext[k]||0)+1)})};
-let fotoDe=null;const fd=$('foto'),fi=$('fotoI'),sinF=t=>{fi.hidden=true;$('fotoM').hidden=false;$('fotoM').textContent=t};
-function verFoto(k,o){fotoDe=o;$('fotoN').textContent=PC[k].n;$('fotoP').textContent=clp(PC[k].$);$('fotoL').href=pcL(k);fi.removeAttribute('src');
+let fotoDe=null;const fd=$('foto'),fi=$('fotoI'),sinF=t=>{fi.hidden=true;$('fotoM').hidden=false;$('fotoM').innerHTML=dib(fd.dataset.k)+t};
+function verFoto(k,o){fotoDe=o;fd.dataset.k=k;$('fotoN').textContent=PC[k].n;$('fotoP').textContent=clp(PC[k].$);$('fotoL').href=pcL(k);fi.removeAttribute('src');
  if(PFOT[k]){fi.hidden=false;$('fotoM').hidden=true;fi.alt=PC[k].n;fi.src=PFU(k,1400)}else sinF('Provelcar no tiene foto de este producto.');fd.showModal();$('fotoX').focus()}
-fi.onerror=()=>{if(fi.getAttribute('src'))sinF('La foto no se puede mostrar aquí. Ábrela en Provelcar con el enlace de abajo.')};
+fi.onerror=()=>{if(fi.getAttribute('src'))sinF('Este es un dibujo de referencia: la foto no se puede mostrar aquí. Ábrela en Provelcar con el enlace de abajo.')};
 fd.onclick=e=>{if(e.target==fd||e.target.id=='fotoC'||e.target.closest('#fotoX'))fd.close()};fd.onclose=()=>{fi.removeAttribute('src');fotoDe?.isConnected&&fotoDe.focus()};
 root.addEventListener('click',e=>{const b=e.target.closest?.('[data-foto]');if(b){e.preventDefault();verFoto(b.dataset.foto,b)}});
 // si las fotos no cargan (sin internet, o en la vista previa) queda un ícono y se explica
-let bien=0;root.addEventListener('load',e=>{if(e.target.closest?.('.mini')){bien=1;$('nFot').hidden=true}},true);
-root.addEventListener('error',e=>{const m=e.target.closest?.('.mini');if(!m)return;m.classList.add('sin');e.target.remove();if(!bien){$('nFot').hidden=false;$('nFot').textContent='Las fotos se cargan desde Provelcar: necesitas internet y abrir el archivo index.html. En la vista previa de Claude no se muestran.'}},true);
-// el producto elegido en cada menú, con su foto al lado
-const FSEL={pvB:()=>p.pvB&&PBIS[p.pvB][1][Object.keys(R.hw.bt).find(k=>k!='pu')||'recta'],pvT:()=>[...new Set([p.colc,p.colf].map(tapP))].filter(Boolean).join(),pvM:()=>p.pvM,pvC:()=>p.pvC,pvK:()=>p.pvK,patM:()=>p.patM,rueM:()=>p.rueM,riel:()=>p.pv&&PRIE[p.riel][0]};
-for(const k in FSEL){const s=$(k),d=document.createElement('div');d.className='con-foto';s.replaceWith(d);d.append(s)}
-function fotosSel(){for(const k in FSEL){const d=$(k).parentNode,x=FSEL[k]()||'',m=[...d.querySelectorAll('.mini')];if(m.map(b=>b.dataset.foto).join()==x)continue;m.forEach(b=>b.remove());if(x)d.insertAdjacentHTML('afterbegin',x.split(',').map(fotoB).join(''))}}
+let bien=0;root.addEventListener('load',e=>{if(e.target.closest?.('.mini,.ft')){e.target.classList.add('ok');bien=1;$('nFot').hidden=true}},true);
+root.addEventListener('error',e=>{const m=e.target.closest?.('.mini,.ft');if(!m)return;e.target.remove();if(!bien){$('nFot').hidden=false;$('nFot').textContent='Aquí ves dibujos de referencia. Las fotos reales se cargan desde Provelcar al abrir el archivo index.html con internet.'}},true);
+// cada herraje se elige viendo su foto: [valor, nombre, precio, producto]
+const sat=t=>t.replace('Satin Nickel','Satin').replace(/ \(metro\)/,'').replace(/ (mm|und)\.$/,' $1').replace(/^Pata |^Soporte (de )?|^Repisa /g,'').replace(/ (100|50) (und\.?|unidades)$/,''),dePC=k=>[k,sat(corto(k)),clp(PC[k].$),k];
+const GRI={pvB:[...Object.entries(PBIS).map(([k,b])=>[k,b[0],clp(PC[b[1].recta].$)+(b[2]==2?' par':''),b[1].recta]),['','Otra','']],riel:Object.entries(RIEL).map(([k,v])=>[k,v[0].replace('Telescópica','Telesc.').replace(' (bajo el cajón)','').replace(' (sin tirador)',''),'desde '+clp(Object.values(PRIE[k][1])[0]||PC[PRIE[k][0]].$),PRIE[k][0]]),pvM:Object.keys(PTIR).map(dePC),pvC:PCER.map(dePC),pvK:Object.keys(PBOT).map(dePC),patM:[...Object.entries(PPAT).map(([k,v])=>[k,(v[2]>1?`Plástica ${v[0]} mm, juego de ${v[2]}`:`${v[3]?'Satin':'Negra'} ${v[0]} mm, Ø${v[1]}`),clp(PC[k].$),k]),['','Otra','']],rueM:Object.keys(PRUE).map(k=>[k,sat(corto(k)).replace(/\.? con freno/,'').replace(/^./,c=>c.toUpperCase()),clp(PC[k].$),k]),union:[...Object.entries(PUNI).map(([k,v])=>[k,v[0],clp(PC[v[2]].$)+(v[1]>1?' las '+v[1]:''),v[2]]),['minifix','Minifix','']],sopM:Object.keys(PSOP).map(k=>[k,sat(corto(k)),clp(PC[k].$)+' las '+PSOP[k],k])};
+const OTRA='<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M20 22h.01M30 22h.01M40 22h.01" stroke="#86868b" stroke-width="5" stroke-linecap="round"/></svg>';
+for(const k in GRI){const s=$(k),f=s.closest('.fld');f.classList.replace('lin','mue');s.style.display='none';s.insertAdjacentHTML('afterend',`<div class="pro${GRI[k].length>12?' largo':''}" role="group" aria-label="${s.getAttribute('aria-label')}">${GRI[k].map(([v,n,$,x])=>`<div class="tl"><button type="button" data-g="${k}" data-v="${v}"><i class="ft">${x?dib(x)+fotoI(x):OTRA}</i><span>${n}</span><b>${$}</b></button>${x?lupa(x):''}</div>`).join('')}</div>`)}
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&String(p[b.dataset.g])!=b.dataset.v)poner(b.dataset.g,b.dataset.v)});
+function fotosSel(){for(const b of root.querySelectorAll('#panel [data-g]'))b.setAttribute('aria-pressed',String(p[b.dataset.g])==b.dataset.v);root.querySelector('[data-g=union][data-v=minifix]').parentNode.hidden=p.union!='minifix'}
 $('exL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;edit('ext'+Date.now(),p=>{const x={...p.ext};x[k]=Math.min(999,(x[k]||0)+d);if(x[k]<1)delete x[k];p.ext=x})};
 function sinProv(){
  const v=(k,s)=>$(k).closest('.fld').hidden=!s,h=R.hw,pu=BISM[p.bisM][1].pu;
- for(const k of['pvB','pvT','pvM'])v(k,p.pv);v('patM',p.base=='patas');v('rueM',p.base=='ruedas');v('rueF',p.base=='ruedas');$('nRue').hidden=p.base!='ruedas';$('nTap').hidden=$('nTir').hidden=$('nRiP').hidden=!p.pv;
- v('pvC',p.pv&&p.ch);v('pvK',p.pv&&p.lman=='boton');
- const nT=p.pv&&[p.colc,p.colf].every(tapP);v('pcanto',!nT);v('pbis',!p.pv||!p.pvB||pu);v('pcor',!p.pv);v('ptir',!p.pv);v('pcha',!p.pv&&esLk());v('ppata',!p.pv&&p.base!='ruedas'||p.pv&&!p.patM&&p.base=='patas');v('prue',p.base=='ruedas');
+ for(const k of['pvB','pvM'])v(k,p.pv);v('patM',p.pv&&p.base=='patas');v('rueM',p.base=='ruedas');v('rueF',p.base=='ruedas');$('nRue').hidden=p.base!='ruedas';$('nTap').hidden=$('nTir').hidden=$('nRiP').hidden=!p.pv;
+ v('sopM',p.pv);v('bisM',!p.pv||!p.pvB);v('pvC',p.pv&&p.ch);v('pvK',p.pv&&p.lman=='boton');
+ const nT=p.pv&&Object.keys(R.cantoM).filter(m=>R.cantoM[m]).every(tapP);v('pcanto',!nT);v('pbis',!p.pv||!p.pvB||pu);v('pcor',!p.pv);v('ptir',!p.pv);v('pcha',!p.pv&&esLk());v('ppata',!p.pv&&p.base!='ruedas'||p.pv&&!p.patM&&p.base=='patas');v('prue',p.base=='ruedas');
  $('nCos').textContent=p.pv?'Los valores con enlace son de Provelcar. Los demás son de ejemplo: cámbialos por los tuyos.':'Valores de ejemplo: cámbialos por los de tu proveedor.';
  {const l=p.pv?prov().filter(x=>x[3]):[];$('pPro').innerHTML=l.map(x=>`<div class="pp"><a href="${pcL(x[3])}" target="_blank" rel="noopener">${x[0].replace(/ \((\d+ .*|m, con.*)\)$/,'').replace(/ Metro Lineal/,' (metro)')}</a><span>${clp(x[2])}</span></div>`).join('');$('hHer').hidden=!l.length&&['pcanto','pbis','pcor','ptir','pcha','ppata','prue'].every(k=>$(k).closest('.fld').hidden)}
  $('nPro').textContent=`Precios vistos el ${PFECHA}. Toca una foto para ampliarla.`;
  $('nTir').textContent=Object.keys(PTIR[p.pvM][1]).length?`Entre perforaciones: ${Object.keys(PTIR[p.pvM][1]).join(', ')} mm.`:'Mide la distancia entre sus perforaciones.';
- {const e=String(p.canto).replace('.',','),des=p.canto?`Se descuentan ${e} mm por cada canto. `:'',sin=p.pv&&(p.canto==1||p.canto==2),fal=p.pv&&!sin&&p.pvT=='auto'?[...new Set([p.colc,p.colf])].filter(c=>!tapP(c)).map(c=>COL[c][0]):[];v('pvT',p.pv&&!sin);
-  const t=des+(sin?'Sin producto en Provelcar: usa el valor de Precios.':fal.length?`${fal.join(' y ')}: sin producto parecido, usa el valor de Precios.`:p.pv&&p.pvT=='auto'?'Compara el tono con una muestra.':'');$('nTap').textContent=t;$('nTap').hidden=!t}
+ pintaTc();
+ {const c=costos();$('vTot').innerHTML=[['Materiales',c.sub],['Mano de obra',p.mano],[`Recargo ${String(p.rec).replace('.',',')}%`,c.neto-c.sub-p.mano],['Total neto',c.neto]].map(([n,v])=>`<div><span>${n}</span><b>${clp(v)}</b></div>`).join('')}
  {const[k,m]=PRIE[p.riel],L=Object.keys(m);$('nRiP').innerHTML=`${PC[k].n}, ${L.length?`${L[0]} a ${L.at(-1)} mm, ${clp(m[L[0]])} a ${clp(m[L.at(-1)])}`:`desde ${clp(PC[k].$)} según el largo`}.${p.riel=='push'?' Aparecía agotada.':''}`}
- $('nRue').textContent=`El alto incluye rueda y placa, y es estimado: mide tu rueda y corrígelo.${p.rueF=='todas'?'':' Provelcar solo muestra ruedas con freno: las otras usan el valor de Precios.'}`;
+ $('nRue').textContent=`El alto incluye rueda y placa, y es estimado: mide tu rueda y corrígelo.${p.rueF=='todas'?'':' Provelcar solo muestra ruedas con freno: las otras usan el precio de «Valores».'}`;
  fotosSel();$('exL').innerHTML=Object.entries(p.ext).map(([k,q])=>`<div class="ex">${fotoB(k)}<a href="${pcL(k)}" target="_blank" rel="noopener">${PC[k].n}</a><button type="button" class="step-btn" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" class="step-btn" data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div>`).join('');$('hEx').hidden=!Object.keys(p.ext).length}
 // muestras de color y madera, con la misma veta de tono que el visor
-function muestra(k){const[,c,ve]=COL[k],x=document.createElement('canvas'),w=x.width=128,h=x.height=60,g=x.getContext('2d'),rgb=f=>`rgb(${c.map(v=>Math.max(0,Math.min(255,v*255*f))|0)})`;g.fillStyle=rgb(1);g.fillRect(0,0,w,h);let s=[...k].reduce((a,l)=>a*31+l.charCodeAt(0)|0,7);const r=()=>((s=s*1664525+1013904223|0)>>>0)/4294967296;
+function muestra(k,C=COL[k]){const[,c,ve]=C,x=document.createElement('canvas'),w=x.width=128,h=x.height=60,g=x.getContext('2d'),rgb=f=>`rgb(${c.map(v=>Math.max(0,Math.min(255,v*255*f))|0)})`;g.fillStyle=rgb(1);g.fillRect(0,0,w,h);let s=[...k].reduce((a,l)=>a*31+l.charCodeAt(0)|0,7);const r=()=>((s=s*1664525+1013904223|0)>>>0)/4294967296;
  if(ve){const y0=h*(.25+r()*.5),x0=w*(.3+r()*.4);for(let i=0;i<46;i++){const y=i/45*h*1.200-h*.1,f=.74+r()*.4,d=y-y0;g.strokeStyle=rgb(f);g.globalAlpha=.16+r()*.3;g.lineWidth=.5+r()*1.500;g.beginPath();for(let X=0;X<=w;X+=4){const q=Math.exp(-((X-x0)**2)/900),Y=y+Math.sin(X*.035+i*.12)*1.800+Math.sign(d||1)*q*9*Math.exp(-Math.abs(d)/16);X?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=.35;g.strokeStyle=rgb(.55);g.lineWidth=.8;for(let i=0;i<34;i++){const X=r()*w,Y=r()*h;g.beginPath();g.moveTo(X,Y);g.lineTo(X+3+r()*9,Y);g.stroke()}}
  else if(k=='mdf'){for(let i=0;i<900;i++){g.fillStyle=rgb(.82+r()*.34);g.globalAlpha=.35;g.fillRect(r()*w,r()*h,1.500,1)}}
  return x.toDataURL()}
 for(const k of['colc','colf'])$(k).closest('.fld').classList.replace('lin','mue');
+/* ---------- color del tapacanto: para todo, solo el cuerpo o solo los frentes ---------- */
+let tcA='cf';const TCG=root.querySelector('.tcg'),hexC=c=>`rgb(${c.map(v=>Math.round(v*255))})`;
+TCG.innerHTML=`<div class="tl"><button type="button" data-tc="auto"><i class="ft"></i><span>Igual al tablero</span><b></b></button></div>`+Object.entries(TAP).map(([k,x])=>`<div class="tl"><button type="button" data-tc="${k}"><i class="ft" style="background:url(${muestra(k,x)}) center/cover"></i><span>${x[0]}</span><b></b></button>${lupa(x[3]||x[4])}</div>`).join('');
+$('fTc').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-tcs]')){tcA=b.dataset.tcs;pintaTc()}
+ else if(b=e.target.closest('[data-tc]')){const a=p.tc.split('|'),v=b.dataset.tc,n=[tcA=='f'?a[0]:v,tcA=='c'?a[1]:v].join('|');if(n!=p.tc)poner('tc',n)}});
+$('nTap').addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(b)poner('canto',+b.dataset.esp)});
+function pintaTc(){const a=p.tc.split('|'),d=p.canto?4:3,pr=p.pv&&(p.canto==0||p.canto==1.5),act=tcA=='f'?a[1]:tcA=='c'||a[0]==a[1]?a[0]:'',tono=m=>hexC((TAP[a[m=='f'?1:0]]||COL[m=='f'?p.colf:p.colc])[1]);
+ for(const b of root.querySelectorAll('[data-tcs]')){const k=b.dataset.tcs;b.setAttribute('aria-pressed',k==tcA);b.firstChild.style.background=k=='cf'?`linear-gradient(90deg,${tono('c')} 50%,${tono('f')} 50%)`:tono(k)}
+ TCG.querySelector('.ft').style.background=tcA=='cf'?`linear-gradient(90deg,${hexC(COL[p.colc][1])} 50%,${hexC(COL[p.colf][1])} 50%)`:hexC(COL[tcA=='f'?p.colf:p.colc][1]);
+ for(const b of TCG.querySelectorAll('[data-tc]')){const x=TAP[b.dataset.tc];b.setAttribute('aria-pressed',b.dataset.tc==act);if(x){b.lastChild.textContent=!pr?'':x[d]?clp(PC[x[d]].$):p.canto?'solo delgado':'solo 1,5 mm';b.nextElementSibling.dataset.foto=x[d]||x[7-d]}}
+ const e=String(p.canto).replace('.',','),l=p.canto?[`Se descuentan ${e} mm por cada canto.`]:[],us=['c','f'].filter(m=>R.cantoM[m]),no=[...new Set(us.filter(m=>!tapP(m)).map(m=>tcDe(p,m)||'-'+COL[m=='f'?p.colf:p.colc][0]))];let bt='';
+ if(a[0]!=a[1])l.push(...[['Cuerpo',0],['Puertas y cajones',1]].map(([n,i])=>`${n}: ${TAP[a[i]]?TAP[a[i]][0].toLowerCase():'igual al tablero'}.`));
+ if(p.pv){if(!pr)l.push('Sin producto en Provelcar: usa el precio de «Valores».');
+  else{for(const k of no)l.push(k[0]=='-'?`${k.slice(1)}: sin producto parecido, usa el precio de «Valores».`:`${TAP[k][0]} viene solo en tapacanto ${p.canto?'delgado':'de 1,5 mm'}: con este espesor usa el precio de «Valores».`);
+   if(no.some(k=>k[0]!='-'))bt=`<button type="button" data-esp="${p.canto?0:1.5}">${p.canto?'Cambiar a delgado':'Cambiar a 1,5 mm'}</button>`;
+   const s=[...new Set(us.filter(m=>!tcDe(p,m)&&tapP(m)).map(m=>`${COL[m=='f'?p.colf:p.colc][0]}: ${sat(corto(tapP(m)))}`))];if(s.length)l.push(s.join('. ')+'.')}
+  if(no.length<us.length||pr)l.push('Compara el tono con una muestra.')}
+ $('nTap').innerHTML=l.join(' ')+bt;$('nTap').hidden=!l.length}
 {const M=colores.map(([k,n])=>[k,n,muestra(k)]);for(const k of['colc','colf']){$(k).style.display='none';$(k).insertAdjacentHTML('afterend',`<div class="sw" role="group" aria-label="${k=='colc'?'Color del cuerpo':'Color de puertas y cajones'}">${M.map(([c,n,u])=>`<button type="button" data-m="${k}" data-v="${c}"><i style="background:url(${u}) center/cover"></i>${n}</button>`).join('')}</div>`)}
  $('gMat').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&p[b.dataset.m]!=b.dataset.v)edit(b.dataset.m,p=>p[b.dataset.m]=b.dataset.v)})}
 for(const s of['sCha','sHer','sMed','sInt','sMat','sCor'])$(s).querySelector('summary').insertAdjacentHTML('afterend',uds(s));
@@ -6091,7 +6224,7 @@ function poner(k,v){
  if(k=='lc')return edit('lc',p=>{while(p.cols.length>v)p.cols.pop();while(p.cols.length<v)p.cols.push({...p.cols.at(-1),w:0})});
  if(k=='sd'||k=='sk')return edit(k,p=>p.cols[mod].cel[filS][k=='sd'?'d':'k']=v);
  if(k=='tab'){const[a,b,c]={mel:[2500,1830],mdf:[2440,1520,'mdf'],ter:[2440,1220,'pino']}[v];antesTab.push([p.colc,p.colf,c]);return edit('tab',p=>{p.SL=a;p.SA=b;if(c)p.colc=p.colf=c})}
- edit(k,p=>{if(k=='riel')p.hol=RIEL[v][1].hol;if(k=='bisM')p.bisF=BISM[v][1].F||12;if(k=='chM')p.chD=CHAPA[v][1].D;if(k=='pvB'&&v){p.bisM=PBIS[v][3];p.bisF=BISM[p.bisM][1].F||12}if(k=='bisM')p.pvB=Object.keys(PBIS).find(b=>PBIS[b][3]==v)||'';if(k=='pvT'&&v!='auto')p.canto=tapE(v)==1.5?1.5:0;if(k=='canto'&&p.pvT!='auto'&&(+v==1.5?1.5:+v?-1:.4)!=tapE(p.pvT))p.pvT='auto';if(k=='patM'&&v)p.baseH=PPAT[v][0];if(k=='rueM'||k=='base'&&v=='ruedas')p.baseH={40:55,50:67,65:85}[PRUE[k=='rueM'?v:p.rueM][0]];if(k.startsWith('c*.')){const f=campo(k);if(f=='w')p.cols[mod].dw=0;p.cols[mod][f]=v}else p[k]=v})}
+ edit(k,p=>{if(k=='riel')p.hol=RIEL[v][1].hol;if(k=='bisM')p.bisF=BISM[v][1].F||12;if(k=='chM')p.chD=CHAPA[v][1].D;if(k=='pvB'&&v){p.bisM=PBIS[v][3];p.bisF=BISM[p.bisM][1].F||12}if(k=='bisM')p.pvB=Object.keys(PBIS).find(b=>PBIS[b][3]==v)||'';if(k=='base'&&v=='patas'&&!p.patM&&p.pv){p.patM='pata-regulable-negra-100-mm-x-50-mm';p.baseH=100}if(k=='patM'&&v)p.baseH=PPAT[v][0];if(k=='rueM'||k=='base'&&v=='ruedas')p.baseH={40:55,50:67,65:85}[PRUE[k=='rueM'?v:p.rueM][0]];if(k.startsWith('c*.')){const f=campo(k);if(f=='w')p.cols[mod].dw=0;p.cols[mod][f]=v}else p[k]=v})}
 const ajustar=(v,s)=>{const i=1/s;return s<1?Math.round(v*Math.round(i))/Math.round(i):Math.round(v/s)*s}; // al múltiplo del paso
 // un paso de Precisión / Paso, n veces
 const avanza=(k,n)=>{const f=campo(k),s=pasoDe(f),u=fU(f),[a,z]=limite(k),v=Math.min(z,Math.max(a,+(ajustar(tomar(k)/u+n*s,s)*u).toFixed(4)));if(v!==tomar(k))poner(k,v)};
@@ -6161,7 +6294,7 @@ function panel(){
  if(esLk())dibPuerta();$('mDel').disabled=p.cols.length<2;colPanel();sincro();if(esLk()){for(const[k,v]of[['lmX',p.lman!='no'],['lmY',p.lman!='no'],['lmD',p.lman!='no'],['lmS',p.lman=='barra'],['chM',p.ch],['chX',p.ch],['chY',p.ch],['chD',p.ch]])$(k).closest('.fld').hidden=!v;for(const k of['chP','chV'])$(k).closest('.sw-tapa').hidden=!p.ch;$('chPos').hidden=!p.ch;$('sk').closest('.sw-tapa').hidden=!p.ch||tomar('sd')=='no'}sinProv()}
 
 /* ---------- deshacer por campo ---------- */
-const CAMPOS=['W','H','D','top','base','baseH','t','SL','SA','BL','BA','bT','union','canto','kerf','trim','colc','colf','pc','pf','pb','pcanto','pbis','pcor','ptir','ppata','mano','rec','bisM','bisP','bisK','bisF','bisE','puU','puV','puG','riel','rielL','hol','rielY','rielD','lf','lpt','lman','lmX','lmY','lmD','lmS','chM','chD','chX','chY','pcha','pv','pvB','pvT','pvM','pvK','pvC','patM','rueM','rueF','prue'],CMOD=['w','bis','bisN','dh','door','shelves','drawers','dw','manD','manS','manX','manY','manE'];
+const CAMPOS=['W','H','D','top','base','baseH','t','SL','SA','BL','BA','bT','union','canto','kerf','trim','colc','colf','pc','pf','pb','pcanto','pbis','pcor','ptir','ppata','mano','rec','bisM','bisP','bisK','bisF','bisE','puU','puV','puG','riel','rielL','hol','rielY','rielD','lf','lpt','lman','lmX','lmY','lmD','lmS','chM','chD','chX','chY','pcha','pv','pvB','tc','pvM','pvK','pvC','patM','sopM','rueM','rueF','prue'],CMOD=['w','bis','bisN','dh','door','shelves','drawers','dw','manD','manS','manX','manY','manE'];
 const ya=new Set();let hist={},hN=0,hK='',hT=0;
 function anotar(modo){ // guarda hasta 30 valores por campo; un arrastre cuenta como un solo cambio
  const v={tab:p.SL+'x'+p.SA,lc:p.cols.length},t=Date.now();if(esLk())v[`sd@${mod}.${filS}`]=tomar('sd');for(const k of CAMPOS)v[k]=p[k];
@@ -6193,20 +6326,21 @@ const herr=()=>{for(const k of['txt','dis'])$('c'+k).value=ui[k];for(const b of 
 // producto de Provelcar que le toca a cada herraje, o nada si se usan precios propios
 function pcL(k){return`https://provelcar.cl/products/${k}`}
 const rieP=s=>{const[k,m]=PRIE[p.riel];return m[s]?[k,m[s],'']:[k,PC[k].$,', precio desde']},tirP=(k,s)=>{const m=PTIR[k][1];return m[s]?[k,m[s],`, ${s} mm`]:[k,PC[k].$,`, ${s} mm, precio desde`]};
-const tapP=c=>{if(p.canto!=0&&p.canto!=1.5)return'';if(p.pvT!='auto')return p.pvT;return(p.canto?PTAP15:PTAP)[c]||''};
+const tapP=m=>{if(p.canto!=0&&p.canto!=1.5)return'';const k=tcDe(p,m);return k?TAP[k][p.canto?4:3]:(p.canto?PTAP15:PTAP)[m=='f'?p.colf:p.colc]||''},tcN=m=>TAP[tcDe(p,m)]?.[0]||'';
 function prov(){const h=R.hw,o=[],su=(k,q,$=PC[k].$,x='')=>q&&o.push([PC[k].n.replace(/\.$/,'')+x,q,$,k]);
- {const T={};for(const[m,c]of[['c',p.colc],['f',p.colf]])if(R.cantoM[m]){const k=tapP(c);T[k]=(T[k]||0)+R.cantoM[m]}for(const k in T)k?su(k,Math.ceil(T[k]),PC[k].$,' (m, con 10% extra)'):o.push([`Tapacanto ${String(p.canto).replace('.',',')} mm (m, con 10% extra)`,Math.ceil(T[k]),p.pcanto])}
+ {const T={};for(const m of['c','f'])if(R.cantoM[m]){const k=tapP(m)||'-'+(tcN(m)&&' '+tcN(m));T[k]=(T[k]||0)+R.cantoM[m]}for(const k in T)k[0]!='-'?su(k,Math.ceil(T[k]),PC[k].$,' (m, con 10% extra)'):o.push([`Tapacanto${k.slice(1).toLowerCase()} ${p.canto?String(p.canto).replace('.',',')+' mm':'delgado'} (m, con 10% extra)`,Math.ceil(T[k]),p.pcanto])}
  for(const[k,q]of Object.entries(h.bt)){const b=PBIS[p.pvB];b&&k!='pu'?su(b[1][k],Math.ceil(q/b[2]),undefined,b[2]==2?` (${q} bisagras)`:''):o.push([`Bisagra ${k=='pu'?'':CODO[k]+', '}${BISM[p.bisM][0].toLowerCase()}`,q,p.pbis])}
  for(const[s,q]of Object.entries(h.cor)){const[k,$,x]=rieP(s);su(k,q,$,` ${s} mm${x}`)}
  for(const[s,q]of Object.entries(h.ti)){const[k,$,x]=tirP(p.pvM,s);su(k,q,$,x)}su(p.pvK,h.bot);
  su(p.pvC,h.cha);su('striker-para-cerraduras-zinc',h.cha);
  if(h.pata)p.patM?su(p.patM,Math.ceil(h.pata/PPAT[p.patM][2]),undefined,PPAT[p.patM][2]>1?` (${h.pata} patas)`:''):o.push(['Pata',h.pata,p.ppata]);
+ {const b=(k,n,u)=>su(k,Math.ceil(n/u),undefined,u>1?` (usa ${n})`:'');if(p.union!='minifix')b(PUNI[p.union][2],h.fij,PUNI[p.union][1]);b('tornillo-roscalata-5-8-x-6-100-und',h.tb+h.tr+h.min,100);b('tornillo-roscalata-5-8-x-8-100-und',(h.rue+h.ruf)*4,100);b(p.sopM,h.sop,PSOP[p.sopM])}
  su(p.rueM,h.ruf);if(h.rue)o.push([`Rueda ${PRUE[p.rueM][0]} mm sin freno (otro proveedor)`,h.rue,p.prue]);
  return o}
 function costos(){const h=R.hw,n=k=>R.cut.find(c=>c.k==k)?.sheets.length||0,cor=Object.entries(h.cor),nc=cor.reduce((s,x)=>s+x[1],0),m=Math.ceil(R.canto);
- const u={soberbio:['Tornillo soberbio 4×50',1],minifix:['Minifix con tarugo',1],tarugo:['Tarugo 8×30',1]}[p.union];
+ const u=[p.union=='minifix'?'Minifix con tarugo':PUNI[p.union][0].replace(' y cola','')];
  const l=[[`Plancha cuerpo, ${COL[p.colc][0]} ${p.t} mm`,n('c'),p.pc],[`Plancha frentes, ${COL[p.colf][0]} ${p.t} mm`,n('f'),p.pf],[`Plancha fondo ${p.bT} mm`,n('b'),p.pb],...(p.pv?prov():[['Tapacanto (m, con 10% extra)',m,p.pcanto],...Object.entries(h.bt).map(([k,q])=>[k=='pu'?`Bisagra ${BISM[p.bisM][0].toLowerCase()}`:`Bisagra ${CODO[k]}, ${BISM[p.bisM][0].toLowerCase()}`,q,p.pbis]),...cor.map(([s,q])=>[`Par de rieles ${RIEL[p.riel][0].toLowerCase()}, ${s} mm`,q,p.pcor]),['Tirador',h.tir,p.ptir],[`Chapa con llave, ${CHAPA[p.chM][0].toLowerCase()}`,h.cha,p.pcha],['Pata',h.pata,p.ppata],['Rueda con freno',h.ruf,p.prue],['Rueda sin freno',h.rue,p.prue]]),...Object.entries(p.ext).map(([k,q])=>[PC[k].n.replace(/\.$/,''),q,PC[k].$,k])].filter(x=>x[1]);
- const sin=[[u[0],h.fij],['Tornillo 3,5×15 para bisagras',h.tb],['Tornillo 3,5×15 para rieles',h.tr],['Soporte de repisa',h.sop],['Cerradero o tope para chapa',p.pv?0:h.cha],['Tornillo 5×16 para ruedas',(h.rue+h.ruf)*4],['Tornillo 3,5×16 para fondo',h.min],['Barra de clóset (mm)',Math.round(h.bar)]].filter(x=>x[1]);
+ const sin=(p.pv?[...(p.union=='minifix'?[[u[0],h.fij]]:[])]:[[u[0],h.fij],['Tornillo 3,5×16 para bisagras, rieles y fondo',h.tb+h.tr+h.min],['Soporte de repisa',h.sop],['Cerradero o tope para chapa',h.cha],['Tornillo 4×16 para ruedas',(h.rue+h.ruf)*4]]).concat([['Barra de clóset (mm)',Math.round(h.bar)]]).filter(x=>x[1]);
  const sub=l.reduce((s,x)=>s+x[1]*x[2],0),neto=(sub+p.mano)*(1+p.rec/100);return{l,sin,sub,neto}}
 // texto de las perforaciones de una pieza, medidas sobre la pieza terminada
 const lst=(v,s=' / ')=>[...new Set(v.map(x=>Math.round(x*10)/10))].sort((a,b)=>a-b).map(f1).join(s);
@@ -6218,7 +6352,7 @@ function perfTxt(g){const P=g.perf||[],de=k=>P.filter(h=>h.tp==k),o=[],bor=h=>Ma
  for(const[k,n]of[['base','bases de bisagra'],['puente','bisagras puente'],['riel','rieles']])for(const rev of[false,true])if((q=de(k).filter(h=>!!h.rev==rev)).length)o.push(`${q.length} perf. Ø${f1(q[0].d)} × ${f1(q[0].pr)} para ${n}${g.nom=='División'?rev?', cara izquierda':', cara derecha':', cara interior'}: a ${lst(q.map(fr))} del frente y a ${lst(q.map(h=>h.l))} desde abajo`);
  if((q=de('cajon')).length)o.push(`${q.length} guías Ø3 para el riel, por fuera: a ${lst(q.map(h=>/izq/.test(g.nom)?g.L-h.l:h.l))} del frente y a ${lst(q.map(h=>h.a))} desde abajo`);return o}
 function tPerf(){const g=R.gs.filter(g=>g.perf);if(!g.length)return'';return`<h3>Guía de perforaciones</h3><p class="note">En mm, sobre la pieza terminada. Confirma con la plantilla de tu herraje antes de perforar.</p><div class="sc"><table><thead><tr><th class="l">N.º</th><th class="l">Pieza</th><th>Cant.</th><th class="l">Perforaciones</th></tr></thead><tbody>${g.map(g=>`<tr><td class="l">${g.id}</td><td class="l">${g.nom}</td><td>${g.q}</td><td class="l pfs">${perfTxt(g).map(x=>`<div>${x}</div>`).join('')}</td></tr>`).join('')}</tbody></table></div>`}
-const tDes=()=>`<table><thead><tr><th class="l">N.º</th><th class="l">Pieza</th><th>Cant.</th><th>Largo</th><th>Ancho</th><th>Esp.</th><th class="l">Tapacanto</th><th class="l">Material</th></tr></thead><tbody>${R.gs.map(g=>`<tr data-g="${g.id}" class="${g.id==sel?'on':''}"><td class="l">${g.id}</td><td class="l">${g.nom}${g.hoyos?`<br><small class="pf">${g.hoyos.length} perf. Ø${f1(g.hoyos[0][2])} a ${f1(Math.hypot(g.hoyos[1][0]-g.hoyos[0][0],g.hoyos[1][1]-g.hoyos[0][1]))}</small>`:''}${g.perf?`<br><small class="pf">${['cazoleta','base','puente','riel','cajon','boton','chapa'].map(k=>[k,g.perf.filter(h=>h.tp==k)]).filter(x=>x[1].length).map(([k,v])=>`${v.length} ${{cazoleta:'cazoletas',base:'perf. de bisagra',puente:'guías de bisagra',riel:'perf. de riel',cajon:'guías de riel',boton:'perf. de botón',chapa:'perf. de chapa'}[k]} Ø${f1(v[0].d)}`).join(', ')}</small>`:''}</td><td>${g.q}</td><td>${f1(g.cL)}</td><td>${f1(g.cA)}</td><td>${g.T}</td><td class="l">${[g.eL&&g.eL+' largo'+(g.eL>1?'s':''),g.eA&&g.eA+' ancho'+(g.eA>1?'s':'')].filter(Boolean).join(', ')||'No lleva'}</td><td class="l">${g.mat=='b'?'Fondo':COL[g.mat=='c'?p.colc:p.colf][0]}</td></tr>`).join('')}</tbody></table>`;
+const tDes=()=>`<table><thead><tr><th class="l">N.º</th><th class="l">Pieza</th><th>Cant.</th><th>Largo</th><th>Ancho</th><th>Esp.</th><th class="l">Tapacanto</th><th class="l">Material</th></tr></thead><tbody>${R.gs.map(g=>`<tr data-g="${g.id}" class="${g.id==sel?'on':''}"><td class="l">${g.id}</td><td class="l">${g.nom}${g.hoyos?`<br><small class="pf">${g.hoyos.length} perf. Ø${f1(g.hoyos[0][2])} a ${f1(Math.hypot(g.hoyos[1][0]-g.hoyos[0][0],g.hoyos[1][1]-g.hoyos[0][1]))}</small>`:''}${g.perf?`<br><small class="pf">${['cazoleta','base','puente','riel','cajon','boton','chapa'].map(k=>[k,g.perf.filter(h=>h.tp==k)]).filter(x=>x[1].length).map(([k,v])=>`${v.length} ${{cazoleta:'cazoletas',base:'perf. de bisagra',puente:'guías de bisagra',riel:'perf. de riel',cajon:'guías de riel',boton:'perf. de botón',chapa:'perf. de chapa'}[k]} Ø${f1(v[0].d)}`).join(', ')}</small>`:''}</td><td>${g.q}</td><td>${f1(g.cL)}</td><td>${f1(g.cA)}</td><td>${g.T}</td><td class="l">${[g.eL&&g.eL+' largo'+(g.eL>1?'s':''),g.eA&&g.eA+' ancho'+(g.eA>1?'s':'')].filter(Boolean).join(', ')||'No lleva'}${(g.eL||g.eA)&&tcN(g.tc)?', '+tcN(g.tc).toLowerCase():''}</td><td class="l">${g.mat=='b'?'Fondo':COL[g.mat=='c'?p.colc:p.colf][0]}</td></tr>`).join('')}</tbody></table>`;
 function lam(c,s,i){const fs=c.SL/52;let o=`<rect width="${c.SL}" height="${c.SA}" fill="#fff" stroke="#86868b" stroke-width="5"/>`;
  const bg=c.k=='c'?'#f3dfbf':c.k=='f'?'#cfe4f7':'#e8e8ea';
  for(const q of s.ps){const on=q.g.id==sel;o+=`<g data-g="${q.g.id}"><rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="${on?'#7fbfff':bg}" stroke="#b3261e" stroke-width="4"/>`+hoyosEn(q,p.canto).map(([x,y,d])=>`<circle cx="${q.x+x}" cy="${q.y+q.h-y}" r="${d/2}" fill="#fff" stroke="#b3261e" stroke-width="3"/>`).join('')+perfEn(q,p.canto).map(h=>`<circle cx="${q.x+h.x}" cy="${q.y+q.h-h.y}" r="${Math.max(4,h.d/2)}" fill="#fff" stroke="${h.rev?'#0071e3':'#b3261e'}" stroke-width="3"${h.rev?' stroke-dasharray="7 4"':''}/>`).join('');
@@ -6230,7 +6364,7 @@ function tCos(){const c=costos();return`<div class="sc"><table><thead><tr><th cl
 function pintarVista(){
  if(vista=='v1')$('v1').innerHTML=`<h2>Lista de corte</h2><p class="note">Medidas de corte en mm. El largo sigue la veta. Toca una fila para marcar la pieza en el 3D.</p><div class="sc">${tDes()}</div>`;
  if(vista=='v2')$('v2').innerHTML=`<h2>Plano de corte</h2><p class="note">Cada pieza lleva su número y medida. Los cortes van de lado a lado, aptos para escuadradora. Las perforaciones en azul segmentado van por la cara de atrás.</p>${tPla()}`;
- if(vista=='v4')$('v4').innerHTML=`<h2>Herrajes y costo</h2><p class="note">Usa los precios de Provelcar, si están activados, y los del menú Precios. Los herrajes sin precio no están sumados.</p>${tCos()}${tPerf()}`;
+ if(vista=='v4')$('v4').innerHTML=`<h2>Herrajes y costo</h2><p class="note">Usa los precios de Provelcar, si están activados, y los de «Valores». Los herrajes sin precio no están sumados.</p>${tCos()}${tPerf()}`;
  if(vista=='v3')pedir()}
 for(const v of['v1','v2'])$(v).onclick=e=>{const g=e.target.closest('[data-g]');if(g){sel=sel==+g.dataset.g?0:+g.dataset.g;pintarVista();marca()}};
 function marca(){marca2();const g=R.gs.find(g=>g.id==sel);$('sel').hidden=!g;if(g)$('sel').textContent=`${g.id}. ${g.nom}: ${f1(g.cL)} × ${f1(g.cA)} × ${g.T} mm, ${g.q} ${g.q>1?'unidades':'unidad'}`}
@@ -6292,7 +6426,7 @@ $('dsep').value=P2.d;$('dsep').oninput=e=>{P2.d=+e.target.value;LS.set('jpm-plan
 
 function render(modo){R=gen(p);if(sel>R.gs.length)sel=0;panel();anotar(modo);
  const n=R.cut.reduce((s,c)=>s+c.sheets.length,0),c=costos();
- $('stat').innerHTML=`<span><b>${R.parts.length}</b> piezas</span><span><b>${n}</b> ${n==1?'plancha':'planchas'}</span><span><b>${f1(R.canto)}</b> m de tapacanto</span><span><b>${clp(c.neto)}</b> neto</span>`;
+ $('stat').innerHTML=`<span><b>${R.parts.length}</b> piezas</span><span><b>${n}</b> ${n==1?'plancha':'planchas'}</span><span><b>${f1(R.canto)}</b> m de tapacanto</span>`;
  $('avis').innerHTML=R.av.map(a=>`<div>• ${a}</div>`).join('');
  plano2();marca();pintarVista();LS.set('jpm-actual',{p,pid})}
 
@@ -6427,7 +6561,11 @@ if(q.pf){pon(B,b,m,q.ho?[.30,.22,.15]:[.05,.04,.035],[0,0,.9,0],q.ci||0,2);if(q.
      if(fi){tr(E,c1,o,{D:q.W*.4,y:q.y,i:.5,k:.4,mt:q.hid?3:0});tr(E,c1,o,{D:q.W*.2,y:q.y,i:.15,k:.75})}}
     for(const E of[P,c1,Q])pon(B,[E[0]-2.6,q.y-q.W/2-2,E[1]-2.6,5.2,q.W+4,5.2],{o,pv:[0,0,0],a:0},...TON[0].map((x,i)=>i?x.concat(0):x),1,2);return}
    return q.ci===undefined?pon(A,b,m,c,w,0,2):pon(B,b,m,c,mt.concat(0),q.ci,2)}
-  if(!q.c){const k=q.mat=='f'?p.colf:p.colc,back=q.mat=='b';return pon(A,b,m,back?[.86,.84,.80]:COL[k][1],[back?0:COL[k][2]?1:k=='mdf'?.3:0,0,back?.7:COL[k][2]?.52:.34,(i*7.31)%40],q.g,+(q.id==sel),q.hoyos&&[...q.hoyos.flatMap(h=>enFrente(q,h)),q.hoyos[0][2]/2*(q.mv&&an.exp<.05?-1:1)])}
+  if(!q.c){const k=q.mat=='f'?p.colf:p.colc,back=q.mat=='b',tc=!back&&TAP[tcDe(p,q.tc)];let hy=q.hoyos&&[...q.hoyos.flatMap(h=>enFrente(q,h)),q.hoyos[0][2]/2*(q.mv&&an.exp<.05?-1:1)],b=q.b;
+   if(tc){ // el tapacanto va como una lámina de su color y el tablero se acorta lo mismo; con un solo canto, es el de adelante o el de arriba
+    const e=Math.max(.8,p.canto),B2=b=[...b],mt=[tc[2],0,tc[2]?.5:.34,(i*3.7)%40],ax=[0,1,2].find(j=>j!=q.g&&j!=q.th),ca=(j,n)=>{for(const s of n>1?[1,0]:n?[1]:[]){const c=[...B2];c[j]=s?B2[j]+B2[j+3]-e:B2[j];c[j+3]=e;pon(A,c,m,tc[1],mt,j==q.g?ax:q.g,+(q.id==sel));B2[j+3]-=e;if(!s)B2[j]+=e}};
+    ca(ax,q.eL);ca(q.g,q.eA);if(hy){const x=b[0]-q.b[0],y=b[1]-q.b[1];hy=hy.map((v,j)=>j<4?v-(j%2?y:x):v)}}
+   return pon(A,b,m,back?[.86,.84,.80]:COL[k][1],[back?0:COL[k][2]?1:k=='mdf'?.3:0,0,back?.7:COL[k][2]?.52:.34,(i*7.31)%40],q.g,+(q.id==sel),hy)}
   if(q.fr){const ac=p.pv?PTIR[p.pvM][0]:0,acero=[[.74,.74,.76],[.05,.05,.055],[.86,.68,.36],[.80,.81,.83]][ac],me=[[0,1,.28,0],[0,.2,.42,0],[0,1,.26,0],[0,1,.38,0]][ac],v=b[4]>b[3],l=v?b[4]:b[3],g=v?1:0,d=9,f=b[2]+b[5]-d,bar=v?[b[0]+.5,b[1],f,d,l,d]:[b[0],b[1]+.5,f,l,d,d];pon(B,bar,m,acero,me,g,2);
    for(const t of[12,l-12]){const s=7,o=t-s/2;pon(B,v?[b[0]+1.5,b[1]+o,b[2],s,s,b[5]-d/2]:[b[0]+o,b[1]+1.5,b[2],s,s,b[5]-d/2],m,acero,me,2,2)}}
   else if(b[4]==b[5])pon(B,b,m,[.82,.82,.84],[0,1,.12,0],0,2); // barra de clóset
@@ -6646,7 +6784,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)graba?.(fal
 const puede=()=>!!downloads||!window.claude?.use;
 const fn=()=>(p.nom.normalize('NFD').replace(/[^\w -]/g,'').trim()||'mueble').replace(/\s+/g,'-');
 async function bajar(filename,data){if(!window.claude?.use){const a=document.createElement('a'),u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}if(!downloads)return toast('Las descargas no están disponibles aquí');try{await downloads.save({filename,data});toast('Archivo listo')}catch(e){if(e.code!='declined')toast(e.code=='rate_limited'?'Hay otra descarga pendiente. Espera un momento.':'No se pudo guardar el archivo')}}
-const filas=s=>[['N','Pieza','Cantidad','Largo corte','Ancho corte','Espesor','Cantos largos','Cantos anchos','Material','Perforaciones (largo x ancho, diámetro)'],...R.gs.map(g=>[g.id,g.nom,g.q,...[g.cL,g.cA].map(v=>String(v).replace('.',',')),g.T,g.eL,g.eA,g.mat=='b'?'Fondo':COL[g.mat=='c'?p.colc:p.colf][0],[...(g.hoyos||[]).map(h=>`${f1(h[0])} x ${f1(h[1])}, Ø${f1(h[2])}`),...perfTxt(g)].join(' | ')])].map(r=>r.join(s)).join('\r\n');
+const filas=s=>[['N','Pieza','Cantidad','Largo corte','Ancho corte','Espesor','Cantos largos','Cantos anchos','Material','Perforaciones (largo x ancho, diámetro)','Color del tapacanto'],...R.gs.map(g=>[g.id,g.nom,g.q,...[g.cL,g.cA].map(v=>String(v).replace('.',',')),g.T,g.eL,g.eA,g.mat=='b'?'Fondo':COL[g.mat=='c'?p.colc:p.colf][0],[...(g.hoyos||[]).map(h=>`${f1(h[0])} x ${f1(h[1])}, Ø${f1(h[2])}`),...perfTxt(g)].join(' | '),g.eL||g.eA?tcN(g.tc)||'Igual al tablero':''])].map(r=>r.join(s)).join('\r\n');
 const csv=()=>bajar(fn()+'-corte.csv','\ufeff'+filas(';'));
 const copiar=()=>navigator.clipboard.writeText(filas('\t')).then(()=>toast('Lista copiada: pégala en una planilla'),()=>toast('El navegador no permitió copiar'));
 function ficha(){const v=vista;vista='v3';const cot=ui.cot;ui.cot=0;const oculto=$('v3').hidden;$('v3').hidden=false;dibujar();const im=gl?cv.toDataURL('image/png'):'';$('v3').hidden=oculto;vista=v;ui.cot=cot;pedir();
